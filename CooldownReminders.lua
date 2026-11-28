@@ -113,7 +113,6 @@ local function QueueUpdate()
         C_Timer.After(0, Update)
     end
 end
-addon.QueueCooldownReminderUpdate = QueueUpdate
 
 local events = CreateFrame("Frame")
 events:RegisterEvent("PLAYER_ENTERING_WORLD")

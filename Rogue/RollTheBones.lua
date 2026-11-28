@@ -20,8 +20,6 @@ local rollAuras = {
     1214937, -- Jackpot
 }
 local buffViewers = { "BuffIconCooldownViewer", "BuffBarCooldownViewer" }
-local hookedViewers = setmetatable({}, { __mode = "k" })
-local hookedItems = setmetatable({}, { __mode = "k" })
 
 addon.rollTheBonesSpellID = ROLL_THE_BONES
 addon.loadedDiceSpellID = LOADED_DICE
@@ -152,8 +150,9 @@ local function ReadDisplayedStage(item, id)
             return stage
         end
     end
+    -- Read the rendered label directly. GetNameText can populate Blizzard's item cache.
     local label = item.GetNameFontString and item:GetNameFontString()
-    if label and not label:IsForbidden() then
+    if not issecretvalue(label) and label and not label:IsForbidden() then
         local shown = label:IsShown()
         if not issecretvalue(shown) and shown then
             stage = GetStageByName(label:GetText())
@@ -162,17 +161,8 @@ local function ReadDisplayedStage(item, id)
             end
         end
     end
-    if item.GetNameText then
-        local ok, name = pcall(item.GetNameText, item)
-        if ok then
-            stage = GetStageByName(name)
-        end
-        if stage then
-            return stage
-        end
-    end
     local texture = item.GetIconTexture and item:GetIconTexture()
-    if texture and not texture:IsForbidden() and texture.GetTextureFileID then
+    if not issecretvalue(texture) and texture and not texture:IsForbidden() and texture.GetTextureFileID then
         return GetStageByTexture(texture:GetTextureFileID())
     end
 end
@@ -207,35 +197,13 @@ local function ReadStageFromAuraChanges(sample)
     return stage, stageID, rollID
 end
 
-local function HookViewer(viewer)
-    if not hookedViewers[viewer] then
-        local queue = addon.QueueCooldownReminderUpdate
-        if pcall(hooksecurefunc, viewer, "RefreshData", queue) then
-            hookedViewers[viewer] = true
-            pcall(viewer.HookScript, viewer, "OnShow", queue)
-            pcall(viewer.HookScript, viewer, "OnHide", queue)
-        end
-    end
-end
-
-local function HookItem(item)
-    if not hookedItems[item] then
-        local queue = addon.QueueCooldownReminderUpdate
-        if pcall(hooksecurefunc, item, "OnActiveStateChanged", queue) then
-            hookedItems[item] = true
-            pcall(hooksecurefunc, item, "OnAuraInstanceInfoSet", queue)
-            pcall(hooksecurefunc, item, "OnAuraInstanceInfoCleared", queue)
-        end
-    end
-end
-
 local function ReadViewerAuras(viewer, needsExpiration)
     if viewer:IsForbidden() then
         return
     end
-    HookViewer(viewer)
     local visible = viewer:IsVisible()
-    if issecretvalue(visible) or not visible or viewer:IsEditing() then
+    local editing = viewer:IsEditing()
+    if issecretvalue(visible) or not visible or issecretvalue(editing) or editing then
         return
     end
 
@@ -246,7 +214,6 @@ local function ReadViewerAuras(viewer, needsExpiration)
             if not issecretvalue(info) and type(info) == "table" then
                 local isRoll, isDice, fixedStage = IdentifyTracker(info)
                 if isRoll or isDice or fixedStage then
-                    HookItem(item)
                     local id = item.GetAuraSpellInstanceID and item:GetAuraSpellInstanceID()
                     id = not issecretvalue(id) and id or nil
                     local readableActivity = not issecretvalue(active) and type(active) == "boolean"
