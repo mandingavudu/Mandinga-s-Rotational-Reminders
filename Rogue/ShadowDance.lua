@@ -4,17 +4,17 @@ local SUBTLETY = 261
 local SHADOW_DANCE = 185313
 local SHADOW_DANCE_AURA = 185422
 local SHADOW_BLADES = 121471
+local VIEWER_SAMPLE_INTERVAL = 0.2
 
 addon.shadowDanceSpellID = SHADOW_DANCE
 addon.shadowBladesSpellID = SHADOW_BLADES
 
 local viewerNames = { "BuffIconCooldownViewer", "BuffBarCooldownViewer" }
-local hookedViewers = setmetatable({}, { __mode = "k" })
-local hookedItems = setmetatable({}, { __mode = "k" })
 local bindings = {}
 local tracking = false
 local needsDiscovery = true
 local sampleQueued = false
+local viewerTicker
 local previousDance, previousBlades, previousFromViewer
 
 local function GetTrackedSpell(spellID)
@@ -64,7 +64,8 @@ local function ViewerIsTracking(viewer)
         return false
     end
     local visible = viewer:IsVisible()
-    return not issecretvalue(visible) and visible and not viewer:IsEditing()
+    local editing = viewer:IsEditing()
+    return not issecretvalue(visible) and visible and not issecretvalue(editing) and not editing
 end
 
 local function ReadActivity(binding)
@@ -135,6 +136,16 @@ local function QueueSample()
     end
 end
 
+local function SetViewerSampling(enabled)
+    if enabled and not viewerTicker then
+        -- Read the viewer after Blizzard's updates without hooking its frames.
+        viewerTicker = C_Timer.NewTicker(VIEWER_SAMPLE_INTERVAL, QueueSample)
+    elseif not enabled and viewerTicker then
+        viewerTicker:Cancel()
+        viewerTicker = nil
+    end
+end
+
 local function InvalidateBindings()
     needsDiscovery = true
     if previousFromViewer then
@@ -144,16 +155,6 @@ local function InvalidateBindings()
 end
 
 local function DiscoverViewer(viewer)
-    if viewer:IsForbidden() then
-        return
-    end
-
-    if not hookedViewers[viewer] and pcall(hooksecurefunc, viewer, "RefreshData", InvalidateBindings) then
-        hookedViewers[viewer] = true
-        pcall(viewer.HookScript, viewer, "OnHide", InvalidateBindings)
-        pcall(viewer.HookScript, viewer, "OnShow", InvalidateBindings)
-    end
-
     if not ViewerIsTracking(viewer) then
         return
     end
@@ -164,9 +165,6 @@ local function DiscoverViewer(viewer)
             local ok, spell, cooldownID = pcall(IdentifyItem, item)
             if ok and spell and not bindings[spell] then
                 bindings[spell] = { item = item, viewer = viewer, cooldownID = cooldownID }
-                if not hookedItems[item] then
-                    hookedItems[item] = pcall(hooksecurefunc, item, "OnActiveStateChanged", QueueSample) or nil
-                end
             end
         end
     end
@@ -183,7 +181,10 @@ local function ReadViewerAuras()
             end
         end
     end
-    return ReadTrackedSpell(SHADOW_DANCE), ReadTrackedSpell(SHADOW_BLADES)
+    local dance, blades = ReadTrackedSpell(SHADOW_DANCE), ReadTrackedSpell(SHADOW_BLADES)
+    -- A hidden viewer or recycled item may leave a different tracker available.
+    needsDiscovery = dance == nil or blades == nil
+    return dance, blades
 end
 
 Update = function()
@@ -194,6 +195,7 @@ Update = function()
 
     local dance, blades = ReadShadowDance(), ReadPlayerAura(SHADOW_BLADES)
     local fromViewer = dance == nil or blades == nil
+    SetViewerSampling(fromViewer)
     if fromViewer then
         dance, blades = ReadViewerAuras()
     end
@@ -213,6 +215,7 @@ events:RegisterEvent("PLAYER_SPECIALIZATION_CHANGED")
 events:RegisterEvent("PLAYER_DEAD")
 events:RegisterEvent("PLAYER_ALIVE")
 events:RegisterEvent("PLAYER_UNGHOST")
+events:RegisterEvent("PLAYER_REGEN_DISABLED")
 events:RegisterEvent("PLAYER_REGEN_ENABLED")
 events:RegisterEvent("ADDON_RESTRICTION_STATE_CHANGED")
 events:RegisterEvent("COOLDOWN_VIEWER_DATA_LOADED")
@@ -227,6 +230,7 @@ function addon.RefreshShadowDanceTracking()
     else
         events:UnregisterEvent("UNIT_AURA")
         bindings = {}
+        SetViewerSampling(false)
     end
     tracking = shouldTrack
     previousDance, previousBlades, previousFromViewer = nil, nil, nil
@@ -234,7 +238,7 @@ function addon.RefreshShadowDanceTracking()
 end
 
 events:SetScript("OnEvent", function(_, event, unit)
-    if event == "UNIT_AURA" or event == "ADDON_RESTRICTION_STATE_CHANGED" then
+    if event == "UNIT_AURA" or event == "ADDON_RESTRICTION_STATE_CHANGED" or event == "PLAYER_REGEN_DISABLED" then
         QueueSample()
         return
     end
