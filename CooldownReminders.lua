@@ -95,11 +95,8 @@ local function Update()
 
     local settings = addon.settings
     for _, reminder in ipairs(activeGroup.reminders) do
-        if settings[reminder.enabledKey] then
-            local alert = reminder.getAlert(sample)
-            if alert then
-                addon.PlayReminderSound(settings[reminder.soundKey], reminder.spellID, alert)
-            end
+        if settings[reminder.enabledKey] and reminder.getAlert(sample) then
+            addon.PlayReminderSound(settings[reminder.soundKey], reminder.spellID)
         end
     end
     wipe(readyOnGlobalCooldown)

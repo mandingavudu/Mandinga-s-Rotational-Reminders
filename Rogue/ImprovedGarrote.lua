@@ -100,8 +100,7 @@ local function UpdateWarning()
     if delay <= 0 then
         CancelTimer()
         warned = true
-        addon.PlayReminderSound(addon.settings.improvedGarroteSound, IMPROVED_GARROTE,
-            Enum.CooldownViewerAlertEventType.Available)
+        addon.PlayReminderSound(addon.settings.improvedGarroteSound, IMPROVED_GARROTE)
     elseif expiration ~= scheduledExpiration then
         CancelTimer()
         scheduledExpiration = expiration
