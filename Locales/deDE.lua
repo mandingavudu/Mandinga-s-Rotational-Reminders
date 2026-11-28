@@ -7,6 +7,8 @@ addon:RegisterLocale("deDE", {
     DUPLICATE_SOUND_EFFECTS = "Warntöne ohne Sprachausgabe doppelt abspielen",
     DUPLICATE_SOUND_EFFECTS_TOOLTIP = "Spielt jeden Warnton zweimal gleichzeitig ab, um ihn lauter zu machen. Die Sprachausgabe erfolgt einmal pro Warnung.",
     DECIMAL_SEPARATOR = ",",
+    EXPIRATION_LEAD_TIME = "Sekunden vor Ablauf",
+    EXPIRATION_LEAD_TIME_TOOLTIP = "Legt fest, wie viele Sekunden vor Ablauf von %s die Warnung ertönt.",
 
     SHADOW_DANCE = "Schattentanz",
     SHADOW_BLADES = "Schattenklingen",
@@ -16,12 +18,10 @@ addon:RegisterLocale("deDE", {
     GARROTE = "Erdrosseln",
     IMPROVED_GARROTE_TOOLTIP = "Warnt, bevor Euer Stärkungseffekt durch %s endet."
         .. " Die Sprachausgabe verwendet die lokalisierten Namen von %s (Standard) und %s.",
-    IMPROVED_GARROTE_LEAD_TIME = "Sekunden vor Ablauf",
-    IMPROVED_GARROTE_LEAD_TIME_TOOLTIP = "Legt fest, wie viele Sekunden vor Ablauf von %s die Warnung ertönt.",
 
     ROLL_THE_BONES = "Schicksalswürfel",
     LOADED_DICE = "Gezinkte Würfel",
-    ROLL_THE_BONES_TOOLTIP = "Warnt, wenn %s bereit ist und der Stärkungseffekt noch 2 Sekunden anhält."
+    ROLL_THE_BONES_TOOLTIP = "Warnt vor Ablauf des Stärkungseffekts von %s, wenn die Fähigkeit bereit ist."
         .. " Warnt bei Kampfbeginn oder nach Ablauf der Aufladezeit, falls die Fähigkeit bereit ist und kein Würfelergebnis aktiv ist, ein Ergebnis der Stufe 1 aktiv ist oder ein Ergebnis der Stufe 2 zusammen mit %s aktiv ist.",
     ROLL_THE_BONES_CAST_SOUND = "Zaubergeräusch von %s",
     ROLL_THE_BONES_TTS = "Würfeln",

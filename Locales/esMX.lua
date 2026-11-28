@@ -7,6 +7,8 @@ addon:RegisterLocale("esMX", {
     DUPLICATE_SOUND_EFFECTS = "Duplicar sonidos sin texto a voz",
     DUPLICATE_SOUND_EFFECTS_TOOLTIP = "Reproduce dos copias simultáneas de cada efecto de sonido de alerta para aumentar el volumen. El texto a voz se reproduce una vez por alerta.",
     DECIMAL_SEPARATOR = ".",
+    EXPIRATION_LEAD_TIME = "Segundos antes de que termine",
+    EXPIRATION_LEAD_TIME_TOOLTIP = "Ajusta cuántos segundos antes de que termine %s suena la alerta.",
 
     SHADOW_DANCE = "Danza de las Sombras",
     SHADOW_BLADES = "Hojas de las Sombras",
@@ -16,12 +18,10 @@ addon:RegisterLocale("esMX", {
     GARROTE = "Garrote",
     IMPROVED_GARROTE_TOOLTIP = "Reproduce una alerta antes de que termine tu beneficio de %s."
         .. " Las opciones de texto a voz usan los nombres localizados de %s (predeterminado) y %s.",
-    IMPROVED_GARROTE_LEAD_TIME = "Segundos antes de que termine",
-    IMPROVED_GARROTE_LEAD_TIME_TOOLTIP = "Ajusta cuántos segundos antes de que termine %s suena la alerta.",
 
     ROLL_THE_BONES = "Lanzar huesos",
     LOADED_DICE = "Dado cargado",
-    ROLL_THE_BONES_TOOLTIP = "Avisa cuando %s está disponible y le quedan 2 segundos al beneficio."
+    ROLL_THE_BONES_TOOLTIP = "Avisa antes de que termine el beneficio de %s si la habilidad está disponible."
         .. " Al entrar en combate o terminar la recarga, avisa si la habilidad está disponible y no tienes una tirada activa, tienes una de nivel 1 o tienes una de nivel 2 con %s activo.",
     ROLL_THE_BONES_CAST_SOUND = "Sonido al usar %s",
     ROLL_THE_BONES_TTS = "Lanza los dados",

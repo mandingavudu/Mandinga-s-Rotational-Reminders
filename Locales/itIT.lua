@@ -7,6 +7,8 @@ addon:RegisterLocale("itIT", {
     DUPLICATE_SOUND_EFFECTS = "Raddoppia i suoni senza sintesi vocale",
     DUPLICATE_SOUND_EFFECTS_TOOLTIP = "Riproduce due copie simultanee di ogni effetto sonoro di avviso per aumentarne il volume. La sintesi vocale viene riprodotta una volta per avviso.",
     DECIMAL_SEPARATOR = ",",
+    EXPIRATION_LEAD_TIME = "Secondi prima della scadenza",
+    EXPIRATION_LEAD_TIME_TOOLTIP = "Imposta quanti secondi prima della scadenza di %s viene riprodotto l'avviso.",
 
     SHADOW_DANCE = "Danza dell'Ombra",
     SHADOW_BLADES = "Lame d'Ombra",
@@ -16,12 +18,10 @@ addon:RegisterLocale("itIT", {
     GARROTE = "Garrota",
     IMPROVED_GARROTE_TOOLTIP = "Riproduce un avviso prima che termini il beneficio di %s."
         .. " Le opzioni di sintesi vocale usano i nomi localizzati di %s (predefinito) e %s.",
-    IMPROVED_GARROTE_LEAD_TIME = "Secondi prima della scadenza",
-    IMPROVED_GARROTE_LEAD_TIME_TOOLTIP = "Imposta quanti secondi prima della scadenza di %s viene riprodotto l'avviso.",
 
     ROLL_THE_BONES = "Roulette Assassina",
     LOADED_DICE = "Giochi Truccati",
-    ROLL_THE_BONES_TOOLTIP = "Avvisa quando %s è disponibile e al beneficio restano 2 secondi."
+    ROLL_THE_BONES_TOOLTIP = "Avvisa prima che il beneficio di %s termini se l'abilità è disponibile."
         .. " All'ingresso in combattimento o al termine della ricarica, avvisa se l'abilità è disponibile e non hai un risultato attivo, ne hai uno di livello 1 o ne hai uno di livello 2 con %s attivo.",
     ROLL_THE_BONES_CAST_SOUND = "Suono di lancio di %s",
     ROLL_THE_BONES_TTS = "Tira i dadi",
