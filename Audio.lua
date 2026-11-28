@@ -31,7 +31,19 @@ function addon.GetReminderTTSText(sound, spellID)
     return shortTTSPhrases[sound] or (spellID and addon.GetReminderSpellName(spellID))
 end
 
-function addon.PlayReminderSound(sound, spellID, alertEvent)
+function addon.SpeakReminderText(text)
+    if issecretvalue(text) or type(text) ~= "string" or text == "" then
+        return
+    end
+
+    -- Use the same voice as CDM without touching Blizzard's chat narration state.
+    local voice = TextToSpeech_GetSelectedVoice and TextToSpeech_GetSelectedVoice(Enum.TtsVoiceType.Standard)
+    if voice then
+        C_VoiceChat.SpeakText(voice.voiceID, text, C_TTSSettings.GetSpeechRate(), C_TTSSettings.GetSpeechVolume(), true)
+    end
+end
+
+function addon.PlayReminderSound(sound, spellID)
     local soundKit, volumeOverride
     if sound == addon.JACKPOT_SOUND then
         soundKit = JACKPOT_SOUND_KIT_ID
@@ -56,19 +68,5 @@ function addon.PlayReminderSound(sound, spellID, alertEvent)
         return
     end
 
-    local text = addon.GetReminderTTSText(sound, spellID)
-    if not text then
-        return
-    end
-
-    if CooldownViewerAlert_PlayAlert then
-        local alert = CooldownViewerAlert_Create(Enum.CooldownViewerAlertType.Sound, alertEvent, TEXT_TO_SPEECH)
-        CooldownViewerAlert_PlayAlert(nil, text, alert, CDM_SOUND_SUBTYPE)
-        return
-    end
-
-    local voice = TextToSpeech_GetSelectedVoice and TextToSpeech_GetSelectedVoice(Enum.TtsVoiceType.Standard)
-    if voice then
-        C_VoiceChat.SpeakText(voice.voiceID, text, C_TTSSettings.GetSpeechRate(), C_TTSSettings.GetSpeechVolume(), true)
-    end
+    addon.SpeakReminderText(addon.GetReminderTTSText(sound, spellID))
 end

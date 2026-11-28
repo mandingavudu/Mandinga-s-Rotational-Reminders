@@ -56,7 +56,7 @@ local function RegisterReminder(category, reminder)
     end
 
     soundControl.customOptionHandler = function(rootDescription)
-        local function AddCustomSound(label, sound)
+        local function AddSoundWithPreview(label, sound, previewText)
             local radio = rootDescription:CreateRadio(label, IsSelected, SetSelected, sound)
             if CooldownViewerAlert_SetupTypeButton then
                 radio:AddInitializer(function(button)
@@ -66,34 +66,29 @@ local function RegisterReminder(category, reminder)
                     MenuTemplates.SetUtilityButtonAnchor(preview, MenuVariants.GearButtonAnchor, button, 0, 0)
                     MenuTemplates.SetUtilityButtonTooltipText(preview, COOLDOWN_VIEWER_SETTINGS_ALERT_MENU_PLAY_SAMPLE)
                     MenuTemplates.SetUtilityButtonClickHandler(preview, function()
-                        addon.PlayReminderSound(sound, reminder.spellID, Enum.CooldownViewerAlertEventType.Available)
+                        if previewText then
+                            addon.SpeakReminderText(previewText)
+                        else
+                            addon.PlayReminderSound(sound, reminder.spellID)
+                        end
                     end)
+                    if button.Layout then
+                        button:Layout()
+                    end
                 end)
             end
         end
 
-        local useHighlightStyle = false
-        if CooldownViewerUtil then
-            local function CreateRadio(...)
-                return rootDescription:CreateRadio(...)
-            end
-            CooldownViewerUtil.AddSoundAlertRadio({
-                text = fullTTSLabel,
-                soundEnum = TEXT_TO_SPEECH,
-                spellName = spellName,
-            }, CreateRadio, IsSelected, SetSelected, useHighlightStyle)
-        else
-            rootDescription:CreateRadio(fullTTSLabel, IsSelected, SetSelected, TEXT_TO_SPEECH)
-        end
+        AddSoundWithPreview(fullTTSLabel, TEXT_TO_SPEECH, spellName)
         local alternateText = alternateTTSSound and addon.GetReminderTTSText(alternateTTSSound)
         if alternateText then
-            AddCustomSound(("%s (%s)"):format(textToSpeechLabel, alternateText), alternateTTSSound)
+            AddSoundWithPreview(("%s (%s)"):format(textToSpeechLabel, alternateText), alternateTTSSound, alternateText)
         end
         if customSound then
-            AddCustomSound(reminder.customSoundLabel, customSound)
+            AddSoundWithPreview(reminder.customSoundLabel, customSound)
         end
         if CooldownViewerUtil then
-            CooldownViewerUtil.BuildSoundMenus(rootDescription, IsSelected, SetSelected, useHighlightStyle)
+            CooldownViewerUtil.BuildSoundMenus(rootDescription, IsSelected, SetSelected, false)
         end
     end
     return enabledControl, enabledSetting

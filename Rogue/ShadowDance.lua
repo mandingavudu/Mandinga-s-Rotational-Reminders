@@ -203,8 +203,7 @@ Update = function()
         and previousBlades == true and blades == true
     previousDance, previousBlades, previousFromViewer = dance, blades, fromViewer
     if shouldAlert then
-        addon.PlayReminderSound(addon.settings.shadowDanceSound, SHADOW_DANCE,
-            Enum.CooldownViewerAlertEventType.OnAuraRemoved)
+        addon.PlayReminderSound(addon.settings.shadowDanceSound, SHADOW_DANCE)
     end
 end
 
