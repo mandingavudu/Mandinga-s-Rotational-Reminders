@@ -10,6 +10,30 @@ local function GetSettingsSpellName(spellID, fallbackName)
     return addon.GetReminderSpellName(spellID) or fallbackName
 end
 
+local function RegisterLeadTime(category, reminder, variable, enabledControl, enabledSetting)
+    local minLead, maxLead = 0.5, 5
+    local settings = addon.settings
+    local key = reminder.key .. "LeadTime"
+    local lead = settings[key]
+    if type(lead) ~= "number" or not (lead >= minLead and lead <= maxLead) then
+        settings[key] = reminder.defaultLeadTime
+    end
+
+    local setting = Settings.RegisterAddOnSetting(category, variable .. "_LEAD_TIME",
+        key, settings, Settings.VarType.Number, L.EXPIRATION_LEAD_TIME, reminder.defaultLeadTime)
+    local options = Settings.CreateSliderOptions(minLead, maxLead, 0.1)
+    local decimalSeparator = DECIMAL_SEPERATOR or L.DECIMAL_SEPARATOR
+    options:SetLabelFormatter(MinimalSliderWithSteppersMixin.Label.Right, function(value)
+        return (("%.1f s"):format(value):gsub("[.,]", decimalSeparator))
+    end)
+    local tooltip = L.EXPIRATION_LEAD_TIME_TOOLTIP:format(reminder.spellName)
+    local control = Settings.CreateSlider(category, setting, options, tooltip)
+    control:Indent()
+    control:SetParentInitializer(enabledControl, function()
+        return enabledSetting:GetValue()
+    end)
+end
+
 local function RegisterReminder(category, reminder)
     local settings = addon.settings
     local enabledKey = reminder.key .. "Enabled"
@@ -91,31 +115,9 @@ local function RegisterReminder(category, reminder)
             CooldownViewerUtil.BuildSoundMenus(rootDescription, IsSelected, SetSelected, false)
         end
     end
-    return enabledControl, enabledSetting
-end
-
-local function RegisterImprovedGarroteTiming(category, enabledControl, enabledSetting, spellName)
-    local minLead, maxLead, defaultLead = 0.5, 5, 1.5
-    local settings = addon.settings
-    local lead = settings.improvedGarroteLeadTime
-    if type(lead) ~= "number" or not (lead >= minLead and lead <= maxLead) then
-        settings.improvedGarroteLeadTime = defaultLead
+    if reminder.defaultLeadTime then
+        RegisterLeadTime(category, reminder, variable, enabledControl, enabledSetting)
     end
-
-    local tooltip = L.IMPROVED_GARROTE_LEAD_TIME_TOOLTIP:format(spellName)
-    local setting = Settings.RegisterAddOnSetting(category, addonName .. "_IMPROVED_GARROTE_LEAD_TIME",
-        "improvedGarroteLeadTime", settings, Settings.VarType.Number, L.IMPROVED_GARROTE_LEAD_TIME, defaultLead)
-
-    local options = Settings.CreateSliderOptions(minLead, maxLead, 0.1)
-    local decimalSeparator = DECIMAL_SEPERATOR or L.DECIMAL_SEPARATOR
-    options:SetLabelFormatter(MinimalSliderWithSteppersMixin.Label.Right, function(value)
-        return (("%.1f s"):format(value):gsub("[.,]", decimalSeparator))
-    end)
-    local control = Settings.CreateSlider(category, setting, options, tooltip)
-    control:Indent()
-    control:SetParentInitializer(enabledControl, function()
-        return enabledSetting:GetValue()
-    end)
 end
 
 local function RegisterRogueOptions(parentCategory)
@@ -136,16 +138,16 @@ local function RegisterRogueOptions(parentCategory)
     layout:AddInitializer(CreateSettingsListSectionHeaderInitializer(assassinationName))
     local improvedGarroteName = GetSettingsSpellName(addon.improvedGarroteSpellID, L.IMPROVED_GARROTE)
     local garroteName = GetSettingsSpellName(addon.garroteSpellID, L.GARROTE)
-    local garroteEnabledControl, garroteEnabledSetting = RegisterReminder(category, {
+    RegisterReminder(category, {
         key = "improvedGarrote",
         variable = "IMPROVED_GARROTE",
         spellID = addon.improvedGarroteSpellID,
         alternateTTSSound = addon.GARROTE_TTS,
         spellName = improvedGarroteName,
         tooltip = L.IMPROVED_GARROTE_TOOLTIP:format(improvedGarroteName, improvedGarroteName, garroteName),
+        defaultLeadTime = 1.5,
         refreshTracking = addon.RefreshImprovedGarroteTracking,
     })
-    RegisterImprovedGarroteTiming(category, garroteEnabledControl, garroteEnabledSetting, improvedGarroteName)
 
     local _, outlawName = GetSpecializationInfoForSpecID(260)
     layout:AddInitializer(CreateSettingsListSectionHeaderInitializer(outlawName))
@@ -160,6 +162,7 @@ local function RegisterRogueOptions(parentCategory)
         customSoundLabel = L.ROLL_THE_BONES_CAST_SOUND:format(rollTheBonesName),
         alternateTTSSound = addon.ROLL_THE_BONES_TTS,
         tooltip = L.ROLL_THE_BONES_TOOLTIP:format(rollTheBonesName, loadedDiceName),
+        defaultLeadTime = 2,
         refreshTracking = addon.RefreshCooldownReminderTracking,
     })
     local keepItRollingName = GetSettingsSpellName(addon.keepItRollingSpellID, L.KEEP_IT_ROLLING)

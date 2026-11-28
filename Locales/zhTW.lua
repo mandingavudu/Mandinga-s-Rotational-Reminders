@@ -7,6 +7,8 @@ addon:RegisterLocale("zhTW", {
     DUPLICATE_SOUND_EFFECTS = "疊加播放非語音音效",
     DUPLICATE_SOUND_EFFECTS_TOOLTIP = "同時播放兩份提醒音效以提高音量。每次提醒只播放一次文字轉語音。",
     DECIMAL_SEPARATOR = ".",
+    EXPIRATION_LEAD_TIME = "結束前提醒（秒）",
+    EXPIRATION_LEAD_TIME_TOOLTIP = "設定在%s結束前幾秒播放提醒。",
 
     SHADOW_DANCE = "暗影之舞",
     SHADOW_BLADES = "暗影之刃",
@@ -16,12 +18,10 @@ addon:RegisterLocale("zhTW", {
     GARROTE = "絞喉",
     IMPROVED_GARROTE_TOOLTIP = "在%s增益效果結束前播放提醒。"
         .. "文字轉語音可朗讀本地化的%s（預設）或%s技能名稱。",
-    IMPROVED_GARROTE_LEAD_TIME = "結束前提醒（秒）",
-    IMPROVED_GARROTE_LEAD_TIME_TOOLTIP = "設定在%s結束前幾秒播放提醒。",
 
     ROLL_THE_BONES = "命運之骰",
     LOADED_DICE = "灌鉛骰子",
-    ROLL_THE_BONES_TOOLTIP = "%s可用且增益效果剩下2秒時播放提醒。"
+    ROLL_THE_BONES_TOOLTIP = "如果%s可用，就會在增益效果結束前播放提醒。"
         .. "進入戰鬥或充能結束時，如果技能可用，且目前沒有擲骰結果、結果為第1階段，或結果為第2階段且%s有效，也會播放提醒。",
     ROLL_THE_BONES_CAST_SOUND = "%s施放音效",
     ROLL_THE_BONES_TTS = "擲骰子",

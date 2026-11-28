@@ -8,7 +8,6 @@ local LOADED_DICE = 256171
 local LOADED_DICE_TALENT = 256170
 local ALERT_EVENT = Enum.CooldownViewerAlertEventType
 local AURA_UPDATE_WAIT = 0.5
-local EXPIRATION_LEAD = 2
 local EXPIRY_TOLERANCE = 1
 local ROLL_DURATION = 30
 local KEEP_IT_ROLLING_EXTENSION = 30
@@ -475,8 +474,9 @@ local function GetExpirationAlert(sample, roll, now)
     end
 
     local remaining = window.expiresAt and window.expiresAt - now
+    local leadTime = addon.settings.rollTheBonesLeadTime
     if roll.ready == true and roll.active == true and not window.warned
-        and remaining and remaining > 0 and remaining <= EXPIRATION_LEAD then
+        and remaining and remaining > 0 and remaining <= leadTime then
         window.warned = true
         return ALERT_EVENT.Available
     end

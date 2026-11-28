@@ -7,6 +7,8 @@ addon:RegisterLocale("enUS", {
     DUPLICATE_SOUND_EFFECTS = "Duplicate non-TTS sounds",
     DUPLICATE_SOUND_EFFECTS_TOOLTIP = "Plays two simultaneous copies of each alert sound effect for extra volume. Text-to-speech plays once per alert.",
     DECIMAL_SEPARATOR = ".",
+    EXPIRATION_LEAD_TIME = "Seconds before expiration",
+    EXPIRATION_LEAD_TIME_TOOLTIP = "Sets how many seconds before %s expires the alert plays.",
 
     SHADOW_DANCE = "Shadow Dance",
     SHADOW_BLADES = "Shadow Blades",
@@ -16,12 +18,10 @@ addon:RegisterLocale("enUS", {
     GARROTE = "Garrote",
     IMPROVED_GARROTE_TOOLTIP = "Plays an alert before your %s buff expires."
         .. " The text-to-speech (TTS) options use the localized names of %s (default) and %s.",
-    IMPROVED_GARROTE_LEAD_TIME = "Seconds before expiration",
-    IMPROVED_GARROTE_LEAD_TIME_TOOLTIP = "Sets how many seconds before %s expires the alert plays.",
 
     ROLL_THE_BONES = "Roll the Bones",
     LOADED_DICE = "Loaded Dice",
-    ROLL_THE_BONES_TOOLTIP = "Alerts when %s is ready and the buff has 2 seconds remaining."
+    ROLL_THE_BONES_TOOLTIP = "Alerts before the %s buff expires if the spell is ready."
         .. " On combat entry or recharge, it alerts if the spell is ready and you have no active roll, a stage 1 roll, or a stage 2 roll with %s active.",
     ROLL_THE_BONES_CAST_SOUND = "%s cast sound",
     ROLL_THE_BONES_TTS = "Roll",

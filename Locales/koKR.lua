@@ -7,6 +7,8 @@ addon:RegisterLocale("koKR", {
     DUPLICATE_SOUND_EFFECTS = "음성 안내 외 경고음 겹쳐 재생",
     DUPLICATE_SOUND_EFFECTS_TOOLTIP = "각 경고음을 동시에 두 번 재생하여 소리를 키웁니다. 텍스트 음성 변환은 알림당 한 번만 재생됩니다.",
     DECIMAL_SEPARATOR = ".",
+    EXPIRATION_LEAD_TIME = "효과 종료 전 알림 시간(초)",
+    EXPIRATION_LEAD_TIME_TOOLTIP = "%s 효과가 끝나기 몇 초 전에 알릴지 설정합니다.",
 
     SHADOW_DANCE = "어둠의 춤",
     SHADOW_BLADES = "어둠의 칼날",
@@ -16,12 +18,10 @@ addon:RegisterLocale("koKR", {
     GARROTE = "목조르기",
     IMPROVED_GARROTE_TOOLTIP = "%s 강화 효과가 끝나기 전에 알립니다."
         .. " 음성 안내는 현재 언어의 %s(기본값) 또는 %s 이름을 읽습니다.",
-    IMPROVED_GARROTE_LEAD_TIME = "효과 종료 전 알림 시간(초)",
-    IMPROVED_GARROTE_LEAD_TIME_TOOLTIP = "%s 효과가 끝나기 몇 초 전에 알릴지 설정합니다.",
 
     ROLL_THE_BONES = "뼈주사위",
     LOADED_DICE = "납 주사위",
-    ROLL_THE_BONES_TOOLTIP = "%s 사용이 가능하고 강화 효과가 2초 남았을 때 알립니다."
+    ROLL_THE_BONES_TOOLTIP = "%s 사용이 가능하면 강화 효과가 끝나기 전에 알립니다."
         .. " 전투를 시작하거나 재충전이 끝났을 때, 기술을 사용할 수 있고 활성화된 주사위 결과가 없거나 1단계 결과가 활성화되어 있거나 %s 효과와 2단계 결과가 함께 활성화되어 있으면 알립니다.",
     ROLL_THE_BONES_CAST_SOUND = "%s 시전 소리",
     ROLL_THE_BONES_TTS = "주사위를 굴려",
