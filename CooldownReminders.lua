@@ -180,8 +180,7 @@ local function RecordAuraChanges(update)
             if not issecretvalue(aura) and type(aura) == "table" then
                 local id = aura.auraInstanceID
                 if not issecretvalue(id) and id then
-                    local spellID = aura.spellId
-                    sample.addedAuras[id] = not issecretvalue(spellID) and spellID or true
+                    sample.addedAuras[id] = aura
                 end
             end
         end
@@ -201,8 +200,8 @@ events:SetScript("OnEvent", function(_, event, unit, update, spellID)
         for spellID in pairs(activeGroup.spellIDs) do
             local info = GetCooldownInfo(spellID)
             local isOnGCD = info and info.isOnGCD
-            if info and not issecretvalue(isOnGCD) then
-                readyOnGlobalCooldown[spellID] = isOnGCD == true
+            if not issecretvalue(isOnGCD) and type(isOnGCD) == "boolean" then
+                readyOnGlobalCooldown[spellID] = isOnGCD
             else
                 readyOnGlobalCooldown[spellID] = nil
             end

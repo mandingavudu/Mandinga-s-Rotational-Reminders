@@ -167,34 +167,39 @@ local function ReadDisplayedStage(item, id)
     end
 end
 
-local function ReadStageFromAuraChanges(sample)
-    local stage, stageID, rollID
-    for id, spellID in pairs(sample.addedAuras) do
+local function ReadStageFromAuraChanges(sample, needsStageLookup)
+    local result, rollID
+    for id, aura in pairs(sample.addedAuras) do
         if not sample.removedAuras[id] then
+            local spellID = aura.spellId
             local namedStage = GetRollStage(spellID)
-            if not namedStage and (spellID == true or IsRollAura(spellID)) then
-                namedStage = GetStageFromAura(ReadAuraInstance(id))
+            if not namedStage and (issecretvalue(spellID) or spellID == nil or IsRollAura(spellID)) then
+                namedStage = GetStageByName(aura.name)
+                if not namedStage and needsStageLookup then
+                    namedStage = GetStageFromAura(ReadAuraInstance(id))
+                end
             end
             if namedStage then
-                stage, stageID = namedStage, id
+                result = { stage = namedStage, id = id, expiresAt = GetAuraExpiration(aura) }
             end
             if IsRollAura(spellID) then
                 rollID = id
             end
         end
     end
-    if not stage then
+    if not result and needsStageLookup then
         for id in pairs(sample.updatedAuras) do
             if not sample.removedAuras[id] then
-                stage = GetStageFromAura(ReadAuraInstance(id))
+                local aura = ReadAuraInstance(id)
+                local stage = GetStageFromAura(aura)
                 if stage then
-                    stageID = id
+                    result = { stage = stage, id = id, expiresAt = GetAuraExpiration(aura) }
                     break
                 end
             end
         end
     end
-    return stage, stageID, rollID
+    return result, rollID
 end
 
 local function ReadViewerAuras(viewer, needsExpiration)
@@ -277,21 +282,36 @@ end
 local function ReadRollTheBonesState(sample, needsLoadedDice)
     local stage, active, instanceID, rollID, expiresAt = ReadRollStage()
     local source = instanceID and "aura"
-    if not stage or stage == 0 then
-        local eventStage, stageID, eventRollID = ReadStageFromAuraChanges(sample)
-        rollID = rollID or eventRollID
-        if eventStage then
-            stage, active, instanceID, source = eventStage, true, stageID, "aura"
-        elseif eventRollID then
-            stage, active, instanceID, source = nil, true, eventRollID, "aura"
+    local needsStage = not stage or stage == 0
+    local result, eventRollID = ReadStageFromAuraChanges(sample, needsStage)
+    if result and instanceID and instanceID ~= result.id then
+        -- The previous stage can still be readable after UNIT_AURA reports its replacement.
+        result.replacedID = instanceID
+        sample.rollAuraChange = result
+    elseif result then
+        sample.rollAuraChange = nil
+    else
+        local change = sample.rollAuraChange
+        if change and instanceID == change.replacedID and not sample.removedAuras[change.id] then
+            result = change
+        else
+            sample.rollAuraChange = nil
         end
+    end
+    if result then
+        expiresAt = result.expiresAt or (result.id == instanceID and expiresAt or nil)
+        stage, active, instanceID, source = result.stage, true, result.id, "aura"
+        rollID = eventRollID or rollID
+    elseif needsStage and eventRollID then
+        stage, active, instanceID, source = nil, true, eventRollID, "aura"
+        rollID = rollID or eventRollID
     end
     local loadedDice
     if needsLoadedDice and (stage == nil or stage == 2) then
         loadedDice = ReadAura(LOADED_DICE)
         if loadedDice ~= true then
-            for id, spellID in pairs(sample.addedAuras) do
-                if spellID == LOADED_DICE and not sample.removedAuras[id] then
+            for id, aura in pairs(sample.addedAuras) do
+                if not sample.removedAuras[id] and IsLoadedDiceAura(aura.spellId) then
                     loadedDice = true
                     break
                 end
