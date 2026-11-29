@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.5.0
+
+- play reminder TTS through the voice API (#38)
+- use read-only sampling for tracked buffs (#39)
+- detect fresh rolls sooner for Keep It Rolling (#40)
+- make Roll the Bones expiration lead time configurable (#41)
+
 ## 1.4.0
 
 - Localize the addon list description, settings, tooltips, and custom text-to-speech phrases for all Retail client languages.
