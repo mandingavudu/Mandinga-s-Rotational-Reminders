@@ -1,4 +1,4 @@
-local _, addon = ...
+local _, MRR = ...
 
 local SUBTLETY = 261
 local SHADOW_DANCE = 185313
@@ -6,8 +6,8 @@ local SHADOW_DANCE_AURA = 185422
 local SHADOW_BLADES = 121471
 local VIEWER_SAMPLE_INTERVAL = 0.2
 
-addon.shadowDanceSpellID = SHADOW_DANCE
-addon.shadowBladesSpellID = SHADOW_BLADES
+MRR.shadowDanceSpellID = SHADOW_DANCE
+MRR.shadowBladesSpellID = SHADOW_BLADES
 
 local viewerNames = { "BuffIconCooldownViewer", "BuffBarCooldownViewer" }
 local bindings = {}
@@ -205,7 +205,7 @@ Update = function()
         and previousBlades == true and blades == true
     previousDance, previousBlades, previousFromViewer = dance, blades, fromViewer
     if shouldAlert then
-        addon.PlayReminderAlert("shadowDance", SHADOW_DANCE)
+        MRR.PlayReminderAlert("shadowDance", SHADOW_DANCE)
     end
 end
 
@@ -220,10 +220,10 @@ events:RegisterEvent("PLAYER_REGEN_ENABLED")
 events:RegisterEvent("ADDON_RESTRICTION_STATE_CHANGED")
 events:RegisterEvent("COOLDOWN_VIEWER_DATA_LOADED")
 
-function addon.RefreshShadowDanceTracking()
+function MRR.RefreshShadowDanceTracking()
     local _, class = UnitClass("player")
     local spec = class == "ROGUE" and GetSpecialization()
-    local enabled = addon.settings and addon.settings.shadowDanceEnabled
+    local enabled = MRR.settings and MRR.settings.shadowDanceEnabled
     local shouldTrack = enabled and spec and GetSpecializationInfo(spec) == SUBTLETY and not UnitIsDeadOrGhost("player")
     if shouldTrack then
         events:RegisterUnitEvent("UNIT_AURA", "player")
@@ -260,5 +260,5 @@ events:SetScript("OnEvent", function(_, event, unit)
         return
     end
 
-    addon.RefreshShadowDanceTracking()
+    MRR.RefreshShadowDanceTracking()
 end)

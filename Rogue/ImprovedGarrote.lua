@@ -1,4 +1,4 @@
-local _, addon = ...
+local _, MRR = ...
 
 local ASSASSINATION = 259
 local GARROTE = 703
@@ -6,8 +6,8 @@ local IMPROVED_GARROTE = 392401
 local IMPROVED_GARROTE_TALENT = 381632
 local POST_STEALTH_DURATION = 6
 
-addon.garroteSpellID = GARROTE
-addon.improvedGarroteSpellID = IMPROVED_GARROTE
+MRR.garroteSpellID = GARROTE
+MRR.improvedGarroteSpellID = IMPROVED_GARROTE
 
 local tracking = false
 local wasStealthed, fallbackExpiration, scheduledExpiration, timer
@@ -96,11 +96,11 @@ local function UpdateWarning()
         return
     end
 
-    local delay = expiration - now - addon.settings.improvedGarroteLeadTime
+    local delay = expiration - now - MRR.settings.improvedGarroteLeadTime
     if delay <= 0 then
         CancelTimer()
         warned = true
-        addon.PlayReminderAlert("improvedGarrote", IMPROVED_GARROTE)
+        MRR.PlayReminderAlert("improvedGarrote", IMPROVED_GARROTE)
     elseif expiration ~= scheduledExpiration then
         CancelTimer()
         scheduledExpiration = expiration
@@ -119,10 +119,10 @@ events:RegisterEvent("PLAYER_DEAD")
 events:RegisterEvent("PLAYER_ALIVE")
 events:RegisterEvent("PLAYER_UNGHOST")
 
-function addon.RefreshImprovedGarroteTracking()
+function MRR.RefreshImprovedGarroteTracking()
     local _, class = UnitClass("player")
     local spec = class == "ROGUE" and GetSpecialization()
-    local enabled = addon.settings and addon.settings.improvedGarroteEnabled
+    local enabled = MRR.settings and MRR.settings.improvedGarroteEnabled
     local shouldTrack = enabled == true and spec and GetSpecializationInfo(spec) == ASSASSINATION
         and not UnitIsDeadOrGhost("player")
 
@@ -159,5 +159,5 @@ events:SetScript("OnEvent", function(_, event, unit)
         wasStealthed = nil
         ResetWindow()
     end
-    addon.RefreshImprovedGarroteTracking()
+    MRR.RefreshImprovedGarroteTracking()
 end)

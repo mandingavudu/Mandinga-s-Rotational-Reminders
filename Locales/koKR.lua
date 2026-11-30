@@ -1,6 +1,6 @@
-local _, addon = ...
+local _, MRR = ...
 
-addon:RegisterLocale("koKR", {
+MRR:RegisterLocale("koKR", {
     TEXT_TO_SPEECH = "텍스트 음성 변환",
     ALERT_SOUND = "경고음",
     ENABLE_REMINDER = "%s 알림 사용",

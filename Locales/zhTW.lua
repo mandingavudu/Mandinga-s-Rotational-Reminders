@@ -1,6 +1,6 @@
-local _, addon = ...
+local _, MRR = ...
 
-addon:RegisterLocale("zhTW", {
+MRR:RegisterLocale("zhTW", {
     TEXT_TO_SPEECH = "文字轉語音",
     ALERT_SOUND = "提醒音效",
     ENABLE_REMINDER = "啟用%s提醒",

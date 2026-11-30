@@ -1,4 +1,4 @@
-local _, addon = ...
+local _, MRR = ...
 
 local OUTLAW = 260
 local PREPARATION = 1277933
@@ -9,8 +9,8 @@ local preparationCooldowns = {
     271877, -- Blade Rush
 }
 
-addon.preparationSpellID = PREPARATION
-addon.preparationCooldownSpellIDs = preparationCooldowns
+MRR.preparationSpellID = PREPARATION
+MRR.preparationCooldownSpellIDs = preparationCooldowns
 
 local function GetPreparationAlert(sample)
     local now = GetTime()
@@ -40,4 +40,4 @@ local function GetPreparationAlert(sample)
     return Enum.CooldownViewerAlertEventType.Available
 end
 
-addon.RegisterCooldownReminder(OUTLAW, "preparation", PREPARATION, GetPreparationAlert, preparationCooldowns)
+MRR.RegisterCooldownReminder(OUTLAW, "preparation", PREPARATION, GetPreparationAlert, preparationCooldowns)

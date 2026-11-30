@@ -1,12 +1,12 @@
-local _, addon = ...
+local _, MRR = ...
 
 local OUTLAW = 260
 local KEEP_IT_ROLLING = 381989
 
-addon.keepItRollingSpellID = KEEP_IT_ROLLING
+MRR.keepItRollingSpellID = KEEP_IT_ROLLING
 
-addon.RegisterCooldownReminder(OUTLAW, "keepItRolling", KEEP_IT_ROLLING, function(sample)
-    local roll = addon.GetRollTheBonesChanges(sample)
+MRR.RegisterCooldownReminder(OUTLAW, "keepItRolling", KEEP_IT_ROLLING, function(sample)
+    local roll = MRR.GetRollTheBonesChanges(sample)
     local ready = sample.ready[KEEP_IT_ROLLING]
     if roll.cast and roll.stage == nil then
         -- A visible stage may still be the previous roll when the cast succeeds.
