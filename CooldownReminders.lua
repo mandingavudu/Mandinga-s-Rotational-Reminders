@@ -1,4 +1,4 @@
-local _, addon = ...
+local _, MRR = ...
 
 local GLOBAL_COOLDOWN = 61304
 
@@ -9,7 +9,7 @@ local readyOnGlobalCooldown = {}
 local ticker
 local updateQueued = false
 
-function addon.RegisterCooldownReminder(specID, key, spellID, getAlert, castSpellIDs)
+function MRR.RegisterCooldownReminder(specID, key, spellID, getAlert, castSpellIDs)
     local group = groups[specID]
     if not group then
         group = { reminders = {}, spellIDs = {}, castSpellIDs = {} }
@@ -93,10 +93,10 @@ local function Update()
         end
     end
 
-    local settings = addon.settings
+    local settings = MRR.settings
     for _, reminder in ipairs(activeGroup.reminders) do
         if settings[reminder.enabledKey] and reminder.getAlert(sample) then
-            addon.PlayReminderAlert(reminder.key, reminder.spellID)
+            MRR.PlayReminderAlert(reminder.key, reminder.spellID)
         end
     end
     wipe(readyOnGlobalCooldown)
@@ -121,9 +121,9 @@ events:RegisterEvent("PLAYER_DEAD")
 events:RegisterEvent("PLAYER_ALIVE")
 events:RegisterEvent("PLAYER_UNGHOST")
 
-function addon.RefreshCooldownReminderTracking()
+function MRR.RefreshCooldownReminderTracking()
     local spec = GetSpecialization()
-    local settings = addon.settings
+    local settings = MRR.settings
     local group = spec and settings and groups[GetSpecializationInfo(spec)]
     local enabled
     if group and not UnitIsDeadOrGhost("player") then
@@ -214,6 +214,6 @@ events:SetScript("OnEvent", function(_, event, unit, update, spellID)
         sample.enteredCombat = true
         QueueUpdate()
     elseif event ~= "PLAYER_SPECIALIZATION_CHANGED" or (not issecretvalue(unit) and unit == "player") then
-        addon.RefreshCooldownReminderTracking()
+        MRR.RefreshCooldownReminderTracking()
     end
 end)

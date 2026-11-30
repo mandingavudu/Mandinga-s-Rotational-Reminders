@@ -1,14 +1,14 @@
-local _, addon = ...
+local _, MRR = ...
 
 local clientLocale = GetLocale()
 
-addon.L = setmetatable({}, {
+MRR.L = setmetatable({}, {
     __index = function(_, key)
         return key
     end,
 })
 
-function addon:RegisterLocale(locale, strings)
+function MRR:RegisterLocale(locale, strings)
     if locale == "enUS" or locale == clientLocale then
         for key, value in pairs(strings) do
             self.L[key] = value

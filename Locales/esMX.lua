@@ -1,6 +1,6 @@
-local _, addon = ...
+local _, MRR = ...
 
-addon:RegisterLocale("esMX", {
+MRR:RegisterLocale("esMX", {
     TEXT_TO_SPEECH = "Texto a voz",
     ALERT_SOUND = "Sonido de alerta",
     ENABLE_REMINDER = "Activar recordatorio de %s",

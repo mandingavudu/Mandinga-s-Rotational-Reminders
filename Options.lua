@@ -1,6 +1,6 @@
-local addonName, addon = ...
+local addonName, MRR = ...
 
-local L = addon.L
+local L = MRR.L
 local TEXT_TO_SPEECH = Enum.CooldownViewerSound.TextToSpeech
 local textToSpeechLabel = COOLDOWN_VIEWER_SETTINGS_ALERT_LABEL_SOUND_TYPE_TEXT_TO_SPEECH or TEXT_TO_SPEECH_LABEL
     or L.TEXT_TO_SPEECH
@@ -35,12 +35,12 @@ function MandingasRotationalRemindersCheckboxRowMixin:Release()
 end
 
 local function GetSettingsSpellName(spellID, fallbackName)
-    return addon.GetReminderSpellName(spellID) or fallbackName
+    return MRR.GetReminderSpellName(spellID) or fallbackName
 end
 
 local function RegisterLeadTime(category, reminder, variable, enabledControl, enabledSetting)
     local minLead, maxLead = 0.5, 5
-    local settings = addon.settings
+    local settings = MRR.settings
     local key = reminder.key .. "LeadTime"
     local lead = settings[key]
     if type(lead) ~= "number" or not (lead >= minLead and lead <= maxLead) then
@@ -63,7 +63,7 @@ local function RegisterLeadTime(category, reminder, variable, enabledControl, en
 end
 
 local function RegisterReminder(category, layout, reminder)
-    local settings = addon.settings
+    local settings = MRR.settings
     local enabledKey = reminder.key .. "Enabled"
     local combatOnlyKey = reminder.key .. "CombatOnly"
     local soundKey = reminder.key .. "Sound"
@@ -129,9 +129,9 @@ local function RegisterReminder(category, layout, reminder)
                     MenuTemplates.SetUtilityButtonTooltipText(preview, COOLDOWN_VIEWER_SETTINGS_ALERT_MENU_PLAY_SAMPLE)
                     MenuTemplates.SetUtilityButtonClickHandler(preview, function()
                         if previewText then
-                            addon.SpeakReminderText(previewText)
+                            MRR.SpeakReminderText(previewText)
                         else
-                            addon.PlayReminderSound(sound, reminder.spellID)
+                            MRR.PlayReminderSound(sound, reminder.spellID)
                         end
                     end)
                     if button.Layout then
@@ -142,7 +142,7 @@ local function RegisterReminder(category, layout, reminder)
         end
 
         AddSoundWithPreview(fullTTSLabel, TEXT_TO_SPEECH, spellName)
-        local alternateText = alternateTTSSound and addon.GetReminderTTSText(alternateTTSSound)
+        local alternateText = alternateTTSSound and MRR.GetReminderTTSText(alternateTTSSound)
         if alternateText then
             AddSoundWithPreview(("%s (%s)"):format(textToSpeechLabel, alternateText), alternateTTSSound, alternateText)
         end
@@ -162,74 +162,74 @@ local function RegisterRogueOptions(parentCategory)
     local category, layout = Settings.RegisterVerticalLayoutSubcategory(parentCategory, LOCALIZED_CLASS_NAMES_MALE.ROGUE)
     local _, subtletyName = GetSpecializationInfoForSpecID(261)
     layout:AddInitializer(CreateSettingsListSectionHeaderInitializer(subtletyName))
-    local shadowDanceName = GetSettingsSpellName(addon.shadowDanceSpellID, L.SHADOW_DANCE)
-    local shadowBladesName = GetSettingsSpellName(addon.shadowBladesSpellID, L.SHADOW_BLADES)
+    local shadowDanceName = GetSettingsSpellName(MRR.shadowDanceSpellID, L.SHADOW_DANCE)
+    local shadowBladesName = GetSettingsSpellName(MRR.shadowBladesSpellID, L.SHADOW_BLADES)
     RegisterReminder(category, layout, {
         key = "shadowDance",
         variable = "SHADOW_DANCE",
-        spellID = addon.shadowDanceSpellID,
+        spellID = MRR.shadowDanceSpellID,
         spellName = shadowDanceName,
         tooltip = L.SHADOW_DANCE_TOOLTIP:format(shadowDanceName, shadowBladesName),
-        refreshTracking = addon.RefreshShadowDanceTracking,
+        refreshTracking = MRR.RefreshShadowDanceTracking,
     })
     local _, assassinationName = GetSpecializationInfoForSpecID(259)
     layout:AddInitializer(CreateSettingsListSectionHeaderInitializer(assassinationName))
-    local improvedGarroteName = GetSettingsSpellName(addon.improvedGarroteSpellID, L.IMPROVED_GARROTE)
-    local garroteName = GetSettingsSpellName(addon.garroteSpellID, L.GARROTE)
+    local improvedGarroteName = GetSettingsSpellName(MRR.improvedGarroteSpellID, L.IMPROVED_GARROTE)
+    local garroteName = GetSettingsSpellName(MRR.garroteSpellID, L.GARROTE)
     RegisterReminder(category, layout, {
         key = "improvedGarrote",
         variable = "IMPROVED_GARROTE",
-        spellID = addon.improvedGarroteSpellID,
-        alternateTTSSound = addon.GARROTE_TTS,
+        spellID = MRR.improvedGarroteSpellID,
+        alternateTTSSound = MRR.GARROTE_TTS,
         spellName = improvedGarroteName,
         tooltip = L.IMPROVED_GARROTE_TOOLTIP:format(improvedGarroteName, improvedGarroteName, garroteName),
         defaultLeadTime = 1.5,
-        refreshTracking = addon.RefreshImprovedGarroteTracking,
+        refreshTracking = MRR.RefreshImprovedGarroteTracking,
     })
 
     local _, outlawName = GetSpecializationInfoForSpecID(260)
     layout:AddInitializer(CreateSettingsListSectionHeaderInitializer(outlawName))
-    local rollTheBonesName = GetSettingsSpellName(addon.rollTheBonesSpellID, L.ROLL_THE_BONES)
-    local loadedDiceName = GetSettingsSpellName(addon.loadedDiceSpellID, L.LOADED_DICE)
+    local rollTheBonesName = GetSettingsSpellName(MRR.rollTheBonesSpellID, L.ROLL_THE_BONES)
+    local loadedDiceName = GetSettingsSpellName(MRR.loadedDiceSpellID, L.LOADED_DICE)
     RegisterReminder(category, layout, {
         key = "rollTheBones",
         variable = "ROLL_THE_BONES",
-        spellID = addon.rollTheBonesSpellID,
+        spellID = MRR.rollTheBonesSpellID,
         spellName = rollTheBonesName,
-        customSound = addon.ROLL_THE_BONES_CAST_SOUND,
+        customSound = MRR.ROLL_THE_BONES_CAST_SOUND,
         customSoundLabel = L.ROLL_THE_BONES_CAST_SOUND:format(rollTheBonesName),
-        alternateTTSSound = addon.ROLL_THE_BONES_TTS,
+        alternateTTSSound = MRR.ROLL_THE_BONES_TTS,
         tooltip = L.ROLL_THE_BONES_TOOLTIP:format(rollTheBonesName, loadedDiceName),
         defaultLeadTime = 2,
-        refreshTracking = addon.RefreshCooldownReminderTracking,
+        refreshTracking = MRR.RefreshCooldownReminderTracking,
     })
-    local keepItRollingName = GetSettingsSpellName(addon.keepItRollingSpellID, L.KEEP_IT_ROLLING)
+    local keepItRollingName = GetSettingsSpellName(MRR.keepItRollingSpellID, L.KEEP_IT_ROLLING)
     local undermine = C_Map.GetMapInfo(2346)
     local undermineName = undermine and undermine.name or L.UNDERMINE
     RegisterReminder(category, layout, {
         key = "keepItRolling",
         variable = "KEEP_IT_ROLLING",
-        spellID = addon.keepItRollingSpellID,
+        spellID = MRR.keepItRollingSpellID,
         spellName = keepItRollingName,
-        customSound = addon.JACKPOT_SOUND,
+        customSound = MRR.JACKPOT_SOUND,
         customSoundLabel = L.UNDERMINE_JACKPOT_SOUND:format(undermineName),
-        alternateTTSSound = addon.KEEP_IT_ROLLING_TTS,
+        alternateTTSSound = MRR.KEEP_IT_ROLLING_TTS,
         tooltip = L.KEEP_IT_ROLLING_TOOLTIP:format(keepItRollingName, rollTheBonesName),
-        refreshTracking = addon.RefreshCooldownReminderTracking,
+        refreshTracking = MRR.RefreshCooldownReminderTracking,
     })
-    local preparationName = GetSettingsSpellName(addon.preparationSpellID, L.PREPARATION)
-    local preparationCooldowns = addon.preparationCooldownSpellIDs
+    local preparationName = GetSettingsSpellName(MRR.preparationSpellID, L.PREPARATION)
+    local preparationCooldowns = MRR.preparationCooldownSpellIDs
     RegisterReminder(category, layout, {
         key = "preparation",
         variable = "PREPARATION",
-        spellID = addon.preparationSpellID,
+        spellID = MRR.preparationSpellID,
         spellName = preparationName,
         tooltip = L.PREPARATION_TOOLTIP:format(
             GetSettingsSpellName(preparationCooldowns[1], L.ADRENALINE_RUSH),
             GetSettingsSpellName(preparationCooldowns[2], L.KILLING_SPREE),
             GetSettingsSpellName(preparationCooldowns[3], L.BLADE_RUSH),
             preparationName),
-        refreshTracking = addon.RefreshCooldownReminderTracking,
+        refreshTracking = MRR.RefreshCooldownReminderTracking,
     })
 
     Settings.RegisterAddOnCategory(category)
@@ -239,12 +239,12 @@ local function RegisterOptions()
     if type(MandingasRotationalRemindersDB) ~= "table" then
         MandingasRotationalRemindersDB = {}
     end
-    addon.settings = MandingasRotationalRemindersDB
+    MRR.settings = MandingasRotationalRemindersDB
 
     local title = C_AddOns.GetAddOnMetadata(addonName, "Title") or addonName
     local category, layout = Settings.RegisterVerticalLayoutCategory(title)
     layout:AddInitializer(CreateSettingsListSectionHeaderInitializer(AUDIO_LABEL))
-    local settings = addon.settings
+    local settings = MRR.settings
     if type(settings.duplicateSoundEffects) ~= "boolean" then
         settings.duplicateSoundEffects = true
     end

@@ -1,4 +1,4 @@
-local _, addon = ...
+local _, MRR = ...
 
 local OUTLAW = 260
 local ROLL_THE_BONES = 315508
@@ -20,8 +20,8 @@ local rollAuras = {
 }
 local buffViewers = { "BuffIconCooldownViewer", "BuffBarCooldownViewer" }
 
-addon.rollTheBonesSpellID = ROLL_THE_BONES
-addon.loadedDiceSpellID = LOADED_DICE
+MRR.rollTheBonesSpellID = ROLL_THE_BONES
+MRR.loadedDiceSpellID = LOADED_DICE
 
 local function GetAuraExpiration(aura)
     if not issecretvalue(aura) and type(aura) == "table" then
@@ -91,7 +91,7 @@ end
 local function GetStageByName(name)
     if not issecretvalue(name) and type(name) == "string" then
         for stage, spellID in ipairs(rollAuras) do
-            if name == addon.GetReminderSpellName(spellID) then
+            if name == MRR.GetReminderSpellName(spellID) then
                 return stage
             end
         end
@@ -322,7 +322,7 @@ local function ReadRollTheBonesState(sample, needsLoadedDice)
     end
 
     local needsRollID = active and not rollID and sample.lastRoll and sample.lastRoll.rollID
-    local needsExpiration = addon.settings.rollTheBonesEnabled and active == true and not expiresAt
+    local needsExpiration = MRR.settings.rollTheBonesEnabled and active == true and not expiresAt
     if needsExpiration then
         expiresAt = GetAuraExpiration(ReadAuraInstance(rollID or instanceID))
     end
@@ -331,7 +331,7 @@ local function ReadRollTheBonesState(sample, needsLoadedDice)
         for _, viewerName in ipairs(buffViewers) do
             local viewer = _G[viewerName]
             if not issecretvalue(viewer) and viewer then
-                local readExpiration = addon.settings.rollTheBonesEnabled and not expiresAt
+                local readExpiration = MRR.settings.rollTheBonesEnabled and not expiresAt
                 local ok, viewerStage, viewerDice, viewerActive, viewerInstanceID, trackerID, viewerExpiresAt =
                     pcall(ReadViewerAuras, viewer, readExpiration)
                 if ok then
@@ -356,7 +356,7 @@ local function ReadRollTheBonesState(sample, needsLoadedDice)
     }
 end
 
-function addon.GetRollTheBonesChanges(sample)
+function MRR.GetRollTheBonesChanges(sample)
     if sample.roll then
         return sample.roll
     end
@@ -371,7 +371,7 @@ function addon.GetRollTheBonesChanges(sample)
     end
     local checkReroll = sample.recharged[cooldownID] or (sample.enteredCombat and ready == true)
     local cast = sample.casts[ROLL_THE_BONES] or sample.casts[ROLL_THE_BONES_AURA]
-    local roll = ReadRollTheBonesState(sample, addon.settings.rollTheBonesEnabled
+    local roll = ReadRollTheBonesState(sample, MRR.settings.rollTheBonesEnabled
         and (checkReroll or (sample.diceSnapshotUntil and sample.diceSnapshotUntil >= GetTime())))
     roll.checkReroll, roll.cast, roll.ready = checkReroll, cast, ready
     local previous = sample.lastRoll
@@ -474,7 +474,7 @@ local function GetExpirationAlert(sample, roll, now)
     end
 
     local remaining = window.expiresAt and window.expiresAt - now
-    local leadTime = addon.settings.rollTheBonesLeadTime
+    local leadTime = MRR.settings.rollTheBonesLeadTime
     if roll.ready == true and roll.active == true and not window.warned
         and remaining and remaining > 0 and remaining <= leadTime then
         window.warned = true
@@ -521,11 +521,11 @@ local function GetRerollAlert(sample, roll, now)
 end
 
 local function GetRollAlert(sample)
-    local roll = addon.GetRollTheBonesChanges(sample)
+    local roll = MRR.GetRollTheBonesChanges(sample)
     local now = GetTime()
     local expiryAlert = GetExpirationAlert(sample, roll, now)
     return GetRerollAlert(sample, roll, now) or expiryAlert
 end
 
-addon.RegisterCooldownReminder(OUTLAW, "rollTheBones", ROLL_THE_BONES, GetRollAlert,
+MRR.RegisterCooldownReminder(OUTLAW, "rollTheBones", ROLL_THE_BONES, GetRollAlert,
     { ROLL_THE_BONES, ROLL_THE_BONES_AURA, KEEP_IT_ROLLING })
