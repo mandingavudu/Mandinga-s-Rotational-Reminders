@@ -5,6 +5,8 @@ MRR:RegisterLocale("esES", {
     ALERT_SOUND = "Sonido de alerta",
     ENABLE_REMINDER = "Activar recordatorio de %s",
     IN_COMBAT_ONLY = "Solo en combate",
+    FORCE_COMBAT_ONLY = "Forzar solo en combate",
+    FORCE_COMBAT_ONLY_TOOLTIP = "Limita todos los recordatorios al combate. Si se desactiva, se aplica el ajuste de cada recordatorio.",
     DUPLICATE_SOUND_EFFECTS = "Duplicar sonidos sin texto a voz",
     DUPLICATE_SOUND_EFFECTS_TOOLTIP = "Reproduce dos copias simultáneas de cada efecto sonoro de alerta para aumentar el volumen. El texto a voz se reproduce una vez por alerta.",
     DECIMAL_SEPARATOR = ",",

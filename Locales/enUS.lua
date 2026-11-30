@@ -5,6 +5,8 @@ MRR:RegisterLocale("enUS", {
     ALERT_SOUND = "Alert sound",
     ENABLE_REMINDER = "Enable %s reminder",
     IN_COMBAT_ONLY = "In combat only",
+    FORCE_COMBAT_ONLY = "Force combat only",
+    FORCE_COMBAT_ONLY_TOOLTIP = "Restricts all reminders to combat. When off, each reminder follows its own setting.",
     DUPLICATE_SOUND_EFFECTS = "Duplicate non-TTS sounds",
     DUPLICATE_SOUND_EFFECTS_TOOLTIP = "Plays two simultaneous copies of each alert sound effect for extra volume. Text-to-speech plays once per alert.",
     DECIMAL_SEPARATOR = ".",

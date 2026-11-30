@@ -5,6 +5,8 @@ MRR:RegisterLocale("koKR", {
     ALERT_SOUND = "경고음",
     ENABLE_REMINDER = "%s 알림 사용",
     IN_COMBAT_ONLY = "전투 중에만",
+    FORCE_COMBAT_ONLY = "전투 중에만 알림 강제",
+    FORCE_COMBAT_ONLY_TOOLTIP = "모든 알림을 전투 중에만 재생합니다. 끄면 각 알림의 개별 설정이 적용됩니다.",
     DUPLICATE_SOUND_EFFECTS = "음성 안내 외 경고음 겹쳐 재생",
     DUPLICATE_SOUND_EFFECTS_TOOLTIP = "각 경고음을 동시에 두 번 재생하여 소리를 키웁니다. 텍스트 음성 변환은 알림당 한 번만 재생됩니다.",
     DECIMAL_SEPARATOR = ".",

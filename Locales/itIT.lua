@@ -5,6 +5,8 @@ MRR:RegisterLocale("itIT", {
     ALERT_SOUND = "Suono di avviso",
     ENABLE_REMINDER = "Attiva promemoria per %s",
     IN_COMBAT_ONLY = "Solo in combattimento",
+    FORCE_COMBAT_ONLY = "Forza solo in combattimento",
+    FORCE_COMBAT_ONLY_TOOLTIP = "Limita tutti i promemoria al combattimento. Quando è disattivata, vale l’impostazione di ogni promemoria.",
     DUPLICATE_SOUND_EFFECTS = "Raddoppia i suoni senza sintesi vocale",
     DUPLICATE_SOUND_EFFECTS_TOOLTIP = "Riproduce due copie simultanee di ogni effetto sonoro di avviso per aumentarne il volume. La sintesi vocale viene riprodotta una volta per avviso.",
     DECIMAL_SEPARATOR = ",",
