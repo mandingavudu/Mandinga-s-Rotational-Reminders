@@ -8,6 +8,8 @@ Settings, tooltips, and custom text-to-speech phrases follow your Retail client 
 
 Open **Options → AddOns → Mandinga's Rotational Reminders** or type `/mrr` to open the main settings page. Open the **Rogue** subpage to toggle reminders and choose their sounds. Each reminder has an **In combat only** checkbox, which is off by default. By default, every reminder uses text-to-speech (TTS) to announce its localized spell name. The sound picker includes the Cooldown Manager catalog when available. Sound effects play through **Gameplay SFX**.
 
+On the main page, **Force combat only** restricts all reminders to combat. With it off, the default, each reminder follows its own setting.
+
 Under **Audio**, **Duplicate non-TTS sounds** plays two simultaneous copies of each alert sound effect for extra volume. It is enabled by default. Text-to-speech plays once per alert.
 
 ### Available reminders
@@ -53,6 +55,8 @@ Uma coleção de lembretes de rotação por classe e especialização para World
 As configurações, as dicas de interface e as frases personalizadas de texto em fala seguem o idioma do seu cliente Retail.
 
 Abra **Opções → AddOns → Mandinga's Rotational Reminders** ou digite `/mrr` para abrir a página principal de configurações. Na subpágina **Ladino**, você pode ativar ou desativar os lembretes e escolher seus sons. Cada lembrete tem a opção **Apenas em combate**, desativada por padrão. Por padrão, todos os lembretes anunciam o nome localizado da habilidade por texto em fala (TTS). O seletor inclui o catálogo do Gerenciador de Recarga quando disponível. Os efeitos sonoros usam a categoria **Gameplay SFX**.
+
+Na página principal, **Forçar apenas em combate** faz com que todos os lembretes toquem apenas em combate. Quando a opção está desativada, como vem por padrão, vale a configuração de cada lembrete.
 
 Em **Áudio**, a opção **Duplicar sons sem TTS** toca duas cópias simultâneas do efeito sonoro de cada aviso para aumentar o volume. A opção vem ativada por padrão. O texto em fala toca uma vez por aviso.
 

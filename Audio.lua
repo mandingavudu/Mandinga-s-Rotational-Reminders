@@ -73,7 +73,7 @@ end
 
 function MRR.PlayReminderAlert(key, spellID)
     local settings = MRR.settings
-    if settings[key .. "CombatOnly"] and not InCombatLockdown() then
+    if (settings.forceCombatOnly or settings[key .. "CombatOnly"]) and not InCombatLockdown() then
         return
     end
     MRR.PlayReminderSound(settings[key .. "Sound"], spellID)

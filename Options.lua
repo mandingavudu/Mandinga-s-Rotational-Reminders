@@ -243,8 +243,15 @@ local function RegisterOptions()
 
     local title = C_AddOns.GetAddOnMetadata(addonName, "Title") or addonName
     local category, layout = Settings.RegisterVerticalLayoutCategory(title)
-    layout:AddInitializer(CreateSettingsListSectionHeaderInitializer(AUDIO_LABEL))
     local settings = MRR.settings
+    if type(settings.forceCombatOnly) ~= "boolean" then
+        settings.forceCombatOnly = false
+    end
+    local combatOnlySetting = Settings.RegisterAddOnSetting(category, addonName .. "_FORCE_COMBAT_ONLY",
+        "forceCombatOnly", settings, Settings.VarType.Boolean, L.FORCE_COMBAT_ONLY, false)
+    Settings.CreateCheckbox(category, combatOnlySetting, L.FORCE_COMBAT_ONLY_TOOLTIP)
+
+    layout:AddInitializer(CreateSettingsListSectionHeaderInitializer(AUDIO_LABEL))
     if type(settings.duplicateSoundEffects) ~= "boolean" then
         settings.duplicateSoundEffects = true
     end

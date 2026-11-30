@@ -5,6 +5,8 @@ MRR:RegisterLocale("zhCN", {
     ALERT_SOUND = "提醒音效",
     ENABLE_REMINDER = "启用%s提醒",
     IN_COMBAT_ONLY = "仅在战斗中",
+    FORCE_COMBAT_ONLY = "强制仅在战斗中提醒",
+    FORCE_COMBAT_ONLY_TOOLTIP = "所有提醒仅在战斗中触发。关闭后，每个提醒将使用各自的设置。",
     DUPLICATE_SOUND_EFFECTS = "叠加播放非语音音效",
     DUPLICATE_SOUND_EFFECTS_TOOLTIP = "同时播放两份提醒音效以提高音量。每次提醒只播放一次文本转语音。",
     DECIMAL_SEPARATOR = ".",
