@@ -38,5 +38,7 @@ MRR:RegisterLocale("ptBR", {
     ADRENALINE_RUSH = "Adrenalina",
     KILLING_SPREE = "Matança",
     BLADE_RUSH = "Ímpeto da Lâmina",
+    BLADE_FLURRY = "Rajada de Lâminas",
+    SPELL_READY_TOOLTIP = "Toca um aviso quando %s fica disponível novamente.",
     PREPARATION_TOOLTIP = "Verifica as recargas após você usar %s, %s ou %s. Avisa se %s estiver pronta e as três habilidades estiverem em recarga.",
 })

@@ -40,6 +40,8 @@ MRR:RegisterLocale("deDE", {
     ADRENALINE_RUSH = "Adrenalinrausch",
     KILLING_SPREE = "Mordlust",
     BLADE_RUSH = "Klingenansturm",
+    BLADE_FLURRY = "Klingenwirbel",
+    SPELL_READY_TOOLTIP = "Spielt einen Warnton ab, sobald %s wieder bereit ist.",
     PREPARATION_TOOLTIP = "Prüft nach dem Einsatz von %s, %s oder %s die Abklingzeiten."
         .. " Warnt, wenn %s bereit ist und alle drei Fähigkeiten Abklingzeit haben.",
 })

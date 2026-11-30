@@ -40,6 +40,8 @@ MRR:RegisterLocale("frFR", {
     ADRENALINE_RUSH = "Poussée d'adrénaline",
     KILLING_SPREE = "Série meurtrière",
     BLADE_RUSH = "Volée de lames",
+    BLADE_FLURRY = "Déluge de lames",
+    SPELL_READY_TOOLTIP = "Joue une alerte lorsque %s est de nouveau disponible.",
     PREPARATION_TOOLTIP = "Vérifie les temps de recharge après l’utilisation de %s, de %s ou de %s."
         .. " Vous avertit si %s est disponible et que les trois techniques sont en cours de recharge.",
 })

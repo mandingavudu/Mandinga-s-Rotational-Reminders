@@ -27,6 +27,7 @@ Plays an alert once before the `Improved Garrote` buff expires. Set the lead tim
 - `Roll the Bones` alerts before the buff expires while the spell is ready. Set the lead time from 0.5 to 5 seconds on the **Rogue** subpage. It defaults to 2 seconds. If Retail hides the timer, the addon estimates it from your `Roll the Bones` and `Keep It Rolling` casts. On combat entry or recharge, it alerts if the spell is ready and you have no active roll, a stage 1 roll, or a stage 2 roll with `Loaded Dice` active. The sound picker also offers the spell’s cast sound at boosted volume.
 - `Keep It Rolling` alerts when it finishes recharging with a stage 3 or 4 roll, or when a new roll of stage 3 or 4 is applied while it is ready. The sound picker also offers the Jackpot sound from the Liberation of Undermine tier sets.
 - `Preparation` checks after you cast `Adrenaline Rush`, `Killing Spree`, or `Blade Rush`. It alerts if `Preparation` is ready and all three spells are on cooldown.
+- `Blade Flurry`, `Blade Rush`, `Killing Spree`, and `Adrenaline Rush` each have a reminder that plays when the ability comes off cooldown, including when `Preparation` resets it.
 
 In English, `Roll the Bones` and `Keep It Rolling` offer the short text-to-speech phrases “Roll” and “Jackpot” in their sound pickers. A stage-based alert can play later in the same roll if Retail exposes the stage after the trigger.
 
@@ -41,6 +42,7 @@ For the reminders you use, add the buffs below to a visible **Tracked Buffs** or
 | `Roll the Bones` (stage 2 alert) | Also track `Loaded Dice` to cover stage 2 | Confirms `Loaded Dice` is active when you enter combat or `Roll the Bones` recharges. |
 | `Keep It Rolling` | `Roll the Bones` | Detects a stage 3 or 4 roll. |
 | `Improved Garrote` and `Preparation` | None | Both reminders work with the Cooldown Manager disabled. |
+| `Blade Flurry`, `Blade Rush`, `Killing Spree`, and `Adrenaline Rush` | None | Their cooldown reminders work with the Cooldown Manager disabled. |
 
 Roll stage detection can use the tracked bar’s exact localized result name or an original icon unique to that stage. If you customize the bar, use the localized result name as the entire label to keep the text fallback working.
 
@@ -75,6 +77,7 @@ Toca um aviso uma vez antes de terminar o efeito de `Garrote Aprimorado`. Ajuste
 - `Golpe de Sorte` avisa antes de o efeito terminar quando a habilidade está pronta. Ajuste a antecedência de 0,5 a 5 segundos na subpágina **Ladino**. O padrão é de 2 segundos. Se o Retail ocultar o temporizador, o addon estima o tempo a partir das ativações de `Golpe de Sorte` e `Sorte Grande`. Ao entrar em combate ou ao terminar a recarga, avisa se a habilidade estiver pronta e você estiver sem efeito ativo, no estágio 1 ou no estágio 2 com o bônus de `Dados Viciados` ativo. O seletor também oferece o som da habilidade com volume reforçado.
 - `Sorte Grande` avisa quando a recarga acaba com um resultado de `Golpe de Sorte` no estágio 3 ou 4, ou quando você obtém um resultado nesses estágios com `Sorte Grande` pronta. O seletor também oferece o som de jackpot dos conjuntos de classe da Libertação da Inframina.
 - `Preparação` verifica as recargas após você usar `Adrenalina`, `Matança` ou `Ímpeto da Lâmina`. Avisa se `Preparação` estiver pronta e as três habilidades estiverem em recarga.
+- `Rajada de Lâminas`, `Ímpeto da Lâmina`, `Matança` e `Adrenalina` têm lembretes individuais que tocam quando a habilidade fica disponível, inclusive quando `Preparação` zera a recarga.
 
 Em português do Brasil, `Golpe de Sorte` e `Sorte Grande` oferecem as frases curtas “Role” e “Jackpot” no seletor de sons. Se o Retail revelar o estágio com atraso, o aviso ainda pode tocar durante a mesma rolagem.
 
@@ -89,6 +92,7 @@ Para os lembretes que você usa, adicione os bônus da tabela a uma seção vis�
 | `Golpe de Sorte` (aviso no estágio 2) | Rastreie também `Dados Viciados` para cobrir o estágio 2 | Confirma que `Dados Viciados` está ativo ao entrar em combate ou ao terminar a recarga de `Golpe de Sorte`. |
 | `Sorte Grande` | `Golpe de Sorte` | Identifica uma rolagem no estágio 3 ou 4. |
 | `Garrote Aprimorado` e `Preparação` | Nenhum | Os dois lembretes funcionam com o Gerenciador de Recarga desativado. |
+| `Rajada de Lâminas`, `Ímpeto da Lâmina`, `Matança` e `Adrenalina` | Nenhum | Os lembretes de recarga funcionam com o Gerenciador de Recarga desativado. |
 
 Para identificar o estágio da rolagem, o addon pode usar o nome localizado exato do resultado na barra rastreada ou um ícone original exclusivo daquele estágio. Se personalizar a barra, use apenas o nome localizado do resultado no texto para manter essa forma de identificação.
 

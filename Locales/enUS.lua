@@ -40,5 +40,7 @@ MRR:RegisterLocale("enUS", {
     ADRENALINE_RUSH = "Adrenaline Rush",
     KILLING_SPREE = "Killing Spree",
     BLADE_RUSH = "Blade Rush",
+    BLADE_FLURRY = "Blade Flurry",
+    SPELL_READY_TOOLTIP = "Plays an alert when %s is ready again.",
     PREPARATION_TOOLTIP = "Checks after casting %s, %s, or %s. Alerts if %s is ready and all three spells are on cooldown.",
 })
