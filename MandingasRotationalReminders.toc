@@ -24,3 +24,4 @@ Rogue\RollTheBones.lua
 Rogue\KeepItRolling.lua
 Rogue\Preparation.lua
 Options.lua
+Options.xml

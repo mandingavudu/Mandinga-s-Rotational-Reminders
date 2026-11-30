@@ -1,0 +1,22 @@
+<Ui xmlns="http://www.blizzard.com/wow/ui/">
+    <Frame name="MandingasRotationalRemindersCheckboxRowTemplate" inherits="SettingsCheckboxControlTemplate"
+        mixin="MandingasRotationalRemindersCheckboxRowMixin" virtual="true">
+        <Frames>
+            <CheckButton parentKey="CombatOnlyCheckbox" inherits="SettingsCheckboxTemplate">
+                <Anchors>
+                    <Anchor point="LEFT" relativePoint="CENTER" x="-20"/>
+                </Anchors>
+            </CheckButton>
+        </Frames>
+        <Layers>
+            <Layer level="OVERLAY">
+                <FontString parentKey="CombatOnlyText" inherits="GameFontNormal" justifyH="LEFT">
+                    <Anchors>
+                        <Anchor point="LEFT" relativeKey="$parent.CombatOnlyCheckbox" relativePoint="RIGHT" x="5"/>
+                        <Anchor point="RIGHT" x="-10"/>
+                    </Anchors>
+                </FontString>
+            </Layer>
+        </Layers>
+    </Frame>
+</Ui>

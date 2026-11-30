@@ -4,6 +4,7 @@ addon:RegisterLocale("ruRU", {
     TEXT_TO_SPEECH = "Озвучивание текста",
     ALERT_SOUND = "Звук оповещения",
     ENABLE_REMINDER = "Включить напоминание «%s»",
+    IN_COMBAT_ONLY = "Только в бою",
     DUPLICATE_SOUND_EFFECTS = "Удваивать звуки без озвучивания",
     DUPLICATE_SOUND_EFFECTS_TOOLTIP = "Одновременно воспроизводит две копии каждого звукового эффекта оповещения, чтобы он звучал громче. Текст озвучивается один раз за оповещение.",
     DECIMAL_SEPARATOR = ",",

@@ -4,6 +4,7 @@ addon:RegisterLocale("ptBR", {
     TEXT_TO_SPEECH = "Texto em Fala",
     ALERT_SOUND = "Som do aviso",
     ENABLE_REMINDER = "Ativar lembrete de %s",
+    IN_COMBAT_ONLY = "Apenas em combate",
     DUPLICATE_SOUND_EFFECTS = "Duplicar sons sem TTS",
     DUPLICATE_SOUND_EFFECTS_TOOLTIP = "Toca duas cópias simultâneas do efeito sonoro do addon para aumentar o volume. O texto em fala toca uma vez por aviso.",
     DECIMAL_SEPARATOR = ",",

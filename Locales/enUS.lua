@@ -4,6 +4,7 @@ addon:RegisterLocale("enUS", {
     TEXT_TO_SPEECH = "Text-to-Speech",
     ALERT_SOUND = "Alert sound",
     ENABLE_REMINDER = "Enable %s reminder",
+    IN_COMBAT_ONLY = "In combat only",
     DUPLICATE_SOUND_EFFECTS = "Duplicate non-TTS sounds",
     DUPLICATE_SOUND_EFFECTS_TOOLTIP = "Plays two simultaneous copies of each alert sound effect for extra volume. Text-to-speech plays once per alert.",
     DECIMAL_SEPARATOR = ".",

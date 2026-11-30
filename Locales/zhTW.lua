@@ -4,6 +4,7 @@ addon:RegisterLocale("zhTW", {
     TEXT_TO_SPEECH = "文字轉語音",
     ALERT_SOUND = "提醒音效",
     ENABLE_REMINDER = "啟用%s提醒",
+    IN_COMBAT_ONLY = "僅在戰鬥中",
     DUPLICATE_SOUND_EFFECTS = "疊加播放非語音音效",
     DUPLICATE_SOUND_EFFECTS_TOOLTIP = "同時播放兩份提醒音效以提高音量。每次提醒只播放一次文字轉語音。",
     DECIMAL_SEPARATOR = ".",

@@ -6,6 +6,34 @@ local textToSpeechLabel = COOLDOWN_VIEWER_SETTINGS_ALERT_LABEL_SOUND_TYPE_TEXT_T
     or L.TEXT_TO_SPEECH
 local soundLabel = COOLDOWN_VIEWER_SETTINGS_ALERT_TYPE_SOUND or L.ALERT_SOUND
 
+MandingasRotationalRemindersCheckboxRowMixin = CreateFromMixins(SettingsCheckboxControlMixin)
+
+function MandingasRotationalRemindersCheckboxRowMixin:Init(initializer)
+    SettingsCheckboxControlMixin.Init(self, initializer)
+
+    local setting = self.data.combatOnlySetting
+    local name = setting:GetName()
+    self.CombatOnlyText:SetText(name)
+    self.CombatOnlyCheckbox:Init(setting:GetValue(), GenerateClosure(Settings.InitTooltip, name))
+    self.cbrHandles:RegisterCallback(self.CombatOnlyCheckbox, SettingsCheckboxMixin.Event.OnValueChanged,
+        self.OnCombatOnlyCheckboxChanged, self)
+    self.cbrHandles:SetOnValueChangedCallback(setting:GetVariable(), self.OnCombatOnlySettingChanged, self)
+end
+
+function MandingasRotationalRemindersCheckboxRowMixin:OnCombatOnlyCheckboxChanged(value)
+    self.data.combatOnlySetting:SetValue(value)
+    PlaySound(value and SOUNDKIT.IG_MAINMENU_OPTION_CHECKBOX_ON or SOUNDKIT.IG_MAINMENU_OPTION_CHECKBOX_OFF)
+end
+
+function MandingasRotationalRemindersCheckboxRowMixin:OnCombatOnlySettingChanged(_, value)
+    self.CombatOnlyCheckbox:SetValue(value)
+end
+
+function MandingasRotationalRemindersCheckboxRowMixin:Release()
+    self.CombatOnlyCheckbox:Release()
+    SettingsCheckboxControlMixin.Release(self)
+end
+
 local function GetSettingsSpellName(spellID, fallbackName)
     return addon.GetReminderSpellName(spellID) or fallbackName
 end
@@ -34,13 +62,17 @@ local function RegisterLeadTime(category, reminder, variable, enabledControl, en
     end)
 end
 
-local function RegisterReminder(category, reminder)
+local function RegisterReminder(category, layout, reminder)
     local settings = addon.settings
     local enabledKey = reminder.key .. "Enabled"
+    local combatOnlyKey = reminder.key .. "CombatOnly"
     local soundKey = reminder.key .. "Sound"
     local variable = addonName .. "_" .. reminder.variable
     if type(settings[enabledKey]) ~= "boolean" then
         settings[enabledKey] = true
+    end
+    if type(settings[combatOnlyKey]) ~= "boolean" then
+        settings[combatOnlyKey] = false
     end
     if type(settings[soundKey]) ~= "number" then
         settings[soundKey] = TEXT_TO_SPEECH
@@ -49,7 +81,13 @@ local function RegisterReminder(category, reminder)
     local enabledLabel = L.ENABLE_REMINDER:format(spellName)
     local enabledSetting = Settings.RegisterAddOnSetting(category, variable .. "_ENABLED",
         enabledKey, settings, Settings.VarType.Boolean, enabledLabel, true)
-    local enabledControl = Settings.CreateCheckbox(category, enabledSetting, reminder.tooltip)
+    local combatOnlySetting = Settings.RegisterAddOnSetting(category, variable .. "_COMBAT_ONLY",
+        combatOnlyKey, settings, Settings.VarType.Boolean, L.IN_COMBAT_ONLY, false)
+    local enabledControl = Settings.CreateControlInitializer("MandingasRotationalRemindersCheckboxRowTemplate",
+        enabledSetting, nil, reminder.tooltip)
+    enabledControl:GetData().combatOnlySetting = combatOnlySetting
+    enabledControl:AddSearchTags(L.IN_COMBAT_ONLY)
+    layout:AddInitializer(enabledControl)
     enabledSetting:SetValueChangedCallback(reminder.refreshTracking)
 
     local customSound = reminder.customSound
@@ -126,7 +164,7 @@ local function RegisterRogueOptions(parentCategory)
     layout:AddInitializer(CreateSettingsListSectionHeaderInitializer(subtletyName))
     local shadowDanceName = GetSettingsSpellName(addon.shadowDanceSpellID, L.SHADOW_DANCE)
     local shadowBladesName = GetSettingsSpellName(addon.shadowBladesSpellID, L.SHADOW_BLADES)
-    RegisterReminder(category, {
+    RegisterReminder(category, layout, {
         key = "shadowDance",
         variable = "SHADOW_DANCE",
         spellID = addon.shadowDanceSpellID,
@@ -138,7 +176,7 @@ local function RegisterRogueOptions(parentCategory)
     layout:AddInitializer(CreateSettingsListSectionHeaderInitializer(assassinationName))
     local improvedGarroteName = GetSettingsSpellName(addon.improvedGarroteSpellID, L.IMPROVED_GARROTE)
     local garroteName = GetSettingsSpellName(addon.garroteSpellID, L.GARROTE)
-    RegisterReminder(category, {
+    RegisterReminder(category, layout, {
         key = "improvedGarrote",
         variable = "IMPROVED_GARROTE",
         spellID = addon.improvedGarroteSpellID,
@@ -153,7 +191,7 @@ local function RegisterRogueOptions(parentCategory)
     layout:AddInitializer(CreateSettingsListSectionHeaderInitializer(outlawName))
     local rollTheBonesName = GetSettingsSpellName(addon.rollTheBonesSpellID, L.ROLL_THE_BONES)
     local loadedDiceName = GetSettingsSpellName(addon.loadedDiceSpellID, L.LOADED_DICE)
-    RegisterReminder(category, {
+    RegisterReminder(category, layout, {
         key = "rollTheBones",
         variable = "ROLL_THE_BONES",
         spellID = addon.rollTheBonesSpellID,
@@ -168,7 +206,7 @@ local function RegisterRogueOptions(parentCategory)
     local keepItRollingName = GetSettingsSpellName(addon.keepItRollingSpellID, L.KEEP_IT_ROLLING)
     local undermine = C_Map.GetMapInfo(2346)
     local undermineName = undermine and undermine.name or L.UNDERMINE
-    RegisterReminder(category, {
+    RegisterReminder(category, layout, {
         key = "keepItRolling",
         variable = "KEEP_IT_ROLLING",
         spellID = addon.keepItRollingSpellID,
@@ -181,7 +219,7 @@ local function RegisterRogueOptions(parentCategory)
     })
     local preparationName = GetSettingsSpellName(addon.preparationSpellID, L.PREPARATION)
     local preparationCooldowns = addon.preparationCooldownSpellIDs
-    RegisterReminder(category, {
+    RegisterReminder(category, layout, {
         key = "preparation",
         variable = "PREPARATION",
         spellID = addon.preparationSpellID,

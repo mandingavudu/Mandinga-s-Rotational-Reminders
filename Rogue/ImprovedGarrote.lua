@@ -100,7 +100,7 @@ local function UpdateWarning()
     if delay <= 0 then
         CancelTimer()
         warned = true
-        addon.PlayReminderSound(addon.settings.improvedGarroteSound, IMPROVED_GARROTE)
+        addon.PlayReminderAlert("improvedGarrote", IMPROVED_GARROTE)
     elseif expiration ~= scheduledExpiration then
         CancelTimer()
         scheduledExpiration = expiration
