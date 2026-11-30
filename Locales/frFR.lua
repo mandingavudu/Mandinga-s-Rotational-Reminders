@@ -4,6 +4,7 @@ MRR:RegisterLocale("frFR", {
     TEXT_TO_SPEECH = "Synthèse vocale",
     ALERT_SOUND = "Son d’alerte",
     IN_COMBAT_ONLY = "En combat uniquement",
+    CDM_TRACKING_HINT = "Vous devrez peut-être suivre %s dans le gestionnaire de temps de recharge.",
     FORCE_COMBAT_ONLY = "Forcer en combat uniquement",
     FORCE_COMBAT_ONLY_TOOLTIP = "Limite tous les rappels au combat. Si cette option est désactivée, le réglage de chaque rappel s’applique.",
     DUPLICATE_SOUND_EFFECTS = "Doubler les sons sans synthèse vocale",

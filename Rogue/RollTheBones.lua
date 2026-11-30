@@ -23,6 +23,7 @@ local ROLL_AURA_IDS = {
 local BUFF_VIEWER_NAMES = { "BuffIconCooldownViewer", "BuffBarCooldownViewer" }
 
 MRR.ROLL_THE_BONES_SPELL_ID = ROLL_THE_BONES
+MRR.ROLL_THE_BONES_AURA_SPELL_IDS = { ROLL_THE_BONES_AURA, unpack(ROLL_AURA_IDS) }
 MRR.LOADED_DICE_SPELL_ID = LOADED_DICE
 
 local function GetAuraExpiration(aura)

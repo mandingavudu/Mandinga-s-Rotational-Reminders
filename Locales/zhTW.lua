@@ -4,6 +4,7 @@ MRR:RegisterLocale("zhTW", {
     TEXT_TO_SPEECH = "文字轉語音",
     ALERT_SOUND = "提醒音效",
     IN_COMBAT_ONLY = "僅在戰鬥中",
+    CDM_TRACKING_HINT = "你可能需要在冷卻時間管理員中追蹤%s。",
     FORCE_COMBAT_ONLY = "強制僅在戰鬥中提醒",
     FORCE_COMBAT_ONLY_TOOLTIP = "所有提醒僅在戰鬥中觸發。關閉後，各提醒會使用各自的設定。",
     DUPLICATE_SOUND_EFFECTS = "疊加播放非語音音效",

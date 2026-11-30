@@ -4,6 +4,7 @@ MRR:RegisterLocale("enUS", {
     TEXT_TO_SPEECH = "Text-to-Speech",
     ALERT_SOUND = "Alert sound",
     IN_COMBAT_ONLY = "In combat only",
+    CDM_TRACKING_HINT = "You may need to track %s in the Cooldown Manager.",
     FORCE_COMBAT_ONLY = "Force combat only",
     FORCE_COMBAT_ONLY_TOOLTIP = "Restricts all reminders to combat. When off, each reminder follows its own setting.",
     DUPLICATE_SOUND_EFFECTS = "Duplicate non-TTS sounds",

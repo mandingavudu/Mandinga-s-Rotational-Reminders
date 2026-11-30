@@ -4,6 +4,7 @@ MRR:RegisterLocale("esMX", {
     TEXT_TO_SPEECH = "Texto a voz",
     ALERT_SOUND = "Sonido de alerta",
     IN_COMBAT_ONLY = "Solo en combate",
+    CDM_TRACKING_HINT = "Es posible que necesites rastrear %s en el administrador de habilidades.",
     FORCE_COMBAT_ONLY = "Forzar solo en combate",
     FORCE_COMBAT_ONLY_TOOLTIP = "Limita todos los recordatorios al combate. Si se desactiva, se aplica la configuración de cada recordatorio.",
     DUPLICATE_SOUND_EFFECTS = "Duplicar sonidos sin texto a voz",

@@ -33,7 +33,7 @@ In English, `Roll the Bones` and `Keep It Rolling` offer the short text-to-speec
 
 ### Cooldown Manager setup
 
-For the reminders you use, add the buffs below to a visible **Tracked Buffs** or **Tracked Bars** section before combat. The addon reads these trackers automatically when Retail hides buff data.
+The **Rogue** settings show which buffs may need tracking based on Retail’s aura secrecy rules. Add those buffs to a visible **Tracked Buffs** or **Tracked Bars** section before combat. The addon reads these trackers automatically when Retail hides buff data.
 
 | Reminder | Track in the Cooldown Manager | What it covers |
 | --- | --- | --- |
@@ -83,7 +83,7 @@ Em português do Brasil, `Golpe de Sorte` e `Sorte Grande` oferecem as frases cu
 
 ### Configuração do Gerenciador de Recarga
 
-Para os lembretes que você usa, adicione os bônus da tabela a uma seção visível de **Bônus Rastreados** ou **Barras Rastreadas** antes de entrar em combate. O addon consulta essas entradas automaticamente quando o Retail oculta os dados dos bônus.
+A subpágina **Ladino** indica quais bônus podem precisar de rastreamento de acordo com as regras do Retail sobre dados ocultos. Adicione esses bônus a uma seção visível de **Bônus Rastreados** ou **Barras Rastreadas** antes de entrar em combate. O addon consulta essas entradas automaticamente quando o Retail oculta os dados dos bônus.
 
 | Lembrete | O que rastrear no Gerenciador de Recarga | O que o addon verifica |
 | --- | --- | --- |
