@@ -3,18 +3,18 @@ local _, MRR = ...
 local OUTLAW = 260
 local PREPARATION = 1277933
 
-local preparationCooldowns = {
+local PREPARATION_COOLDOWN_SPELL_IDS = {
     MRR.ADRENALINE_RUSH_SPELL_ID,
     MRR.KILLING_SPREE_SPELL_ID,
     MRR.BLADE_RUSH_SPELL_ID,
 }
 
-MRR.preparationSpellID = PREPARATION
-MRR.preparationCooldownSpellIDs = preparationCooldowns
+MRR.PREPARATION_SPELL_ID = PREPARATION
+MRR.PREPARATION_COOLDOWN_SPELL_IDS = PREPARATION_COOLDOWN_SPELL_IDS
 
 local function GetPreparationAlert(sample)
     local now = GetTime()
-    for _, spellID in ipairs(preparationCooldowns) do
+    for _, spellID in ipairs(PREPARATION_COOLDOWN_SPELL_IDS) do
         if sample.casts[spellID] then
             -- Allow the cast's cooldown updates to reach the client before checking.
             sample.preparationCheckUntil = now + 0.5
@@ -31,7 +31,7 @@ local function GetPreparationAlert(sample)
     if sample.ready[PREPARATION] ~= true then
         return
     end
-    for _, spellID in ipairs(preparationCooldowns) do
+    for _, spellID in ipairs(PREPARATION_COOLDOWN_SPELL_IDS) do
         if sample.ready[spellID] ~= false then
             return
         end
@@ -40,4 +40,4 @@ local function GetPreparationAlert(sample)
     return Enum.CooldownViewerAlertEventType.Available
 end
 
-MRR.RegisterCooldownReminder(OUTLAW, "preparation", PREPARATION, GetPreparationAlert, preparationCooldowns)
+MRR.RegisterCooldownReminder(OUTLAW, "preparation", PREPARATION, GetPreparationAlert, PREPARATION_COOLDOWN_SPELL_IDS)

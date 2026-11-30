@@ -3,7 +3,7 @@ local _, MRR = ...
 local OUTLAW = 260
 local KEEP_IT_ROLLING = 381989
 
-MRR.keepItRollingSpellID = KEEP_IT_ROLLING
+MRR.KEEP_IT_ROLLING_SPELL_ID = KEEP_IT_ROLLING
 
 MRR.RegisterCooldownReminder(OUTLAW, "keepItRolling", KEEP_IT_ROLLING, function(sample)
     local roll = MRR.GetRollTheBonesChanges(sample)

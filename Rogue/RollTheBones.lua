@@ -12,16 +12,16 @@ local EXPIRY_TOLERANCE = 1
 local ROLL_DURATION = 30
 local KEEP_IT_ROLLING_EXTENSION = 30
 
-local rollAuras = {
+local ROLL_AURA_IDS = {
     1214933, -- One of a Kind
     1214934, -- Double Trouble
     1214935, -- Triple Threat
     1214937, -- Jackpot
 }
-local buffViewers = { "BuffIconCooldownViewer", "BuffBarCooldownViewer" }
+local BUFF_VIEWER_NAMES = { "BuffIconCooldownViewer", "BuffBarCooldownViewer" }
 
-MRR.rollTheBonesSpellID = ROLL_THE_BONES
-MRR.loadedDiceSpellID = LOADED_DICE
+MRR.ROLL_THE_BONES_SPELL_ID = ROLL_THE_BONES
+MRR.LOADED_DICE_SPELL_ID = LOADED_DICE
 
 local function GetAuraExpiration(aura)
     if not issecretvalue(aura) and type(aura) == "table" then
@@ -57,7 +57,7 @@ end
 
 local function GetRollStage(spellID)
     if not issecretvalue(spellID) then
-        for stage, auraID in ipairs(rollAuras) do
+        for stage, auraID in ipairs(ROLL_AURA_IDS) do
             if spellID == auraID then
                 return stage
             end
@@ -90,7 +90,7 @@ end
 
 local function GetStageByName(name)
     if not issecretvalue(name) and type(name) == "string" then
-        for stage, spellID in ipairs(rollAuras) do
+        for stage, spellID in ipairs(ROLL_AURA_IDS) do
             if name == MRR.GetReminderSpellName(spellID) then
                 return stage
             end
@@ -111,7 +111,7 @@ local function GetStageByTexture(icon)
         return
     end
     local match
-    for stage, spellID in ipairs(rollAuras) do
+    for stage, spellID in ipairs(ROLL_AURA_IDS) do
         if icon == GetSpellTexture(spellID) then
             if match then
                 return
@@ -263,7 +263,7 @@ end
 local function ReadRollStage()
     local active, rollID, expiresAt = ReadAura(ROLL_THE_BONES_AURA)
     local allAbsent = true
-    for stage, spellID in ipairs(rollAuras) do
+    for stage, spellID in ipairs(ROLL_AURA_IDS) do
         local stageActive, id, stageExpiresAt = ReadAura(spellID)
         if stageActive == true then
             return stage, true, id, rollID, expiresAt or stageExpiresAt
@@ -328,7 +328,7 @@ local function ReadRollTheBonesState(sample, needsLoadedDice)
     end
     if not stage or stage == 0 or needsRollID or (needsExpiration and not expiresAt)
         or (needsLoadedDice and stage == 2 and loadedDice == nil) then
-        for _, viewerName in ipairs(buffViewers) do
+        for _, viewerName in ipairs(BUFF_VIEWER_NAMES) do
             local viewer = _G[viewerName]
             if not issecretvalue(viewer) and viewer then
                 local readExpiration = MRR.settings.rollTheBonesEnabled and not expiresAt

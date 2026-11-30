@@ -2,9 +2,9 @@ local addonName, MRR = ...
 
 local L = MRR.L
 local TEXT_TO_SPEECH = Enum.CooldownViewerSound.TextToSpeech
-local textToSpeechLabel = COOLDOWN_VIEWER_SETTINGS_ALERT_LABEL_SOUND_TYPE_TEXT_TO_SPEECH or TEXT_TO_SPEECH_LABEL
+local TTS_LABEL = COOLDOWN_VIEWER_SETTINGS_ALERT_LABEL_SOUND_TYPE_TEXT_TO_SPEECH or TEXT_TO_SPEECH_LABEL
     or L.TEXT_TO_SPEECH
-local soundLabel = COOLDOWN_VIEWER_SETTINGS_ALERT_TYPE_SOUND or L.ALERT_SOUND
+local SOUND_LABEL = COOLDOWN_VIEWER_SETTINGS_ALERT_TYPE_SOUND or L.ALERT_SOUND
 
 MandingasRotationalRemindersCheckboxRowMixin = CreateFromMixins(SettingsCheckboxControlMixin)
 
@@ -39,20 +39,20 @@ local function GetSettingsSpellName(spellID, fallbackName)
 end
 
 local function RegisterLeadTime(category, reminder, variable, enabledControl, enabledSetting)
-    local minLead, maxLead = 0.5, 5
+    local MIN_LEAD_TIME, MAX_LEAD_TIME = 0.5, 5
     local settings = MRR.settings
     local key = reminder.key .. "LeadTime"
     local lead = settings[key]
-    if type(lead) ~= "number" or not (lead >= minLead and lead <= maxLead) then
+    if type(lead) ~= "number" or not (lead >= MIN_LEAD_TIME and lead <= MAX_LEAD_TIME) then
         settings[key] = reminder.defaultLeadTime
     end
 
     local setting = Settings.RegisterAddOnSetting(category, variable .. "_LEAD_TIME",
         key, settings, Settings.VarType.Number, L.EXPIRATION_LEAD_TIME, reminder.defaultLeadTime)
-    local options = Settings.CreateSliderOptions(minLead, maxLead, 0.1)
-    local decimalSeparator = DECIMAL_SEPERATOR or L.DECIMAL_SEPARATOR
+    local options = Settings.CreateSliderOptions(MIN_LEAD_TIME, MAX_LEAD_TIME, 0.1)
+    local DECIMAL_SEPARATOR = DECIMAL_SEPERATOR or L.DECIMAL_SEPARATOR
     options:SetLabelFormatter(MinimalSliderWithSteppersMixin.Label.Right, function(value)
-        return (("%.1f s"):format(value):gsub("[.,]", decimalSeparator))
+        return (("%.1f s"):format(value):gsub("[.,]", DECIMAL_SEPARATOR))
     end)
     local tooltip = L.EXPIRATION_LEAD_TIME_TOOLTIP:format(reminder.spellName)
     local control = Settings.CreateSlider(category, setting, options, tooltip)
@@ -92,9 +92,9 @@ local function RegisterReminder(category, layout, reminder)
 
     local customSound = reminder.customSound
     local alternateTTSSound = reminder.alternateTTSSound
-    local fullTTSLabel = alternateTTSSound and ("%s (%s)"):format(textToSpeechLabel, spellName) or textToSpeechLabel
+    local fullTTSLabel = alternateTTSSound and ("%s (%s)"):format(TTS_LABEL, spellName) or TTS_LABEL
     local soundSetting = Settings.RegisterAddOnSetting(category, variable .. "_SOUND",
-        soundKey, settings, Settings.VarType.Number, soundLabel, TEXT_TO_SPEECH)
+        soundKey, settings, Settings.VarType.Number, SOUND_LABEL, TEXT_TO_SPEECH)
     local soundControl = Settings.CreateDropdown(category, soundSetting, function()
         return {}
     end)
@@ -144,7 +144,7 @@ local function RegisterReminder(category, layout, reminder)
         AddSoundWithPreview(fullTTSLabel, TEXT_TO_SPEECH, spellName)
         local alternateText = alternateTTSSound and MRR.GetReminderTTSText(alternateTTSSound)
         if alternateText then
-            AddSoundWithPreview(("%s (%s)"):format(textToSpeechLabel, alternateText), alternateTTSSound, alternateText)
+            AddSoundWithPreview(("%s (%s)"):format(TTS_LABEL, alternateText), alternateTTSSound, alternateText)
         end
         if customSound then
             AddSoundWithPreview(reminder.customSoundLabel, customSound)
@@ -162,24 +162,24 @@ local function RegisterRogueOptions(parentCategory)
     local category, layout = Settings.RegisterVerticalLayoutSubcategory(parentCategory, LOCALIZED_CLASS_NAMES_MALE.ROGUE)
     local _, subtletyName = GetSpecializationInfoForSpecID(261)
     layout:AddInitializer(CreateSettingsListSectionHeaderInitializer(subtletyName))
-    local shadowDanceName = GetSettingsSpellName(MRR.shadowDanceSpellID, L.SHADOW_DANCE)
-    local shadowBladesName = GetSettingsSpellName(MRR.shadowBladesSpellID, L.SHADOW_BLADES)
+    local shadowDanceName = GetSettingsSpellName(MRR.SHADOW_DANCE_SPELL_ID, L.SHADOW_DANCE)
+    local shadowBladesName = GetSettingsSpellName(MRR.SHADOW_BLADES_SPELL_ID, L.SHADOW_BLADES)
     RegisterReminder(category, layout, {
         key = "shadowDance",
         variable = "SHADOW_DANCE",
-        spellID = MRR.shadowDanceSpellID,
+        spellID = MRR.SHADOW_DANCE_SPELL_ID,
         spellName = shadowDanceName,
         tooltip = L.SHADOW_DANCE_TOOLTIP:format(shadowDanceName, shadowBladesName),
         refreshTracking = MRR.RefreshShadowDanceTracking,
     })
     local _, assassinationName = GetSpecializationInfoForSpecID(259)
     layout:AddInitializer(CreateSettingsListSectionHeaderInitializer(assassinationName))
-    local improvedGarroteName = GetSettingsSpellName(MRR.improvedGarroteSpellID, L.IMPROVED_GARROTE)
-    local garroteName = GetSettingsSpellName(MRR.garroteSpellID, L.GARROTE)
+    local improvedGarroteName = GetSettingsSpellName(MRR.IMPROVED_GARROTE_SPELL_ID, L.IMPROVED_GARROTE)
+    local garroteName = GetSettingsSpellName(MRR.GARROTE_SPELL_ID, L.GARROTE)
     RegisterReminder(category, layout, {
         key = "improvedGarrote",
         variable = "IMPROVED_GARROTE",
-        spellID = MRR.improvedGarroteSpellID,
+        spellID = MRR.IMPROVED_GARROTE_SPELL_ID,
         alternateTTSSound = MRR.GARROTE_TTS,
         spellName = improvedGarroteName,
         tooltip = L.IMPROVED_GARROTE_TOOLTIP:format(improvedGarroteName, improvedGarroteName, garroteName),
@@ -189,12 +189,12 @@ local function RegisterRogueOptions(parentCategory)
 
     local _, outlawName = GetSpecializationInfoForSpecID(260)
     layout:AddInitializer(CreateSettingsListSectionHeaderInitializer(outlawName))
-    local rollTheBonesName = GetSettingsSpellName(MRR.rollTheBonesSpellID, L.ROLL_THE_BONES)
-    local loadedDiceName = GetSettingsSpellName(MRR.loadedDiceSpellID, L.LOADED_DICE)
+    local rollTheBonesName = GetSettingsSpellName(MRR.ROLL_THE_BONES_SPELL_ID, L.ROLL_THE_BONES)
+    local loadedDiceName = GetSettingsSpellName(MRR.LOADED_DICE_SPELL_ID, L.LOADED_DICE)
     RegisterReminder(category, layout, {
         key = "rollTheBones",
         variable = "ROLL_THE_BONES",
-        spellID = MRR.rollTheBonesSpellID,
+        spellID = MRR.ROLL_THE_BONES_SPELL_ID,
         spellName = rollTheBonesName,
         customSound = MRR.ROLL_THE_BONES_CAST_SOUND,
         customSoundLabel = L.ROLL_THE_BONES_CAST_SOUND:format(rollTheBonesName),
@@ -203,13 +203,13 @@ local function RegisterRogueOptions(parentCategory)
         defaultLeadTime = 2,
         refreshTracking = MRR.RefreshCooldownReminderTracking,
     })
-    local keepItRollingName = GetSettingsSpellName(MRR.keepItRollingSpellID, L.KEEP_IT_ROLLING)
+    local keepItRollingName = GetSettingsSpellName(MRR.KEEP_IT_ROLLING_SPELL_ID, L.KEEP_IT_ROLLING)
     local undermine = C_Map.GetMapInfo(2346)
     local undermineName = undermine and undermine.name or L.UNDERMINE
     RegisterReminder(category, layout, {
         key = "keepItRolling",
         variable = "KEEP_IT_ROLLING",
-        spellID = MRR.keepItRollingSpellID,
+        spellID = MRR.KEEP_IT_ROLLING_SPELL_ID,
         spellName = keepItRollingName,
         customSound = MRR.JACKPOT_SOUND,
         customSoundLabel = L.UNDERMINE_JACKPOT_SOUND:format(undermineName),
@@ -217,17 +217,17 @@ local function RegisterRogueOptions(parentCategory)
         tooltip = L.KEEP_IT_ROLLING_TOOLTIP:format(keepItRollingName, rollTheBonesName),
         refreshTracking = MRR.RefreshCooldownReminderTracking,
     })
-    local preparationName = GetSettingsSpellName(MRR.preparationSpellID, L.PREPARATION)
-    local preparationCooldowns = MRR.preparationCooldownSpellIDs
+    local preparationName = GetSettingsSpellName(MRR.PREPARATION_SPELL_ID, L.PREPARATION)
+    local PREPARATION_COOLDOWN_SPELL_IDS = MRR.PREPARATION_COOLDOWN_SPELL_IDS
     RegisterReminder(category, layout, {
         key = "preparation",
         variable = "PREPARATION",
-        spellID = MRR.preparationSpellID,
+        spellID = MRR.PREPARATION_SPELL_ID,
         spellName = preparationName,
         tooltip = L.PREPARATION_TOOLTIP:format(
-            GetSettingsSpellName(preparationCooldowns[1], L.ADRENALINE_RUSH),
-            GetSettingsSpellName(preparationCooldowns[2], L.KILLING_SPREE),
-            GetSettingsSpellName(preparationCooldowns[3], L.BLADE_RUSH),
+            GetSettingsSpellName(PREPARATION_COOLDOWN_SPELL_IDS[1], L.ADRENALINE_RUSH),
+            GetSettingsSpellName(PREPARATION_COOLDOWN_SPELL_IDS[2], L.KILLING_SPREE),
+            GetSettingsSpellName(PREPARATION_COOLDOWN_SPELL_IDS[3], L.BLADE_RUSH),
             preparationName),
         refreshTracking = MRR.RefreshCooldownReminderTracking,
     })

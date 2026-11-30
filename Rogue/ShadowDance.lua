@@ -6,10 +6,10 @@ local SHADOW_DANCE_AURA = 185422
 local SHADOW_BLADES = 121471
 local VIEWER_SAMPLE_INTERVAL = 0.2
 
-MRR.shadowDanceSpellID = SHADOW_DANCE
-MRR.shadowBladesSpellID = SHADOW_BLADES
+MRR.SHADOW_DANCE_SPELL_ID = SHADOW_DANCE
+MRR.SHADOW_BLADES_SPELL_ID = SHADOW_BLADES
 
-local viewerNames = { "BuffIconCooldownViewer", "BuffBarCooldownViewer" }
+local BUFF_VIEWER_NAMES = { "BuffIconCooldownViewer", "BuffBarCooldownViewer" }
 local bindings = {}
 local tracking = false
 local needsDiscovery = true
@@ -174,7 +174,7 @@ local function ReadViewerAuras()
     if needsDiscovery or not previousFromViewer then
         needsDiscovery = false
         bindings = {}
-        for _, viewerName in ipairs(viewerNames) do
+        for _, viewerName in ipairs(BUFF_VIEWER_NAMES) do
             local viewer = _G[viewerName]
             if not issecretvalue(viewer) and viewer then
                 pcall(DiscoverViewer, viewer)
