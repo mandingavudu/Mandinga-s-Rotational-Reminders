@@ -24,7 +24,11 @@ MRR:RegisterLocale("zhCN", {
     ROLL_THE_BONES = "命运骨骰",
     LOADED_DICE = "灌铅骰子",
     ROLL_THE_BONES_TOOLTIP = "如果%s可用，则在增益效果结束前播放提醒。"
-        .. "进入战斗或充能结束时，如果技能可用，也会在没有生效的掷骰结果、结果为1级或结果为2级且%s生效的情况下播放提醒。",
+        .. "充能结束时，或启用选项后进入战斗时，如果技能可用，也会在没有生效的掷骰结果、结果为1级或结果为2级且%s生效的情况下播放提醒。",
+    COMBAT_ENTRY_ALERT = "进入战斗时提醒",
+    COMBAT_ENTRY_ALERT_TOOLTIP = "进入战斗时也会检查是否符合提醒条件。",
+    COMBAT_ENTRY_DELAY = "进入战斗后延迟",
+    COMBAT_ENTRY_DELAY_TOOLTIP = "进入战斗后等待设定的秒数。脱离战斗会取消待播放的提醒。",
     ROLL_THE_BONES_CAST_SOUND = "%s施放音效",
     ROLL_THE_BONES_TTS = "掷骰子",
 

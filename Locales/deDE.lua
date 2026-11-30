@@ -24,7 +24,11 @@ MRR:RegisterLocale("deDE", {
     ROLL_THE_BONES = "Schicksalswürfel",
     LOADED_DICE = "Gezinkte Würfel",
     ROLL_THE_BONES_TOOLTIP = "Warnt vor Ablauf des Stärkungseffekts von %s, wenn die Fähigkeit bereit ist."
-        .. " Warnt bei Kampfbeginn oder nach Ablauf der Aufladezeit, falls die Fähigkeit bereit ist und kein Würfelergebnis aktiv ist, ein Ergebnis der Stufe 1 aktiv ist oder ein Ergebnis der Stufe 2 zusammen mit %s aktiv ist.",
+        .. " Warnt nach Ablauf der Aufladezeit oder bei aktivierter Option zu Kampfbeginn, falls die Fähigkeit bereit ist und kein Würfelergebnis aktiv ist, ein Ergebnis der Stufe 1 aktiv ist oder ein Ergebnis der Stufe 2 zusammen mit %s aktiv ist.",
+    COMBAT_ENTRY_ALERT = "Warnung bei Kampfbeginn",
+    COMBAT_ENTRY_ALERT_TOOLTIP = "Prüft auch zu Kampfbeginn, ob die Warnung abgespielt werden soll.",
+    COMBAT_ENTRY_DELAY = "Verzögerung bei Kampfbeginn",
+    COMBAT_ENTRY_DELAY_TOOLTIP = "Wartet nach Kampfbeginn die eingestellte Zeit in Sekunden. Das Verlassen des Kampfes bricht die ausstehende Warnung ab.",
     ROLL_THE_BONES_CAST_SOUND = "Zaubergeräusch von %s",
     ROLL_THE_BONES_TTS = "Würfeln",
 

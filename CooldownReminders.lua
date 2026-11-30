@@ -100,7 +100,7 @@ local function Update()
         end
     end
     wipe(readyOnGlobalCooldown)
-    sample.enteredCombat = nil
+    sample.enteredCombatAt, sample.leftCombat = nil, nil
     wipe(sample.casts)
     wipe(sample.updatedAuras)
     wipe(sample.addedAuras)
@@ -147,6 +147,7 @@ function MRR.RefreshCooldownReminderTracking()
         events:RegisterUnitEvent("UNIT_SPELLCAST_SUCCEEDED", "player")
         events:RegisterEvent("SPELL_UPDATE_COOLDOWN")
         events:RegisterEvent("PLAYER_REGEN_DISABLED")
+        events:RegisterEvent("PLAYER_REGEN_ENABLED")
         -- Cooldown expiry does not always send SPELL_UPDATE_COOLDOWN.
         ticker = C_Timer.NewTicker(0.2, QueueUpdate)
     elseif not group and ticker then
@@ -156,6 +157,7 @@ function MRR.RefreshCooldownReminderTracking()
         events:UnregisterEvent("UNIT_SPELLCAST_SUCCEEDED")
         events:UnregisterEvent("SPELL_UPDATE_COOLDOWN")
         events:UnregisterEvent("PLAYER_REGEN_DISABLED")
+        events:UnregisterEvent("PLAYER_REGEN_ENABLED")
     end
     QueueUpdate()
 end
@@ -211,7 +213,10 @@ events:SetScript("OnEvent", function(_, event, unit, update, spellID)
         RecordAuraChanges(update)
         QueueUpdate()
     elseif event == "PLAYER_REGEN_DISABLED" and sample then
-        sample.enteredCombat = true
+        sample.enteredCombatAt = GetTime()
+        QueueUpdate()
+    elseif event == "PLAYER_REGEN_ENABLED" and sample then
+        sample.enteredCombatAt, sample.leftCombat = nil, true
         QueueUpdate()
     elseif event ~= "PLAYER_SPECIALIZATION_CHANGED" or (not issecretvalue(unit) and unit == "player") then
         MRR.RefreshCooldownReminderTracking()

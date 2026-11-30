@@ -24,7 +24,11 @@ MRR:RegisterLocale("enUS", {
     ROLL_THE_BONES = "Roll the Bones",
     LOADED_DICE = "Loaded Dice",
     ROLL_THE_BONES_TOOLTIP = "Alerts before the %s buff expires if the spell is ready."
-        .. " On combat entry or recharge, it alerts if the spell is ready and you have no active roll, a stage 1 roll, or a stage 2 roll with %s active.",
+        .. " On recharge or, if enabled, when you enter combat, it alerts if the spell is ready and you have no active roll, a stage 1 roll, or a stage 2 roll with %s active.",
+    COMBAT_ENTRY_ALERT = "Alert on combat entry",
+    COMBAT_ENTRY_ALERT_TOOLTIP = "Also checks whether to play this reminder when you enter combat.",
+    COMBAT_ENTRY_DELAY = "Combat entry delay",
+    COMBAT_ENTRY_DELAY_TOOLTIP = "Waits this many seconds after entering combat. Leaving combat cancels the pending entry alert.",
     ROLL_THE_BONES_CAST_SOUND = "%s cast sound",
     ROLL_THE_BONES_TTS = "Roll",
 

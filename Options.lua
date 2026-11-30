@@ -48,6 +48,15 @@ local function GetSettingsSpellName(spellID, fallbackName)
     return MRR.GetReminderSpellName(spellID) or fallbackName
 end
 
+local function CreateSecondsSliderOptions(minimum, maximum)
+    local options = Settings.CreateSliderOptions(minimum, maximum, 0.1)
+    local DECIMAL_SEPARATOR = DECIMAL_SEPERATOR or L.DECIMAL_SEPARATOR
+    options:SetLabelFormatter(MinimalSliderWithSteppersMixin.Label.Right, function(value)
+        return (("%.1f s"):format(value):gsub("[.,]", DECIMAL_SEPARATOR))
+    end)
+    return options
+end
+
 local function RegisterLeadTime(category, reminder, variable, enabledControl, enabledSetting)
     local MIN_LEAD_TIME, MAX_LEAD_TIME = 0.5, 5
     local settings = MRR.settings
@@ -59,11 +68,7 @@ local function RegisterLeadTime(category, reminder, variable, enabledControl, en
 
     local setting = Settings.RegisterAddOnSetting(category, variable .. "_LEAD_TIME",
         key, settings, Settings.VarType.Number, L.EXPIRATION_LEAD_TIME, reminder.defaultLeadTime)
-    local options = Settings.CreateSliderOptions(MIN_LEAD_TIME, MAX_LEAD_TIME, 0.1)
-    local DECIMAL_SEPARATOR = DECIMAL_SEPERATOR or L.DECIMAL_SEPARATOR
-    options:SetLabelFormatter(MinimalSliderWithSteppersMixin.Label.Right, function(value)
-        return (("%.1f s"):format(value):gsub("[.,]", DECIMAL_SEPARATOR))
-    end)
+    local options = CreateSecondsSliderOptions(MIN_LEAD_TIME, MAX_LEAD_TIME)
     local tooltip = L.EXPIRATION_LEAD_TIME_TOOLTIP:format(reminder.spellName)
     local control = Settings.CreateSlider(category, setting, options, tooltip)
     control:Indent()
@@ -165,6 +170,37 @@ local function RegisterReminder(category, layout, reminder)
     if reminder.defaultLeadTime then
         RegisterLeadTime(category, reminder, variable, enabledControl, enabledSetting)
     end
+    return enabledControl, enabledSetting
+end
+
+local function RegisterRollTheBonesCombatEntry(category, reminderControl, reminderSetting)
+    local MAX_COMBAT_ENTRY_DELAY = 5
+    local settings = MRR.settings
+    if type(settings.rollTheBonesCombatEntryEnabled) ~= "boolean" then
+        settings.rollTheBonesCombatEntryEnabled = true
+    end
+    local delay = settings.rollTheBonesCombatEntryDelay
+    if type(delay) ~= "number" or not (delay >= 0 and delay <= MAX_COMBAT_ENTRY_DELAY) then
+        settings.rollTheBonesCombatEntryDelay = 0
+    end
+
+    local entrySetting = Settings.RegisterAddOnSetting(category, addonName .. "_ROLL_THE_BONES_COMBAT_ENTRY_ENABLED",
+        "rollTheBonesCombatEntryEnabled", settings, Settings.VarType.Boolean, L.COMBAT_ENTRY_ALERT, true)
+    local entryControl = Settings.CreateCheckbox(category, entrySetting, L.COMBAT_ENTRY_ALERT_TOOLTIP)
+    entryControl:Indent()
+    entryControl:SetParentInitializer(reminderControl, function()
+        return reminderSetting:GetValue()
+    end)
+
+    local delaySetting = Settings.RegisterAddOnSetting(category, addonName .. "_ROLL_THE_BONES_COMBAT_ENTRY_DELAY",
+        "rollTheBonesCombatEntryDelay", settings, Settings.VarType.Number, L.COMBAT_ENTRY_DELAY, 0)
+    local delayControl = Settings.CreateSlider(category, delaySetting,
+        CreateSecondsSliderOptions(0, MAX_COMBAT_ENTRY_DELAY), L.COMBAT_ENTRY_DELAY_TOOLTIP)
+    delayControl:Indent()
+    delayControl:SetParentInitializer(entryControl, function()
+        return reminderSetting:GetValue() and entrySetting:GetValue()
+    end)
+    delayControl:AddEvaluateStateCVar(reminderSetting:GetVariable())
 end
 
 local function RegisterRogueOptions(parentCategory)
@@ -200,7 +236,7 @@ local function RegisterRogueOptions(parentCategory)
     layout:AddInitializer(CreateSettingsListSectionHeaderInitializer(outlawName))
     local rollTheBonesName = GetSettingsSpellName(MRR.ROLL_THE_BONES_SPELL_ID, L.ROLL_THE_BONES)
     local loadedDiceName = GetSettingsSpellName(MRR.LOADED_DICE_SPELL_ID, L.LOADED_DICE)
-    RegisterReminder(category, layout, {
+    local rollControl, rollSetting = RegisterReminder(category, layout, {
         key = "rollTheBones",
         variable = "ROLL_THE_BONES",
         spellID = MRR.ROLL_THE_BONES_SPELL_ID,
@@ -212,6 +248,7 @@ local function RegisterRogueOptions(parentCategory)
         defaultLeadTime = 2,
         refreshTracking = MRR.RefreshCooldownReminderTracking,
     })
+    RegisterRollTheBonesCombatEntry(category, rollControl, rollSetting)
     local keepItRollingName = GetSettingsSpellName(MRR.KEEP_IT_ROLLING_SPELL_ID, L.KEEP_IT_ROLLING)
     local undermine = C_Map.GetMapInfo(2346)
     local undermineName = undermine and undermine.name or L.UNDERMINE

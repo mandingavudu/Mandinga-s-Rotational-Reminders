@@ -23,7 +23,11 @@ MRR:RegisterLocale("ptBR", {
     ROLL_THE_BONES = "Golpe de Sorte",
     LOADED_DICE = "Dados Viciados",
     ROLL_THE_BONES_TOOLTIP = "Avisa antes de o efeito de %s terminar se a habilidade estiver pronta."
-        .. " Ao entrar em combate ou ao terminar a recarga, avisa se a habilidade estiver pronta e você estiver sem efeito ativo, no estágio 1 ou no estágio 2 com o bônus de %s ativo.",
+        .. " Ao terminar a recarga ou, se a opção estiver ativada, ao entrar em combate, avisa se a habilidade estiver pronta e você estiver sem efeito ativo, no estágio 1 ou no estágio 2 com o bônus de %s ativo.",
+    COMBAT_ENTRY_ALERT = "Avisar ao entrar em combate",
+    COMBAT_ENTRY_ALERT_TOOLTIP = "Também verifica se o lembrete deve tocar ao entrar em combate.",
+    COMBAT_ENTRY_DELAY = "Atraso ao entrar em combate",
+    COMBAT_ENTRY_DELAY_TOOLTIP = "Aguarda esse tempo em segundos após entrar em combate. Sair de combate cancela o aviso pendente.",
     ROLL_THE_BONES_CAST_SOUND = "Som de %s",
     ROLL_THE_BONES_TTS = "Role",
 

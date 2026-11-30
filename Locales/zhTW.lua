@@ -24,7 +24,11 @@ MRR:RegisterLocale("zhTW", {
     ROLL_THE_BONES = "命運之骰",
     LOADED_DICE = "灌鉛骰子",
     ROLL_THE_BONES_TOOLTIP = "如果%s可用，就會在增益效果結束前播放提醒。"
-        .. "進入戰鬥或充能結束時，如果技能可用，且目前沒有擲骰結果、結果為第1階段，或結果為第2階段且%s有效，也會播放提醒。",
+        .. "充能結束時，或啟用選項後進入戰鬥時，如果技能可用，且目前沒有擲骰結果、結果為第1階段，或結果為第2階段且%s有效，也會播放提醒。",
+    COMBAT_ENTRY_ALERT = "進入戰鬥時提醒",
+    COMBAT_ENTRY_ALERT_TOOLTIP = "進入戰鬥時也會檢查是否符合提醒條件。",
+    COMBAT_ENTRY_DELAY = "進入戰鬥後延遲",
+    COMBAT_ENTRY_DELAY_TOOLTIP = "進入戰鬥後等待設定的秒數。脫離戰鬥會取消待播放的提醒。",
     ROLL_THE_BONES_CAST_SOUND = "%s施放音效",
     ROLL_THE_BONES_TTS = "擲骰子",
 

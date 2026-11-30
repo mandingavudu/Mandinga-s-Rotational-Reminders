@@ -11,6 +11,8 @@ local AURA_UPDATE_WAIT = 0.5
 local EXPIRY_TOLERANCE = 1
 local ROLL_DURATION = 30
 local KEEP_IT_ROLLING_EXTENSION = 30
+local REROLL_RECHARGE = "recharge"
+local REROLL_COMBAT_ENTRY = "combatEntry"
 
 local ROLL_AURA_IDS = {
     1214933, -- One of a Kind
@@ -356,6 +358,28 @@ local function ReadRollTheBonesState(sample, needsLoadedDice)
     }
 end
 
+local function GetRerollTrigger(sample, ready, cast, recharged)
+    if recharged then
+        sample.combatEntryAlertAt = nil
+        return REROLL_RECHARGE
+    end
+    local settings = MRR.settings
+    if cast or ready == false or not settings.rollTheBonesCombatEntryEnabled or not InCombatLockdown() then
+        sample.combatEntryAlertAt = nil
+        return
+    end
+    if sample.leftCombat then
+        sample.combatEntryAlertAt = nil
+    end
+    if sample.enteredCombatAt and ready == true then
+        sample.combatEntryAlertAt = sample.enteredCombatAt + settings.rollTheBonesCombatEntryDelay
+    end
+    if sample.combatEntryAlertAt and GetTime() >= sample.combatEntryAlertAt then
+        sample.combatEntryAlertAt = nil
+        return REROLL_COMBAT_ENTRY
+    end
+end
+
 function MRR.GetRollTheBonesChanges(sample)
     if sample.roll then
         return sample.roll
@@ -369,11 +393,12 @@ function MRR.GetRollTheBonesChanges(sample)
     if cooldownID == ROLL_THE_BONES and sample.lastReady[ROLL_THE_BONES] == nil then
         ready = sample.ready[ROLL_THE_BONES_AURA]
     end
-    local checkReroll = sample.recharged[cooldownID] or (sample.enteredCombat and ready == true)
     local cast = sample.casts[ROLL_THE_BONES] or sample.casts[ROLL_THE_BONES_AURA]
+    local rerollTrigger = MRR.settings.rollTheBonesEnabled
+        and GetRerollTrigger(sample, ready, cast, sample.recharged[cooldownID])
     local roll = ReadRollTheBonesState(sample, MRR.settings.rollTheBonesEnabled
-        and (checkReroll or (sample.diceSnapshotUntil and sample.diceSnapshotUntil >= GetTime())))
-    roll.checkReroll, roll.cast, roll.ready = checkReroll, cast, ready
+        and (rerollTrigger or (sample.diceSnapshotUntil and sample.diceSnapshotUntil >= GetTime())))
+    roll.rerollTrigger, roll.cast, roll.ready = rerollTrigger, cast, ready
     local previous = sample.lastRoll
     local sameRoll = previous and roll.rollID and roll.rollID == previous.rollID
     local sameInstance = previous and roll.instanceID and roll.instanceID == previous.instanceID
@@ -483,11 +508,14 @@ local function GetExpirationAlert(sample, roll, now)
 end
 
 local function GetRerollAlert(sample, roll, now)
-    if roll.cast or roll.applied or roll.ready == false or roll.faded then
+    local cancelledCombatEntry = sample.rerollPending == REROLL_COMBAT_ENTRY
+        and (sample.leftCombat or not InCombatLockdown() or not MRR.settings.rollTheBonesCombatEntryEnabled)
+    if roll.cast or roll.applied or roll.ready == false or roll.faded or cancelledCombatEntry then
         sample.rerollPending, sample.diceSnapshotUntil = nil, nil
     end
-    if roll.checkReroll and not roll.cast then
-        sample.rerollPending = true
+    if roll.rerollTrigger and not roll.cast
+        and (roll.rerollTrigger == REROLL_RECHARGE or not sample.rerollPending) then
+        sample.rerollPending = roll.rerollTrigger
         sample.diceAtTrigger = roll.loadedDice
         sample.diceSnapshotUntil = roll.active ~= false and roll.loadedDice == nil and now + AURA_UPDATE_WAIT or nil
     end
@@ -524,7 +552,11 @@ local function GetRollAlert(sample)
     local roll = MRR.GetRollTheBonesChanges(sample)
     local now = GetTime()
     local expiryAlert = GetExpirationAlert(sample, roll, now)
-    return GetRerollAlert(sample, roll, now) or expiryAlert
+    local alert = GetRerollAlert(sample, roll, now) or expiryAlert
+    if alert then
+        sample.combatEntryAlertAt = nil
+    end
+    return alert
 end
 
 MRR.RegisterCooldownReminder(OUTLAW, "rollTheBones", ROLL_THE_BONES, GetRollAlert,
