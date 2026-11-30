@@ -4,6 +4,7 @@ MRR:RegisterLocale("itIT", {
     TEXT_TO_SPEECH = "Sintesi vocale",
     ALERT_SOUND = "Suono di avviso",
     IN_COMBAT_ONLY = "Solo in combattimento",
+    CDM_TRACKING_HINT = "Potrebbe essere necessario monitorare %s nel gestore dei tempi di recupero.",
     FORCE_COMBAT_ONLY = "Forza solo in combattimento",
     FORCE_COMBAT_ONLY_TOOLTIP = "Limita tutti i promemoria al combattimento. Quando è disattivata, vale l’impostazione di ogni promemoria.",
     DUPLICATE_SOUND_EFFECTS = "Raddoppia i suoni senza sintesi vocale",

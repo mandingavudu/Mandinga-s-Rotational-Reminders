@@ -4,6 +4,7 @@ MRR:RegisterLocale("deDE", {
     TEXT_TO_SPEECH = "Text zu Sprache",
     ALERT_SOUND = "Warnton",
     IN_COMBAT_ONLY = "Nur im Kampf",
+    CDM_TRACKING_HINT = "Für %s kann die Verfolgung im Abklingzeitmanager erforderlich sein.",
     FORCE_COMBAT_ONLY = "Nur im Kampf erzwingen",
     FORCE_COMBAT_ONLY_TOOLTIP = "Beschränkt alle Erinnerungen auf den Kampf. Ist diese Option deaktiviert, gilt die jeweilige Einstellung der Erinnerung.",
     DUPLICATE_SOUND_EFFECTS = "Warntöne ohne Sprachausgabe doppelt abspielen",

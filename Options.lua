@@ -53,6 +53,44 @@ function MandingasRotationalRemindersCheckboxRowMixin:Release()
     SettingsCheckboxControlMixin.Release(self)
 end
 
+MandingasRotationalRemindersTrackingHintMixin = {}
+
+function MandingasRotationalRemindersTrackingHintMixin:Init(initializer)
+    self.Text:SetText(initializer:GetData().text)
+end
+
+local function FormatSpellList(names)
+    local count = #names
+    if count == 1 then
+        return names[1]
+    end
+    return table.concat(names, ", ", 1, count - 1) .. " & " .. names[count]
+end
+
+local function RegisterTrackingHint(layout, trackedBuffs)
+    local initializer = Settings.CreateElementInitializer("MandingasRotationalRemindersTrackingHintTemplate", {})
+    initializer:AddShownPredicate(function()
+        local names = {}
+        for _, buff in ipairs(trackedBuffs) do
+            local mayNeedTracking = false
+            for _, auraID in ipairs(buff.auraIDs) do
+                local secrecy = C_Secrets.GetSpellAuraSecrecy(auraID)
+                if secrecy == Enum.SecrecyLevel.AlwaysSecret or secrecy == Enum.SecrecyLevel.ContextuallySecret then
+                    mayNeedTracking = true
+                end
+            end
+            if mayNeedTracking then
+                for _, name in ipairs(buff.names) do
+                    names[#names + 1] = HIGHLIGHT_FONT_COLOR:WrapTextInColorCode(name)
+                end
+            end
+        end
+        initializer:GetData().text = #names > 0 and L.CDM_TRACKING_HINT:format(FormatSpellList(names)) or nil
+        return #names > 0
+    end)
+    layout:AddInitializer(initializer)
+end
+
 local function GetSettingsSpellName(spellID, fallbackName)
     return MRR.GetReminderSpellName(spellID) or fallbackName
 end
@@ -112,6 +150,9 @@ local function RegisterReminder(category, layout, reminder)
     enabledControl:AddSearchTags(L.IN_COMBAT_ONLY)
     layout:AddInitializer(enabledControl)
     enabledSetting:SetValueChangedCallback(reminder.refreshTracking)
+    if reminder.trackedBuffs then
+        RegisterTrackingHint(layout, reminder.trackedBuffs)
+    end
 
     local customSound = reminder.customSound
     local alternateTTSSound = reminder.alternateTTSSound
@@ -240,6 +281,13 @@ local function RegisterRogueOptions(parentCategory)
         spellID = MRR.SHADOW_DANCE_SPELL_ID,
         spellName = shadowDanceName,
         tooltip = L.SHADOW_DANCE_TOOLTIP:format(shadowDanceName, shadowBladesName),
+        trackedBuffs = {
+            {
+                -- The Shadow Dance fallback reads both buffs from the viewer together.
+                names = { shadowDanceName, shadowBladesName },
+                auraIDs = { MRR.SHADOW_DANCE_AURA_SPELL_ID, MRR.SHADOW_DANCE_SPELL_ID, MRR.SHADOW_BLADES_SPELL_ID },
+            },
+        },
         refreshTracking = MRR.RefreshShadowDanceTracking,
     })
     local _, assassinationName = GetSpecializationInfoForSpecID(259)
@@ -261,6 +309,7 @@ local function RegisterRogueOptions(parentCategory)
     layout:AddInitializer(CreateSettingsListSectionHeaderInitializer(outlawName))
     local rollTheBonesName = GetSettingsSpellName(MRR.ROLL_THE_BONES_SPELL_ID, L.ROLL_THE_BONES)
     local loadedDiceName = GetSettingsSpellName(MRR.LOADED_DICE_SPELL_ID, L.LOADED_DICE)
+    local rollTheBonesTracker = { names = { rollTheBonesName }, auraIDs = MRR.ROLL_THE_BONES_AURA_SPELL_IDS }
     local rollControl, rollSetting = RegisterReminder(category, layout, {
         key = "rollTheBones",
         variable = "ROLL_THE_BONES",
@@ -270,6 +319,10 @@ local function RegisterRogueOptions(parentCategory)
         customSoundLabel = L.ROLL_THE_BONES_CAST_SOUND:format(rollTheBonesName),
         alternateTTSSound = MRR.ROLL_THE_BONES_TTS,
         tooltip = L.ROLL_THE_BONES_TOOLTIP:format(rollTheBonesName, loadedDiceName),
+        trackedBuffs = {
+            rollTheBonesTracker,
+            { names = { loadedDiceName }, auraIDs = { MRR.LOADED_DICE_SPELL_ID } },
+        },
         defaultLeadTime = 2,
         refreshTracking = MRR.RefreshCooldownReminderTracking,
     })
@@ -286,6 +339,7 @@ local function RegisterRogueOptions(parentCategory)
         customSoundLabel = L.UNDERMINE_JACKPOT_SOUND:format(undermineName),
         alternateTTSSound = MRR.KEEP_IT_ROLLING_TTS,
         tooltip = L.KEEP_IT_ROLLING_TOOLTIP:format(keepItRollingName, rollTheBonesName),
+        trackedBuffs = { rollTheBonesTracker },
         refreshTracking = MRR.RefreshCooldownReminderTracking,
     })
     local preparationName = GetSettingsSpellName(MRR.PREPARATION_SPELL_ID, L.PREPARATION)

@@ -19,4 +19,18 @@
             </Layer>
         </Layers>
     </Frame>
+    <Frame name="MandingasRotationalRemindersTrackingHintTemplate"
+        mixin="MandingasRotationalRemindersTrackingHintMixin" virtual="true">
+        <Size y="32"/>
+        <Layers>
+            <Layer level="OVERLAY">
+                <FontString parentKey="Text" inherits="GameFontNormalSmall" justifyH="LEFT" wordwrap="true">
+                    <Anchors>
+                        <Anchor point="TOPLEFT" x="52"/>
+                        <Anchor point="BOTTOMRIGHT" x="-10"/>
+                    </Anchors>
+                </FontString>
+            </Layer>
+        </Layers>
+    </Frame>
 </Ui>

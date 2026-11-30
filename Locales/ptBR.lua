@@ -4,6 +4,7 @@ MRR:RegisterLocale("ptBR", {
     TEXT_TO_SPEECH = "Texto em Fala",
     ALERT_SOUND = "Som do aviso",
     IN_COMBAT_ONLY = "Apenas em combate",
+    CDM_TRACKING_HINT = "Talvez seja necessário rastrear %s no Gerenciador de Recarga.",
     FORCE_COMBAT_ONLY = "Forçar apenas em combate",
     FORCE_COMBAT_ONLY_TOOLTIP = "Faz com que todos os lembretes toquem apenas em combate. Quando desativada, vale a configuração de cada lembrete.",
     DUPLICATE_SOUND_EFFECTS = "Duplicar sons sem TTS",
