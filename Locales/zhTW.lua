@@ -3,7 +3,6 @@ local _, MRR = ...
 MRR:RegisterLocale("zhTW", {
     TEXT_TO_SPEECH = "文字轉語音",
     ALERT_SOUND = "提醒音效",
-    ENABLE_REMINDER = "啟用%s提醒",
     IN_COMBAT_ONLY = "僅在戰鬥中",
     FORCE_COMBAT_ONLY = "強制僅在戰鬥中提醒",
     FORCE_COMBAT_ONLY_TOOLTIP = "所有提醒僅在戰鬥中觸發。關閉後，各提醒會使用各自的設定。",

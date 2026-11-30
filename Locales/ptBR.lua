@@ -3,7 +3,6 @@ local _, MRR = ...
 MRR:RegisterLocale("ptBR", {
     TEXT_TO_SPEECH = "Texto em Fala",
     ALERT_SOUND = "Som do aviso",
-    ENABLE_REMINDER = "Ativar lembrete de %s",
     IN_COMBAT_ONLY = "Apenas em combate",
     FORCE_COMBAT_ONLY = "Forçar apenas em combate",
     FORCE_COMBAT_ONLY_TOOLTIP = "Faz com que todos os lembretes toquem apenas em combate. Quando desativada, vale a configuração de cada lembrete.",
