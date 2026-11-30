@@ -3,7 +3,6 @@ local _, MRR = ...
 MRR:RegisterLocale("enUS", {
     TEXT_TO_SPEECH = "Text-to-Speech",
     ALERT_SOUND = "Alert sound",
-    ENABLE_REMINDER = "Enable %s reminder",
     IN_COMBAT_ONLY = "In combat only",
     FORCE_COMBAT_ONLY = "Force combat only",
     FORCE_COMBAT_ONLY_TOOLTIP = "Restricts all reminders to combat. When off, each reminder follows its own setting.",

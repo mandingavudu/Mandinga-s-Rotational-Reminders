@@ -78,9 +78,8 @@ local function RegisterReminder(category, layout, reminder)
         settings[soundKey] = TEXT_TO_SPEECH
     end
     local spellName = reminder.spellName
-    local enabledLabel = L.ENABLE_REMINDER:format(spellName)
     local enabledSetting = Settings.RegisterAddOnSetting(category, variable .. "_ENABLED",
-        enabledKey, settings, Settings.VarType.Boolean, enabledLabel, true)
+        enabledKey, settings, Settings.VarType.Boolean, spellName, true)
     local combatOnlySetting = Settings.RegisterAddOnSetting(category, variable .. "_COMBAT_ONLY",
         combatOnlyKey, settings, Settings.VarType.Boolean, L.IN_COMBAT_ONLY, false)
     local enabledControl = Settings.CreateControlInitializer("MandingasRotationalRemindersCheckboxRowTemplate",

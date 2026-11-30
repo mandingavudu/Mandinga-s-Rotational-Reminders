@@ -3,7 +3,6 @@ local _, MRR = ...
 MRR:RegisterLocale("esES", {
     TEXT_TO_SPEECH = "Texto a voz",
     ALERT_SOUND = "Sonido de alerta",
-    ENABLE_REMINDER = "Activar recordatorio de %s",
     IN_COMBAT_ONLY = "Solo en combate",
     FORCE_COMBAT_ONLY = "Forzar solo en combate",
     FORCE_COMBAT_ONLY_TOOLTIP = "Limita todos los recordatorios al combate. Si se desactiva, se aplica el ajuste de cada recordatorio.",

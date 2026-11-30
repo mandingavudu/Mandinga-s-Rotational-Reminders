@@ -3,7 +3,6 @@ local _, MRR = ...
 MRR:RegisterLocale("ruRU", {
     TEXT_TO_SPEECH = "Озвучивание текста",
     ALERT_SOUND = "Звук оповещения",
-    ENABLE_REMINDER = "Включить напоминание «%s»",
     IN_COMBAT_ONLY = "Только в бою",
     FORCE_COMBAT_ONLY = "Все напоминания только в бою",
     FORCE_COMBAT_ONLY_TOOLTIP = "Все напоминания срабатывают только в бою. Если параметр отключён, действует настройка каждого напоминания.",

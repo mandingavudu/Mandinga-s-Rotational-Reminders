@@ -3,7 +3,6 @@ local _, MRR = ...
 MRR:RegisterLocale("itIT", {
     TEXT_TO_SPEECH = "Sintesi vocale",
     ALERT_SOUND = "Suono di avviso",
-    ENABLE_REMINDER = "Attiva promemoria per %s",
     IN_COMBAT_ONLY = "Solo in combattimento",
     FORCE_COMBAT_ONLY = "Forza solo in combattimento",
     FORCE_COMBAT_ONLY_TOOLTIP = "Limita tutti i promemoria al combattimento. Quando è disattivata, vale l’impostazione di ogni promemoria.",
