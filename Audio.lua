@@ -17,6 +17,23 @@ local SHORT_TTS_PHRASES = {
     [MRR.KEEP_IT_ROLLING_TTS] = L.KEEP_IT_ROLLING_TTS,
 }
 
+local cdmSoundKits
+
+function MRR.GetCDMSoundKit(sound)
+    if not cdmSoundKits and CooldownViewerSoundData then
+        -- Blizzard's lookup helpers can initialize a shared cache under addon taint.
+        cdmSoundKits = {}
+        for _, sounds in ipairs(CooldownViewerSoundData) do
+            for _, entry in ipairs(sounds) do
+                if entry.soundEnum and entry.text and entry.soundKitID then
+                    cdmSoundKits[entry.soundEnum] = entry.soundKitID
+                end
+            end
+        end
+    end
+    return cdmSoundKits and cdmSoundKits[sound]
+end
+
 function MRR.GetReminderSpellName(spellID)
     local name = C_Spell.GetSpellName(spellID)
     if not issecretvalue(name) and name and name ~= "" then
@@ -43,16 +60,15 @@ function MRR.SpeakReminderText(text)
     end
 end
 
-function MRR.PlayReminderSound(sound, spellID)
+function MRR.PlayReminderSound(sound, spellID, singleCopy)
     local soundKit, volumeOverride
     if sound == MRR.JACKPOT_SOUND then
         soundKit = JACKPOT_SOUND_KIT_ID
     elseif sound == MRR.ROLL_THE_BONES_CAST_SOUND then
         soundKit = ROLL_THE_BONES_SOUND_KIT_ID
         volumeOverride = 1.0 -- The cast kit's base volume is about 0.5.
-    elseif sound ~= TEXT_TO_SPEECH and sound ~= MRR.GARROTE_TTS and not SHORT_TTS_PHRASES[sound]
-        and CooldownViewerUtil then
-        soundKit = CooldownViewerUtil.GetSoundTypeSoundKit(sound)
+    elseif sound ~= TEXT_TO_SPEECH and sound ~= MRR.GARROTE_TTS and not SHORT_TTS_PHRASES[sound] then
+        soundKit = MRR.GetCDMSoundKit(sound)
     end
     if soundKit then
         local options = {
@@ -62,7 +78,7 @@ function MRR.PlayReminderSound(sound, spellID)
             forceNoDuplicates = false,
         }
         -- Mix a second instance into the same alert to boost its level on Gameplay SFX.
-        if C_Sound.PlaySoundWithOptions(options) and MRR.settings.duplicateSoundEffects then
+        if C_Sound.PlaySoundWithOptions(options) and not singleCopy and MRR.settings.duplicateSoundEffects then
             C_Sound.PlaySoundWithOptions(options)
         end
         return
