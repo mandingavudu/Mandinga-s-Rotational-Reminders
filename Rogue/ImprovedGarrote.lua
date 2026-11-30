@@ -6,8 +6,8 @@ local IMPROVED_GARROTE = 392401
 local IMPROVED_GARROTE_TALENT = 381632
 local POST_STEALTH_DURATION = 6
 
-MRR.garroteSpellID = GARROTE
-MRR.improvedGarroteSpellID = IMPROVED_GARROTE
+MRR.GARROTE_SPELL_ID = GARROTE
+MRR.IMPROVED_GARROTE_SPELL_ID = IMPROVED_GARROTE
 
 local tracking = false
 local wasStealthed, fallbackExpiration, scheduledExpiration, timer

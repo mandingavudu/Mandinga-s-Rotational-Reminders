@@ -1,6 +1,6 @@
 local _, MRR = ...
 
-local clientLocale = GetLocale()
+local CLIENT_LOCALE = GetLocale()
 
 MRR.L = setmetatable({}, {
     __index = function(_, key)
@@ -9,7 +9,7 @@ MRR.L = setmetatable({}, {
 })
 
 function MRR:RegisterLocale(locale, strings)
-    if locale == "enUS" or locale == clientLocale then
+    if locale == "enUS" or locale == CLIENT_LOCALE then
         for key, value in pairs(strings) do
             self.L[key] = value
         end

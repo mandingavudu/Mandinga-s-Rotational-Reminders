@@ -12,7 +12,7 @@ MRR.ROLL_THE_BONES_TTS = -3
 MRR.KEEP_IT_ROLLING_TTS = -4
 MRR.GARROTE_TTS = -5
 
-local shortTTSPhrases = {
+local SHORT_TTS_PHRASES = {
     [MRR.ROLL_THE_BONES_TTS] = L.ROLL_THE_BONES_TTS,
     [MRR.KEEP_IT_ROLLING_TTS] = L.KEEP_IT_ROLLING_TTS,
 }
@@ -26,9 +26,9 @@ end
 
 function MRR.GetReminderTTSText(sound, spellID)
     if sound == MRR.GARROTE_TTS then
-        return MRR.GetReminderSpellName(MRR.garroteSpellID)
+        return MRR.GetReminderSpellName(MRR.GARROTE_SPELL_ID)
     end
-    return shortTTSPhrases[sound] or (spellID and MRR.GetReminderSpellName(spellID))
+    return SHORT_TTS_PHRASES[sound] or (spellID and MRR.GetReminderSpellName(spellID))
 end
 
 function MRR.SpeakReminderText(text)
@@ -50,7 +50,7 @@ function MRR.PlayReminderSound(sound, spellID)
     elseif sound == MRR.ROLL_THE_BONES_CAST_SOUND then
         soundKit = ROLL_THE_BONES_SOUND_KIT_ID
         volumeOverride = 1.0 -- The cast kit's base volume is about 0.5.
-    elseif sound ~= TEXT_TO_SPEECH and sound ~= MRR.GARROTE_TTS and not shortTTSPhrases[sound]
+    elseif sound ~= TEXT_TO_SPEECH and sound ~= MRR.GARROTE_TTS and not SHORT_TTS_PHRASES[sound]
         and CooldownViewerUtil then
         soundKit = CooldownViewerUtil.GetSoundTypeSoundKit(sound)
     end
