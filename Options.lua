@@ -5,6 +5,7 @@ local TEXT_TO_SPEECH = Enum.CooldownViewerSound.TextToSpeech
 local TTS_LABEL = COOLDOWN_VIEWER_SETTINGS_ALERT_LABEL_SOUND_TYPE_TEXT_TO_SPEECH or TEXT_TO_SPEECH_LABEL
     or L.TEXT_TO_SPEECH
 local SOUND_LABEL = COOLDOWN_VIEWER_SETTINGS_ALERT_TYPE_SOUND or L.ALERT_SOUND
+local FORCE_COMBAT_ONLY_VARIABLE = addonName .. "_FORCE_COMBAT_ONLY"
 
 MandingasRotationalRemindersCheckboxRowMixin = CreateFromMixins(SettingsCheckboxControlMixin)
 
@@ -18,6 +19,15 @@ function MandingasRotationalRemindersCheckboxRowMixin:Init(initializer)
     self.cbrHandles:RegisterCallback(self.CombatOnlyCheckbox, SettingsCheckboxMixin.Event.OnValueChanged,
         self.OnCombatOnlyCheckboxChanged, self)
     self.cbrHandles:SetOnValueChangedCallback(setting:GetVariable(), self.OnCombatOnlySettingChanged, self)
+    self.cbrHandles:SetOnValueChangedCallback(FORCE_COMBAT_ONLY_VARIABLE, self.EvaluateState, self)
+end
+
+function MandingasRotationalRemindersCheckboxRowMixin:EvaluateState()
+    SettingsCheckboxControlMixin.EvaluateState(self)
+    local enabled = self.Checkbox:IsEnabled() and not MRR.settings.forceCombatOnly
+    self.CombatOnlyCheckbox:SetEnabled(enabled)
+    local color = enabled and NORMAL_FONT_COLOR or GRAY_FONT_COLOR
+    self.CombatOnlyText:SetTextColor(color:GetRGB())
 end
 
 function MandingasRotationalRemindersCheckboxRowMixin:OnCombatOnlyCheckboxChanged(value)
@@ -258,7 +268,7 @@ local function RegisterOptions()
     if type(settings.forceCombatOnly) ~= "boolean" then
         settings.forceCombatOnly = false
     end
-    local combatOnlySetting = Settings.RegisterAddOnSetting(category, addonName .. "_FORCE_COMBAT_ONLY",
+    local combatOnlySetting = Settings.RegisterAddOnSetting(category, FORCE_COMBAT_ONLY_VARIABLE,
         "forceCombatOnly", settings, Settings.VarType.Boolean, L.FORCE_COMBAT_ONLY, false)
     Settings.CreateCheckbox(category, combatOnlySetting, L.FORCE_COMBAT_ONLY_TOOLTIP)
 
