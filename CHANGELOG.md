@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.6.0
+
+- add per-reminder combat-only toggles (#44)
+
 ## 1.5.0
 
 - play reminder TTS through the voice API (#38)
