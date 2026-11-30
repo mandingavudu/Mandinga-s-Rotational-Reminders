@@ -6,6 +6,15 @@ local TTS_LABEL = COOLDOWN_VIEWER_SETTINGS_ALERT_LABEL_SOUND_TYPE_TEXT_TO_SPEECH
     or L.TEXT_TO_SPEECH
 local SOUND_LABEL = COOLDOWN_VIEWER_SETTINGS_ALERT_TYPE_SOUND or L.ALERT_SOUND
 local FORCE_COMBAT_ONLY_VARIABLE = addonName .. "_FORCE_COMBAT_ONLY"
+local SOUND_CATEGORY_LABELS = {
+    Animals = COOLDOWN_VIEWER_SETTINGS_SOUND_ALERT_CATEGORY_ANIMALS,
+    Devices = COOLDOWN_VIEWER_SETTINGS_SOUND_ALERT_CATEGORY_DEVICES,
+    Impacts = COOLDOWN_VIEWER_SETTINGS_SOUND_ALERT_CATEGORY_IMPACTS,
+    Instruments = COOLDOWN_VIEWER_SETTINGS_SOUND_ALERT_CATEGORY_INSTRUMENTS,
+    Short = COOLDOWN_VIEWER_SETTINGS_SOUND_ALERT_CATEGORY_SHORT,
+    War2 = COOLDOWN_VIEWER_SETTINGS_SOUND_ALERT_CATEGORY_WAR2,
+    War3 = COOLDOWN_VIEWER_SETTINGS_SOUND_ALERT_CATEGORY_WAR3,
+}
 
 MandingasRotationalRemindersCheckboxRowMixin = CreateFromMixins(SettingsCheckboxControlMixin)
 
@@ -121,7 +130,7 @@ local function RegisterReminder(category, layout, reminder)
         local selected = soundSetting:GetValue()
         if selected == TEXT_TO_SPEECH or (customSound and selected == customSound)
             or (alternateTTSSound and selected == alternateTTSSound)
-            or (CooldownViewerUtil and CooldownViewerUtil.GetSoundTypeText(selected)) then
+            or MRR.GetCDMSoundKit(selected) then
             return selected == sound
         end
         return sound == TEXT_TO_SPEECH
@@ -132,8 +141,8 @@ local function RegisterReminder(category, layout, reminder)
     end
 
     soundControl.customOptionHandler = function(rootDescription)
-        local function AddSoundWithPreview(label, sound, previewText)
-            local radio = rootDescription:CreateRadio(label, IsSelected, SetSelected, sound)
+        local function AddSoundWithPreview(description, label, sound, previewText, singleCopy)
+            local radio = description:CreateRadio(label, IsSelected, SetSelected, sound)
             if CooldownViewerAlert_SetupTypeButton then
                 radio:AddInitializer(function(button)
                     local preview = MenuTemplates.AttachUtilityButton(button)
@@ -145,7 +154,7 @@ local function RegisterReminder(category, layout, reminder)
                         if previewText then
                             MRR.SpeakReminderText(previewText)
                         else
-                            MRR.PlayReminderSound(sound, reminder.spellID)
+                            MRR.PlayReminderSound(sound, reminder.spellID, singleCopy)
                         end
                     end)
                     if button.Layout then
@@ -155,16 +164,32 @@ local function RegisterReminder(category, layout, reminder)
             end
         end
 
-        AddSoundWithPreview(fullTTSLabel, TEXT_TO_SPEECH, spellName)
+        AddSoundWithPreview(rootDescription, fullTTSLabel, TEXT_TO_SPEECH, spellName)
         local alternateText = alternateTTSSound and MRR.GetReminderTTSText(alternateTTSSound)
         if alternateText then
-            AddSoundWithPreview(("%s (%s)"):format(TTS_LABEL, alternateText), alternateTTSSound, alternateText)
+            AddSoundWithPreview(rootDescription, ("%s (%s)"):format(TTS_LABEL, alternateText), alternateTTSSound,
+                alternateText)
         end
         if customSound then
-            AddSoundWithPreview(reminder.customSoundLabel, customSound)
+            AddSoundWithPreview(rootDescription, reminder.customSoundLabel, customSound)
         end
-        if CooldownViewerUtil then
-            CooldownViewerUtil.BuildSoundMenus(rootDescription, IsSelected, SetSelected, false)
+        if not CooldownViewerSoundData then
+            return
+        end
+        local categoryLabels = {}
+        for name, categoryID in pairs(Enum.CooldownViewerSoundCategory) do
+            categoryLabels[categoryID] = SOUND_CATEGORY_LABELS[name]
+        end
+        for categoryID, sounds in ipairs(CooldownViewerSoundData) do
+            local label = categoryLabels[categoryID]
+            if label then
+                local category = rootDescription:CreateButton(label, nop)
+                for _, entry in ipairs(sounds) do
+                    if entry.soundEnum and entry.text then
+                        AddSoundWithPreview(category, entry.text, entry.soundEnum, nil, true)
+                    end
+                end
+            end
         end
     end
     if reminder.defaultLeadTime then
