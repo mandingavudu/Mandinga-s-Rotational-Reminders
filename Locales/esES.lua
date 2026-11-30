@@ -40,6 +40,8 @@ MRR:RegisterLocale("esES", {
     ADRENALINE_RUSH = "Subidón de adrenalina",
     KILLING_SPREE = "Asesinato múltiple",
     BLADE_RUSH = "Carga de hojas",
+    BLADE_FLURRY = "Aluvión de acero",
+    SPELL_READY_TOOLTIP = "Reproduce una alerta cuando %s vuelve a estar disponible.",
     PREPARATION_TOOLTIP = "Comprueba los tiempos de reutilización tras usar %s, %s o %s."
         .. " Avisa si %s está disponible y las tres facultades están en tiempo de reutilización.",
 })

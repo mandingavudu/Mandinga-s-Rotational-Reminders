@@ -22,6 +22,7 @@ Rogue\ShadowDance.lua
 Rogue\ImprovedGarrote.lua
 Rogue\RollTheBones.lua
 Rogue\KeepItRolling.lua
+Rogue\SpellReady.lua
 Rogue\Preparation.lua
 Options.lua
 Options.xml

@@ -40,6 +40,8 @@ MRR:RegisterLocale("koKR", {
     ADRENALINE_RUSH = "아드레날린 촉진",
     KILLING_SPREE = "광기의 학살자",
     BLADE_RUSH = "질풍 칼날",
+    BLADE_FLURRY = "폭풍의 칼날",
+    SPELL_READY_TOOLTIP = "%s 기술을 다시 사용할 수 있을 때 알림을 재생합니다.",
     PREPARATION_TOOLTIP = "%s, %s, %s 중 하나를 사용하면 재사용 대기시간을 확인합니다."
         .. " %s 사용이 가능하고 세 기술 모두 재사용 대기 중이면 알립니다.",
 })

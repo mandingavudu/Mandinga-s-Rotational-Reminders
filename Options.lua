@@ -232,6 +232,18 @@ local function RegisterRogueOptions(parentCategory)
         refreshTracking = MRR.RefreshCooldownReminderTracking,
     })
 
+    for _, reminder in ipairs(MRR.OUTLAW_READY_REMINDERS) do
+        local spellName = GetSettingsSpellName(reminder.spellID, L[reminder.variable])
+        RegisterReminder(category, layout, {
+            key = reminder.key,
+            variable = reminder.variable,
+            spellID = reminder.spellID,
+            spellName = spellName,
+            tooltip = L.SPELL_READY_TOOLTIP:format(spellName),
+            refreshTracking = MRR.RefreshCooldownReminderTracking,
+        })
+    end
+
     Settings.RegisterAddOnCategory(category)
 end
 

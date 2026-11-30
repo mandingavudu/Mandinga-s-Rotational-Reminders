@@ -4,9 +4,9 @@ local OUTLAW = 260
 local PREPARATION = 1277933
 
 local preparationCooldowns = {
-    13750, -- Adrenaline Rush
-    51690, -- Killing Spree
-    271877, -- Blade Rush
+    MRR.ADRENALINE_RUSH_SPELL_ID,
+    MRR.KILLING_SPREE_SPELL_ID,
+    MRR.BLADE_RUSH_SPELL_ID,
 }
 
 MRR.preparationSpellID = PREPARATION

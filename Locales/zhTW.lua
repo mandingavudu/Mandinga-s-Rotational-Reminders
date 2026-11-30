@@ -40,6 +40,8 @@ MRR:RegisterLocale("zhTW", {
     ADRENALINE_RUSH = "能量刺激",
     KILLING_SPREE = "狂舞殘殺",
     BLADE_RUSH = "劍刃猛攻",
+    BLADE_FLURRY = "劍刃亂舞",
+    SPELL_READY_TOOLTIP = "%s可以再次使用時播放提醒。",
     PREPARATION_TOOLTIP = "使用%s、%s或%s後檢查冷卻時間。"
         .. "如果%s可用，而且三個技能都在冷卻中，就會播放提醒。",
 })

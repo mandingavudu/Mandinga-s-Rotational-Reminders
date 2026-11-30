@@ -40,6 +40,8 @@ MRR:RegisterLocale("itIT", {
     ADRENALINE_RUSH = "Scarica d'Adrenalina",
     KILLING_SPREE = "Furia Omicida",
     BLADE_RUSH = "Scatto Tagliente",
+    BLADE_FLURRY = "Vortice di Lame",
+    SPELL_READY_TOOLTIP = "Riproduce un avviso quando %s è di nuovo disponibile.",
     PREPARATION_TOOLTIP = "Controlla i tempi di recupero dopo l'uso di %s, %s o %s."
         .. " Avvisa se %s è disponibile e tutte e tre le abilità sono in ricarica.",
 })
