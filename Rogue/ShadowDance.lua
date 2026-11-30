@@ -205,7 +205,7 @@ Update = function()
         and previousBlades == true and blades == true
     previousDance, previousBlades, previousFromViewer = dance, blades, fromViewer
     if shouldAlert then
-        addon.PlayReminderSound(addon.settings.shadowDanceSound, SHADOW_DANCE)
+        addon.PlayReminderAlert("shadowDance", SHADOW_DANCE)
     end
 end
 

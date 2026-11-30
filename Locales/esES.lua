@@ -4,6 +4,7 @@ addon:RegisterLocale("esES", {
     TEXT_TO_SPEECH = "Texto a voz",
     ALERT_SOUND = "Sonido de alerta",
     ENABLE_REMINDER = "Activar recordatorio de %s",
+    IN_COMBAT_ONLY = "Solo en combate",
     DUPLICATE_SOUND_EFFECTS = "Duplicar sonidos sin texto a voz",
     DUPLICATE_SOUND_EFFECTS_TOOLTIP = "Reproduce dos copias simultáneas de cada efecto sonoro de alerta para aumentar el volumen. El texto a voz se reproduce una vez por alerta.",
     DECIMAL_SEPARATOR = ",",

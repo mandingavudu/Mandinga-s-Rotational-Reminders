@@ -4,6 +4,7 @@ addon:RegisterLocale("frFR", {
     TEXT_TO_SPEECH = "Synthèse vocale",
     ALERT_SOUND = "Son d’alerte",
     ENABLE_REMINDER = "Activer le rappel pour %s",
+    IN_COMBAT_ONLY = "En combat uniquement",
     DUPLICATE_SOUND_EFFECTS = "Doubler les sons sans synthèse vocale",
     DUPLICATE_SOUND_EFFECTS_TOOLTIP = "Joue chaque effet sonore d’alerte deux fois simultanément pour augmenter son volume. La synthèse vocale ne se lance qu’une fois par alerte.",
     DECIMAL_SEPARATOR = ",",

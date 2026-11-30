@@ -16,9 +16,9 @@ function addon.RegisterCooldownReminder(specID, key, spellID, getAlert, castSpel
         groups[specID] = group
     end
     group.reminders[#group.reminders + 1] = {
+        key = key,
         spellID = spellID,
         enabledKey = key .. "Enabled",
-        soundKey = key .. "Sound",
         getAlert = getAlert,
     }
     group.spellIDs[spellID] = true
@@ -96,7 +96,7 @@ local function Update()
     local settings = addon.settings
     for _, reminder in ipairs(activeGroup.reminders) do
         if settings[reminder.enabledKey] and reminder.getAlert(sample) then
-            addon.PlayReminderSound(settings[reminder.soundKey], reminder.spellID)
+            addon.PlayReminderAlert(reminder.key, reminder.spellID)
         end
     end
     wipe(readyOnGlobalCooldown)

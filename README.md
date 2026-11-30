@@ -6,7 +6,7 @@ A collection of class- and specialization-specific rotation reminders for World 
 
 Settings, tooltips, and custom text-to-speech phrases follow your Retail client language.
 
-Open **Options → AddOns → Mandinga's Rotational Reminders** or type `/mrr` to open the main settings page. Open the **Rogue** subpage to toggle reminders and choose their sounds. By default, every reminder uses text-to-speech (TTS) to announce its localized spell name. The sound picker includes the Cooldown Manager catalog when available. Sound effects play through **Gameplay SFX**.
+Open **Options → AddOns → Mandinga's Rotational Reminders** or type `/mrr` to open the main settings page. Open the **Rogue** subpage to toggle reminders and choose their sounds. Each reminder has an **In combat only** checkbox, which is off by default. By default, every reminder uses text-to-speech (TTS) to announce its localized spell name. The sound picker includes the Cooldown Manager catalog when available. Sound effects play through **Gameplay SFX**.
 
 Under **Audio**, **Duplicate non-TTS sounds** plays two simultaneous copies of each alert sound effect for extra volume. It is enabled by default. Text-to-speech plays once per alert.
 
@@ -52,7 +52,7 @@ Uma coleção de lembretes de rotação por classe e especialização para World
 
 As configurações, as dicas de interface e as frases personalizadas de texto em fala seguem o idioma do seu cliente Retail.
 
-Abra **Opções → AddOns → Mandinga's Rotational Reminders** ou digite `/mrr` para abrir a página principal de configurações. Na subpágina **Ladino**, você pode ativar ou desativar os lembretes e escolher seus sons. Por padrão, todos os lembretes anunciam o nome localizado da habilidade por texto em fala (TTS). O seletor inclui o catálogo do Gerenciador de Recarga quando disponível. Os efeitos sonoros usam a categoria **Gameplay SFX**.
+Abra **Opções → AddOns → Mandinga's Rotational Reminders** ou digite `/mrr` para abrir a página principal de configurações. Na subpágina **Ladino**, você pode ativar ou desativar os lembretes e escolher seus sons. Cada lembrete tem a opção **Apenas em combate**, desativada por padrão. Por padrão, todos os lembretes anunciam o nome localizado da habilidade por texto em fala (TTS). O seletor inclui o catálogo do Gerenciador de Recarga quando disponível. Os efeitos sonoros usam a categoria **Gameplay SFX**.
 
 Em **Áudio**, a opção **Duplicar sons sem TTS** toca duas cópias simultâneas do efeito sonoro de cada aviso para aumentar o volume. A opção vem ativada por padrão. O texto em fala toca uma vez por aviso.
 

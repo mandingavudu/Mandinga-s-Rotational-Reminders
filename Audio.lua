@@ -70,3 +70,11 @@ function addon.PlayReminderSound(sound, spellID)
 
     addon.SpeakReminderText(addon.GetReminderTTSText(sound, spellID))
 end
+
+function addon.PlayReminderAlert(key, spellID)
+    local settings = addon.settings
+    if settings[key .. "CombatOnly"] and not InCombatLockdown() then
+        return
+    end
+    addon.PlayReminderSound(settings[key .. "Sound"], spellID)
+end
