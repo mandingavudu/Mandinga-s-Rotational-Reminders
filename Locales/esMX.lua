@@ -24,7 +24,11 @@ MRR:RegisterLocale("esMX", {
     ROLL_THE_BONES = "Lanzar huesos",
     LOADED_DICE = "Dado cargado",
     ROLL_THE_BONES_TOOLTIP = "Avisa antes de que termine el beneficio de %s si la habilidad está disponible."
-        .. " Al entrar en combate o terminar la recarga, avisa si la habilidad está disponible y no tienes una tirada activa, tienes una de nivel 1 o tienes una de nivel 2 con %s activo.",
+        .. " Al terminar la recarga o, si está activada la opción, al entrar en combate, avisa si la habilidad está disponible y no tienes una tirada activa, tienes una de nivel 1 o tienes una de nivel 2 con %s activo.",
+    COMBAT_ENTRY_ALERT = "Avisar al entrar en combate",
+    COMBAT_ENTRY_ALERT_TOOLTIP = "Comprueba también si debe sonar el recordatorio al entrar en combate.",
+    COMBAT_ENTRY_DELAY = "Retraso al entrar en combate",
+    COMBAT_ENTRY_DELAY_TOOLTIP = "Espera este número de segundos al entrar en combate. Salir del combate cancela el aviso pendiente.",
     ROLL_THE_BONES_CAST_SOUND = "Sonido al usar %s",
     ROLL_THE_BONES_TTS = "Lanza los dados",
 

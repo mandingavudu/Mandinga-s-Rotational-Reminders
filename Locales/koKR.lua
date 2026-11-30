@@ -24,7 +24,11 @@ MRR:RegisterLocale("koKR", {
     ROLL_THE_BONES = "뼈주사위",
     LOADED_DICE = "납 주사위",
     ROLL_THE_BONES_TOOLTIP = "%s 사용이 가능하면 강화 효과가 끝나기 전에 알립니다."
-        .. " 전투를 시작하거나 재충전이 끝났을 때, 기술을 사용할 수 있고 활성화된 주사위 결과가 없거나 1단계 결과가 활성화되어 있거나 %s 효과와 2단계 결과가 함께 활성화되어 있으면 알립니다.",
+        .. " 재충전이 끝났을 때 또는 옵션이 켜져 있을 경우 전투를 시작할 때, 기술을 사용할 수 있고 활성화된 주사위 결과가 없거나 1단계 결과가 활성화되어 있거나 %s 효과와 2단계 결과가 함께 활성화되어 있으면 알립니다.",
+    COMBAT_ENTRY_ALERT = "전투 시작 시 알림",
+    COMBAT_ENTRY_ALERT_TOOLTIP = "전투를 시작할 때도 알림 조건을 확인합니다.",
+    COMBAT_ENTRY_DELAY = "전투 시작 알림 지연",
+    COMBAT_ENTRY_DELAY_TOOLTIP = "전투 시작 후 설정한 시간(초)만큼 기다립니다. 전투가 끝나면 대기 중인 알림이 취소됩니다.",
     ROLL_THE_BONES_CAST_SOUND = "%s 시전 소리",
     ROLL_THE_BONES_TTS = "주사위를 굴려",
 

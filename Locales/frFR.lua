@@ -24,7 +24,11 @@ MRR:RegisterLocale("frFR", {
     ROLL_THE_BONES = "Jet d’osselets",
     LOADED_DICE = "Dés pipés",
     ROLL_THE_BONES_TOOLTIP = "Vous avertit avant la fin de l’effet de %s si la technique est disponible."
-        .. " En entrant en combat ou à la fin de la recharge, vous avertit si la technique est disponible et qu’aucun résultat n’est actif, qu’un résultat de niveau 1 est actif ou qu’un résultat de niveau 2 est actif avec %s.",
+        .. " À la fin de la recharge ou, si l’option est activée, en entrant en combat, vous avertit si la technique est disponible et qu’aucun résultat n’est actif, qu’un résultat de niveau 1 est actif ou qu’un résultat de niveau 2 est actif avec %s.",
+    COMBAT_ENTRY_ALERT = "Alerte en entrant en combat",
+    COMBAT_ENTRY_ALERT_TOOLTIP = "Vérifie aussi s’il faut jouer le rappel à l’entrée en combat.",
+    COMBAT_ENTRY_DELAY = "Délai à l’entrée en combat",
+    COMBAT_ENTRY_DELAY_TOOLTIP = "Attend ce nombre de secondes à l’entrée en combat. Quitter le combat annule l’alerte en attente.",
     ROLL_THE_BONES_CAST_SOUND = "Son de lancement de %s",
     ROLL_THE_BONES_TTS = "Lance les dés",
 

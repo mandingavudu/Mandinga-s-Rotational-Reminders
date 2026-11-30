@@ -24,7 +24,11 @@ MRR:RegisterLocale("esES", {
     ROLL_THE_BONES = "A suertes",
     LOADED_DICE = "Dados trucados",
     ROLL_THE_BONES_TOOLTIP = "Avisa antes de que expire el beneficio de %s si la facultad está disponible."
-        .. " Al entrar en combate o terminar la recarga, avisa si la facultad está disponible y no tienes una tirada activa, tienes una de nivel 1 o tienes una de nivel 2 con %s activo.",
+        .. " Al terminar la recarga o, si está activada la opción, al entrar en combate, avisa si la facultad está disponible y no tienes una tirada activa, tienes una de nivel 1 o tienes una de nivel 2 con %s activo.",
+    COMBAT_ENTRY_ALERT = "Avisar al entrar en combate",
+    COMBAT_ENTRY_ALERT_TOOLTIP = "Comprueba también si debe sonar el recordatorio al entrar en combate.",
+    COMBAT_ENTRY_DELAY = "Retraso al entrar en combate",
+    COMBAT_ENTRY_DELAY_TOOLTIP = "Espera este número de segundos al entrar en combate. Salir del combate cancela el aviso pendiente.",
     ROLL_THE_BONES_CAST_SOUND = "Sonido al lanzar %s",
     ROLL_THE_BONES_TTS = "Tira los dados",
 

@@ -24,7 +24,11 @@ MRR:RegisterLocale("itIT", {
     ROLL_THE_BONES = "Roulette Assassina",
     LOADED_DICE = "Giochi Truccati",
     ROLL_THE_BONES_TOOLTIP = "Avvisa prima che il beneficio di %s termini se l'abilità è disponibile."
-        .. " All'ingresso in combattimento o al termine della ricarica, avvisa se l'abilità è disponibile e non hai un risultato attivo, ne hai uno di livello 1 o ne hai uno di livello 2 con %s attivo.",
+        .. " Al termine della ricarica o, se l'opzione è attiva, all'ingresso in combattimento, avvisa se l'abilità è disponibile e non hai un risultato attivo, ne hai uno di livello 1 o ne hai uno di livello 2 con %s attivo.",
+    COMBAT_ENTRY_ALERT = "Avviso a inizio combattimento",
+    COMBAT_ENTRY_ALERT_TOOLTIP = "Verifica anche all'inizio del combattimento se riprodurre il promemoria.",
+    COMBAT_ENTRY_DELAY = "Ritardo a inizio combattimento",
+    COMBAT_ENTRY_DELAY_TOOLTIP = "Attende questo numero di secondi dopo l'inizio del combattimento. Uscire dal combattimento annulla l'avviso in attesa.",
     ROLL_THE_BONES_CAST_SOUND = "Suono di lancio di %s",
     ROLL_THE_BONES_TTS = "Tira i dadi",
 
