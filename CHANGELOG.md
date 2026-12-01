@@ -1,5 +1,15 @@
 # Changelog
 
+## 1.7.0
+
+- add a global combat-only override (#47)
+- add four cooldown-ready reminders (#48)
+- use spell names as reminder labels (#50)
+- disable individual combat-only toggles during override (#51)
+- configure Roll the Bones combat-entry alerts (#52)
+- avoid tainting the Cooldown Manager sound cache (#53)
+- show CDM tracking hints for secret auras (#54)
+
 ## 1.6.0
 
 - add per-reminder combat-only toggles (#44)
