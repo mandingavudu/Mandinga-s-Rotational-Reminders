@@ -1,4 +1,4 @@
-## Interface: 120105
+## Interface: 120000, 120001, 120005, 120007, 120100, 120105, 120107
 ## Title: Mandinga's Rotational Reminders
 ## Notes: A collection of class- and specialization-specific rotation reminders with configurable audio alerts.
 ## Notes-deDE: Sammlung von Rotationserinnerungen für Klassen und Spezialisierungen mit einstellbaren Warntönen.
