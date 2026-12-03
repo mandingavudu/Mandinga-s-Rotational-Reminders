@@ -35,7 +35,8 @@ MRR:RegisterLocale("enUS", {
 
     KEEP_IT_ROLLING = "Keep It Rolling",
     KEEP_IT_ROLLING_TOOLTIP = "Alerts when %s finishes recharging with a stage 3 or higher %s roll,"
-        .. " or when a new roll of stage 3 or higher is applied while the spell is ready.",
+        .. " or when a new roll of stage 3 or higher is applied while the spell is ready."
+        .. " Also alerts when you enter combat with the spell ready and a stage 3 or higher roll active.",
     KEEP_IT_ROLLING_TTS = "Jackpot",
     UNDERMINE = "Undermine",
     UNDERMINE_JACKPOT_SOUND = "%s Jackpot",

@@ -35,7 +35,8 @@ MRR:RegisterLocale("deDE", {
 
     KEEP_IT_ROLLING = "Großer Wurf",
     KEEP_IT_ROLLING_TOOLTIP = "Warnt, wenn %s wieder bereit ist und ein Ergebnis von %s der Stufe 3 oder höher aktiv ist."
-        .. " Warnt auch bei einem neuen Ergebnis der Stufe 3 oder höher, wenn die Fähigkeit bereit ist.",
+        .. " Warnt auch bei einem neuen Ergebnis der Stufe 3 oder höher, wenn die Fähigkeit bereit ist."
+        .. " Warnt ebenfalls bei Kampfbeginn, wenn die Fähigkeit bereit und ein Ergebnis der Stufe 3 oder höher aktiv ist.",
     KEEP_IT_ROLLING_TTS = "Volltreffer",
     UNDERMINE = "Lorenhall",
     UNDERMINE_JACKPOT_SOUND = "Volltreffer aus %s",

@@ -239,15 +239,32 @@ local function RegisterReminder(category, layout, reminder)
     return enabledControl, enabledSetting
 end
 
-local function RegisterRollTheBonesCombatEntry(category, reminderControl, reminderSetting)
+local function RegisterCombatEntryDelay(category, key, variable, parentControl, parentSetting, requiredSetting)
     local MAX_COMBAT_ENTRY_DELAY = 5
+    local settings = MRR.settings
+    local delayKey = key .. "CombatEntryDelay"
+    local delay = settings[delayKey]
+    if type(delay) ~= "number" or not (delay >= 0 and delay <= MAX_COMBAT_ENTRY_DELAY) then
+        settings[delayKey] = 0
+    end
+
+    local delaySetting = Settings.RegisterAddOnSetting(category, addonName .. "_" .. variable .. "_COMBAT_ENTRY_DELAY",
+        delayKey, settings, Settings.VarType.Number, L.COMBAT_ENTRY_DELAY, 0)
+    local delayControl = Settings.CreateSlider(category, delaySetting,
+        CreateSecondsSliderOptions(0, MAX_COMBAT_ENTRY_DELAY), L.COMBAT_ENTRY_DELAY_TOOLTIP)
+    delayControl:Indent()
+    delayControl:SetParentInitializer(parentControl, function()
+        return parentSetting:GetValue() and (not requiredSetting or requiredSetting:GetValue())
+    end)
+    if requiredSetting then
+        delayControl:AddEvaluateStateCVar(requiredSetting:GetVariable())
+    end
+end
+
+local function RegisterRollTheBonesCombatEntry(category, reminderControl, reminderSetting)
     local settings = MRR.settings
     if type(settings.rollTheBonesCombatEntryEnabled) ~= "boolean" then
         settings.rollTheBonesCombatEntryEnabled = true
-    end
-    local delay = settings.rollTheBonesCombatEntryDelay
-    if type(delay) ~= "number" or not (delay >= 0 and delay <= MAX_COMBAT_ENTRY_DELAY) then
-        settings.rollTheBonesCombatEntryDelay = 0
     end
 
     local entrySetting = Settings.RegisterAddOnSetting(category, addonName .. "_ROLL_THE_BONES_COMBAT_ENTRY_ENABLED",
@@ -258,15 +275,7 @@ local function RegisterRollTheBonesCombatEntry(category, reminderControl, remind
         return reminderSetting:GetValue()
     end)
 
-    local delaySetting = Settings.RegisterAddOnSetting(category, addonName .. "_ROLL_THE_BONES_COMBAT_ENTRY_DELAY",
-        "rollTheBonesCombatEntryDelay", settings, Settings.VarType.Number, L.COMBAT_ENTRY_DELAY, 0)
-    local delayControl = Settings.CreateSlider(category, delaySetting,
-        CreateSecondsSliderOptions(0, MAX_COMBAT_ENTRY_DELAY), L.COMBAT_ENTRY_DELAY_TOOLTIP)
-    delayControl:Indent()
-    delayControl:SetParentInitializer(entryControl, function()
-        return reminderSetting:GetValue() and entrySetting:GetValue()
-    end)
-    delayControl:AddEvaluateStateCVar(reminderSetting:GetVariable())
+    RegisterCombatEntryDelay(category, "rollTheBones", "ROLL_THE_BONES", entryControl, entrySetting, reminderSetting)
 end
 
 local function RegisterRogueOptions(parentCategory)
@@ -330,7 +339,7 @@ local function RegisterRogueOptions(parentCategory)
     local keepItRollingName = GetSettingsSpellName(MRR.KEEP_IT_ROLLING_SPELL_ID, L.KEEP_IT_ROLLING)
     local undermine = C_Map.GetMapInfo(2346)
     local undermineName = undermine and undermine.name or L.UNDERMINE
-    RegisterReminder(category, layout, {
+    local keepControl, keepSetting = RegisterReminder(category, layout, {
         key = "keepItRolling",
         variable = "KEEP_IT_ROLLING",
         spellID = MRR.KEEP_IT_ROLLING_SPELL_ID,
@@ -342,6 +351,7 @@ local function RegisterRogueOptions(parentCategory)
         trackedBuffs = { rollTheBonesTracker },
         refreshTracking = MRR.RefreshCooldownReminderTracking,
     })
+    RegisterCombatEntryDelay(category, "keepItRolling", "KEEP_IT_ROLLING", keepControl, keepSetting)
     local preparationName = GetSettingsSpellName(MRR.PREPARATION_SPELL_ID, L.PREPARATION)
     local PREPARATION_COOLDOWN_SPELL_IDS = MRR.PREPARATION_COOLDOWN_SPELL_IDS
     RegisterReminder(category, layout, {

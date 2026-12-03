@@ -35,7 +35,8 @@ MRR:RegisterLocale("koKR", {
 
     KEEP_IT_ROLLING = "도박의 연속",
     KEEP_IT_ROLLING_TOOLTIP = "%s의 재충전이 끝났을 때 %s의 3단계 이상 결과가 활성화되어 있으면 알립니다."
-        .. " 기술을 사용할 수 있는 상태에서 새로 3단계 이상 결과를 얻어도 알립니다.",
+        .. " 기술을 사용할 수 있는 상태에서 새로 3단계 이상 결과를 얻어도 알립니다."
+        .. " 전투에 돌입할 때 기술을 사용할 수 있고 3단계 이상 결과가 활성화되어 있어도 알립니다.",
     KEEP_IT_ROLLING_TTS = "횡재",
     UNDERMINE = "언더마인",
     UNDERMINE_JACKPOT_SOUND = "%s 횡재 효과음",

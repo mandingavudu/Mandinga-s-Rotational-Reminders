@@ -35,7 +35,8 @@ MRR:RegisterLocale("zhTW", {
 
     KEEP_IT_ROLLING = "骰個不停",
     KEEP_IT_ROLLING_TOOLTIP = "%s充能結束時，如果%s的第3階段或更高階段結果仍然有效，就會播放提醒。"
-        .. "若技能已可用，擲出新的第3階段或更高階段結果時也會播放提醒。",
+        .. "若技能已可用，擲出新的第3階段或更高階段結果時也會播放提醒。"
+        .. "進入戰鬥時，若技能可用且有第3階段或更高階段結果生效，也會播放提醒。",
     KEEP_IT_ROLLING_TTS = "中大獎",
     UNDERMINE = "幽坑城",
     UNDERMINE_JACKPOT_SOUND = "%s中大獎音效",

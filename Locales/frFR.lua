@@ -35,7 +35,8 @@ MRR:RegisterLocale("frFR", {
 
     KEEP_IT_ROLLING = "Osselets relancés",
     KEEP_IT_ROLLING_TOOLTIP = "Vous avertit quand %s est de nouveau disponible avec un résultat de %s de niveau 3 ou plus,"
-        .. " ou lorsqu’un nouveau résultat de niveau 3 ou plus est obtenu alors que la technique est disponible.",
+        .. " ou lorsqu’un nouveau résultat de niveau 3 ou plus est obtenu alors que la technique est disponible."
+        .. " Vous avertit aussi à l’entrée en combat si la technique est disponible et qu’un résultat de niveau 3 ou plus est actif.",
     KEEP_IT_ROLLING_TTS = "Jackpot",
     UNDERMINE = "Terremine",
     UNDERMINE_JACKPOT_SOUND = "Jackpot de %s",
