@@ -11,10 +11,17 @@ MRR.ROLL_THE_BONES_CAST_SOUND = -2
 MRR.ROLL_THE_BONES_TTS = -3
 MRR.KEEP_IT_ROLLING_TTS = -4
 MRR.GARROTE_TTS = -5
+MRR.SPELL_UP_TTS = -6
+MRR.SPELL_DOWN_TTS = -7
 
 local SHORT_TTS_PHRASES = {
     [MRR.ROLL_THE_BONES_TTS] = L.ROLL_THE_BONES_TTS,
     [MRR.KEEP_IT_ROLLING_TTS] = L.KEEP_IT_ROLLING_TTS,
+}
+
+local SPELL_TTS_SUFFIXES = {
+    [MRR.SPELL_UP_TTS] = " UP",
+    [MRR.SPELL_DOWN_TTS] = " DOWN",
 }
 
 local cdmSoundKits
@@ -45,7 +52,12 @@ function MRR.GetReminderTTSText(sound, spellID)
     if sound == MRR.GARROTE_TTS then
         return MRR.GetReminderSpellName(MRR.GARROTE_SPELL_ID)
     end
-    return SHORT_TTS_PHRASES[sound] or (spellID and MRR.GetReminderSpellName(spellID))
+    local phrase = SHORT_TTS_PHRASES[sound]
+    if phrase then
+        return phrase
+    end
+    local name = spellID and MRR.GetReminderSpellName(spellID)
+    return name and name .. (SPELL_TTS_SUFFIXES[sound] or "")
 end
 
 function MRR.SpeakReminderText(text)
@@ -67,7 +79,8 @@ function MRR.PlayReminderSound(sound, spellID, singleCopy)
     elseif sound == MRR.ROLL_THE_BONES_CAST_SOUND then
         soundKit = ROLL_THE_BONES_SOUND_KIT_ID
         volumeOverride = 1.0 -- The cast kit's base volume is about 0.5.
-    elseif sound ~= TEXT_TO_SPEECH and sound ~= MRR.GARROTE_TTS and not SHORT_TTS_PHRASES[sound] then
+    elseif sound ~= TEXT_TO_SPEECH and sound ~= MRR.GARROTE_TTS
+        and not SHORT_TTS_PHRASES[sound] and not SPELL_TTS_SUFFIXES[sound] then
         soundKit = MRR.GetCDMSoundKit(sound)
     end
     if soundKit then

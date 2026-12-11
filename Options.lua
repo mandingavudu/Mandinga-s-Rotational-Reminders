@@ -206,7 +206,7 @@ local function RegisterReminder(category, layout, reminder)
         end
 
         AddSoundWithPreview(rootDescription, fullTTSLabel, TEXT_TO_SPEECH, spellName)
-        local alternateText = alternateTTSSound and MRR.GetReminderTTSText(alternateTTSSound)
+        local alternateText = alternateTTSSound and MRR.GetReminderTTSText(alternateTTSSound, reminder.spellID)
         if alternateText then
             AddSoundWithPreview(rootDescription, ("%s (%s)"):format(TTS_LABEL, alternateText), alternateTTSSound,
                 alternateText)
@@ -403,6 +403,7 @@ local function RegisterWarlockOptions(parentCategory)
         variable = "HAVOC_APPLIED",
         spellID = MRR.HAVOC_SPELL_ID,
         spellName = havoc,
+        alternateTTSSound = MRR.SPELL_UP_TTS,
         name = ("%s (%s)"):format(havoc, COOLDOWN_VIEWER_SETTINGS_ALERT_WHEN_AURA_APPLIED),
         tooltip = L.HAVOC_APPLIED_TOOLTIP:format(havoc, mayhem),
         refreshTracking = MRR.RefreshHavocTracking,
@@ -424,6 +425,7 @@ local function RegisterWarlockOptions(parentCategory)
         variable = "HAVOC_EXPIRED",
         spellID = MRR.HAVOC_SPELL_ID,
         spellName = havoc,
+        alternateTTSSound = MRR.SPELL_DOWN_TTS,
         name = ("%s (%s)"):format(havoc, COOLDOWN_VIEWER_SETTINGS_ALERT_WHEN_AURA_REMOVED),
         tooltip = L.HAVOC_EXPIRED_TOOLTIP:format(havoc, mayhem),
         refreshTracking = MRR.RefreshHavocTracking,
