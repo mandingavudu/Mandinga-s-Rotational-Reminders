@@ -35,6 +35,7 @@ In English, `Roll the Bones` and `Keep It Rolling` offer the short text-to-speec
 
 - `Havoc` has separate reminders for when the spell becomes ready, when the debuff is applied, and when it ends. The ready alert is for castable `Havoc`. Manual applications are tracked on enemy nameplates and your current target.
 - With `Mayhem` selected, the application and expiration reminders track the temporary `Mayhem` buff on you. Enable **Alert on Mayhem refresh** under the application reminder to replay its alert when a proc refreshes an active effect. The refresh option is off by default.
+- The application and expiration reminders offer optional TTS phrases that append **UP** or **DOWN** to the localized name of `Havoc`.
 
 ### Cooldown Manager setup
 
@@ -92,6 +93,7 @@ Em português do Brasil, `Golpe de Sorte` e `Sorte Grande` oferecem as frases cu
 
 - `Devastação` tem lembretes separados para quando o feitiço fica disponível, quando o efeito é aplicado e quando termina. O aviso de disponibilidade é para a versão que você lança. As aplicações manuais são rastreadas nas placas de identificação inimigas e no seu alvo atual.
 - Com `Massacre` selecionado, os lembretes de aplicação e término acompanham o bônus temporário de `Massacre` em você. Ative **Avisar ao renovar Massacre** abaixo do lembrete de aplicação para repetir o aviso quando o bônus ativo for renovado. Essa opção vem desativada.
+- Os lembretes de aplicação e término oferecem frases opcionais de texto em fala que acrescentam **UP** ou **DOWN** ao nome localizado de `Devastação`.
 
 ### Configuração do Gerenciador de Recarga
 
