@@ -49,4 +49,10 @@ MRR:RegisterLocale("esES", {
     SPELL_READY_TOOLTIP = "Reproduce una alerta cuando %s vuelve a estar disponible.",
     PREPARATION_TOOLTIP = "Comprueba los tiempos de reutilización tras usar %s, %s o %s."
         .. " Avisa si %s está disponible y las tres facultades están en tiempo de reutilización.",
+
+    HAVOC_READY_TOOLTIP = "Avisa cuando puedes lanzar %s de nuevo. %s es un talento pasivo.",
+    HAVOC_APPLIED_TOOLTIP = "Avisa cuando %s se aplica mediante el hechizo o mediante %s.",
+    HAVOC_EXPIRED_TOOLTIP = "Avisa cuando %s termina tras aplicarse mediante el hechizo o mediante %s.",
+    MAYHEM_REFRESH = "Avisar al renovar %s",
+    MAYHEM_REFRESH_TOOLTIP = "Repite el aviso de aplicación cuando %s renueva un efecto activo de %s.",
 })

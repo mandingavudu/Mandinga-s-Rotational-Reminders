@@ -46,4 +46,12 @@ MRR:RegisterLocale("ptBR", {
     BLADE_FLURRY = "Rajada de Lâminas",
     SPELL_READY_TOOLTIP = "Toca um aviso quando %s fica disponível novamente.",
     PREPARATION_TOOLTIP = "Verifica as recargas após você usar %s, %s ou %s. Avisa se %s estiver pronta e as três habilidades estiverem em recarga.",
+
+    HAVOC = "Devastação",
+    MAYHEM = "Massacre",
+    HAVOC_READY_TOOLTIP = "Avisa quando %s está pronta para uso. %s é um talento passivo.",
+    HAVOC_APPLIED_TOOLTIP = "Avisa quando %s é aplicada pelo feitiço ou por %s.",
+    HAVOC_EXPIRED_TOOLTIP = "Avisa quando %s termina após ser aplicada pelo feitiço ou por %s.",
+    MAYHEM_REFRESH = "Avisar ao renovar %s",
+    MAYHEM_REFRESH_TOOLTIP = "Repete o aviso de aplicação quando %s renova um efeito ativo de %s.",
 })

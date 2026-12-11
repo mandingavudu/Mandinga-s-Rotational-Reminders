@@ -49,4 +49,10 @@ MRR:RegisterLocale("deDE", {
     SPELL_READY_TOOLTIP = "Spielt einen Warnton ab, sobald %s wieder bereit ist.",
     PREPARATION_TOOLTIP = "Prüft nach dem Einsatz von %s, %s oder %s die Abklingzeiten."
         .. " Warnt, wenn %s bereit ist und alle drei Fähigkeiten Abklingzeit haben.",
+
+    HAVOC_READY_TOOLTIP = "Warnt, wenn %s wieder einsatzbereit ist. %s ist ein passives Talent.",
+    HAVOC_APPLIED_TOOLTIP = "Warnt, wenn %s durch den Zauber oder durch %s angewendet wird.",
+    HAVOC_EXPIRED_TOOLTIP = "Warnt, wenn %s nach der Anwendung durch den Zauber oder durch %s endet.",
+    MAYHEM_REFRESH = "Bei Erneuerung durch %s warnen",
+    MAYHEM_REFRESH_TOOLTIP = "Wiederholt die Anwendungswarnung, wenn %s ein aktives %s erneuert.",
 })

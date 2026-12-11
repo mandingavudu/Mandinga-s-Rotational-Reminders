@@ -49,4 +49,10 @@ MRR:RegisterLocale("zhTW", {
     SPELL_READY_TOOLTIP = "%s可以再次使用時播放提醒。",
     PREPARATION_TOOLTIP = "使用%s、%s或%s後檢查冷卻時間。"
         .. "如果%s可用，而且三個技能都在冷卻中，就會播放提醒。",
+
+    HAVOC_READY_TOOLTIP = "%s可以再次施放時播放提醒。%s是被動天賦。",
+    HAVOC_APPLIED_TOOLTIP = "%s由主動施放或透過%s施加時播放提醒。",
+    HAVOC_EXPIRED_TOOLTIP = "%s效果結束時播放提醒，包括透過%s施加的效果。",
+    MAYHEM_REFRESH = "%s刷新時提醒",
+    MAYHEM_REFRESH_TOOLTIP = "%s刷新仍在生效的%s時，再次播放施加提醒。",
 })

@@ -49,4 +49,10 @@ MRR:RegisterLocale("frFR", {
     SPELL_READY_TOOLTIP = "Joue une alerte lorsque %s est de nouveau disponible.",
     PREPARATION_TOOLTIP = "Vérifie les temps de recharge après l’utilisation de %s, de %s ou de %s."
         .. " Vous avertit si %s est disponible et que les trois techniques sont en cours de recharge.",
+
+    HAVOC_READY_TOOLTIP = "Vous avertit quand vous pouvez de nouveau lancer %s. %s est un talent passif.",
+    HAVOC_APPLIED_TOOLTIP = "Vous avertit quand %s est appliqué par le sort ou par %s.",
+    HAVOC_EXPIRED_TOOLTIP = "Vous avertit quand %s prend fin après avoir été appliqué par le sort ou par %s.",
+    MAYHEM_REFRESH = "Alerte au rafraîchissement de %s",
+    MAYHEM_REFRESH_TOOLTIP = "Répète l’alerte d’application quand %s rafraîchit un effet actif de %s.",
 })

@@ -49,4 +49,10 @@ MRR:RegisterLocale("itIT", {
     SPELL_READY_TOOLTIP = "Riproduce un avviso quando %s è di nuovo disponibile.",
     PREPARATION_TOOLTIP = "Controlla i tempi di recupero dopo l'uso di %s, %s o %s."
         .. " Avvisa se %s è disponibile e tutte e tre le abilità sono in ricarica.",
+
+    HAVOC_READY_TOOLTIP = "Avvisa quando puoi lanciare di nuovo %s. %s è un talento passivo.",
+    HAVOC_APPLIED_TOOLTIP = "Avvisa quando %s viene applicato dall'incantesimo o da %s.",
+    HAVOC_EXPIRED_TOOLTIP = "Avvisa quando %s termina dopo essere stato applicato dall'incantesimo o da %s.",
+    MAYHEM_REFRESH = "Avvisa al rinnovo di %s",
+    MAYHEM_REFRESH_TOOLTIP = "Ripete l'avviso di applicazione quando %s rinnova un effetto attivo di %s.",
 })
