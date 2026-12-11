@@ -35,7 +35,8 @@ MRR:RegisterLocale("zhCN", {
 
     KEEP_IT_ROLLING = "时运继延",
     KEEP_IT_ROLLING_TOOLTIP = "%s充能结束时，如果%s的3级或更高级结果仍然有效，则播放提醒。"
-        .. "如果技能已可用，掷出新的3级或更高级结果时也会播放提醒。",
+        .. "如果技能已可用，掷出新的3级或更高级结果时也会播放提醒。"
+        .. "进入战斗时，如果技能可用且有3级或更高级结果生效，也会播放提醒。",
     KEEP_IT_ROLLING_TTS = "头奖",
     UNDERMINE = "安德麦",
     UNDERMINE_JACKPOT_SOUND = "%s头奖音效",

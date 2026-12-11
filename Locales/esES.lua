@@ -35,7 +35,8 @@ MRR:RegisterLocale("esES", {
 
     KEEP_IT_ROLLING = "Suerte prolongada",
     KEEP_IT_ROLLING_TOOLTIP = "Avisa cuando %s termina de recargarse con una tirada de %s de nivel 3 o superior,"
-        .. " o cuando consigues una tirada nueva de nivel 3 o superior con la facultad disponible.",
+        .. " o cuando consigues una tirada nueva de nivel 3 o superior con la facultad disponible."
+        .. " También avisa al entrar en combate con la facultad disponible y una tirada activa de nivel 3 o superior.",
     KEEP_IT_ROLLING_TTS = "Premio",
     UNDERMINE = "Minahonda",
     UNDERMINE_JACKPOT_SOUND = "Premio de %s",

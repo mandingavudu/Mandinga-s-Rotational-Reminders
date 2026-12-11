@@ -35,7 +35,8 @@ MRR:RegisterLocale("esMX", {
 
     KEEP_IT_ROLLING = "Huesos fuertes",
     KEEP_IT_ROLLING_TOOLTIP = "Avisa cuando %s termina de recargarse con una tirada de %s de nivel 3 o superior,"
-        .. " o cuando obtienes una tirada nueva de nivel 3 o superior con la habilidad disponible.",
+        .. " o cuando obtienes una tirada nueva de nivel 3 o superior con la habilidad disponible."
+        .. " También avisa al entrar en combate con la habilidad disponible y una tirada activa de nivel 3 o superior.",
     KEEP_IT_ROLLING_TTS = "Premio",
     UNDERMINE = "Minahonda",
     UNDERMINE_JACKPOT_SOUND = "Premio de %s",

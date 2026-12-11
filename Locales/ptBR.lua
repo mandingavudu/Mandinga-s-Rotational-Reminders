@@ -34,7 +34,8 @@ MRR:RegisterLocale("ptBR", {
 
     KEEP_IT_ROLLING = "Sorte Grande",
     KEEP_IT_ROLLING_TOOLTIP = "Avisa quando %s termina a recarga com um resultado de %s no estágio 3 ou superior,"
-        .. " ou quando você obtém um resultado nesses estágios com a habilidade pronta.",
+        .. " ou quando você obtém um resultado nesses estágios com a habilidade pronta."
+        .. " Também avisa ao entrar em combate com a habilidade pronta e um resultado no estágio 3 ou superior ativo.",
     UNDERMINE = "Inframina",
     UNDERMINE_JACKPOT_SOUND = "Jackpot da %s",
 

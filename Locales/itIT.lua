@@ -35,7 +35,8 @@ MRR:RegisterLocale("itIT", {
 
     KEEP_IT_ROLLING = "Roulette Eterna",
     KEEP_IT_ROLLING_TOOLTIP = "Avvisa quando %s termina la ricarica con un risultato di %s di livello 3 o superiore,"
-        .. " o quando ottieni un nuovo risultato di livello 3 o superiore con l'abilità disponibile.",
+        .. " o quando ottieni un nuovo risultato di livello 3 o superiore con l'abilità disponibile."
+        .. " Avvisa anche all'ingresso in combattimento se l'abilità è disponibile e hai un risultato attivo di livello 3 o superiore.",
     KEEP_IT_ROLLING_TTS = "Jackpot",
     UNDERMINE = "Cavafonda",
     UNDERMINE_JACKPOT_SOUND = "Jackpot di %s",
