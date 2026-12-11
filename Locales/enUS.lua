@@ -48,4 +48,12 @@ MRR:RegisterLocale("enUS", {
     BLADE_FLURRY = "Blade Flurry",
     SPELL_READY_TOOLTIP = "Plays an alert when %s is ready again.",
     PREPARATION_TOOLTIP = "Checks after casting %s, %s, or %s. Alerts if %s is ready and all three spells are on cooldown.",
+
+    HAVOC = "Havoc",
+    MAYHEM = "Mayhem",
+    HAVOC_READY_TOOLTIP = "Alerts when %s is ready to cast. %s is a passive talent.",
+    HAVOC_APPLIED_TOOLTIP = "Alerts when %s is applied by the spell or by %s.",
+    HAVOC_EXPIRED_TOOLTIP = "Alerts when %s ends after being applied by the spell or by %s.",
+    MAYHEM_REFRESH = "Alert on %s refresh",
+    MAYHEM_REFRESH_TOOLTIP = "Repeats the application alert when %s refreshes an active %s.",
 })

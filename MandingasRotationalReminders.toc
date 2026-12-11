@@ -24,5 +24,6 @@ Rogue\RollTheBones.lua
 Rogue\KeepItRolling.lua
 Rogue\SpellReady.lua
 Rogue\Preparation.lua
+Warlock\Havoc.lua
 Options.lua
 Options.xml

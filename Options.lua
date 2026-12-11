@@ -141,7 +141,7 @@ local function RegisterReminder(category, layout, reminder)
     end
     local spellName = reminder.spellName
     local enabledSetting = Settings.RegisterAddOnSetting(category, variable .. "_ENABLED",
-        enabledKey, settings, Settings.VarType.Boolean, spellName, true)
+        enabledKey, settings, Settings.VarType.Boolean, reminder.name or spellName, true)
     local combatOnlySetting = Settings.RegisterAddOnSetting(category, variable .. "_COMBAT_ONLY",
         combatOnlyKey, settings, Settings.VarType.Boolean, L.IN_COMBAT_ONLY, false)
     local enabledControl = Settings.CreateControlInitializer("MandingasRotationalRemindersCheckboxRowTemplate",
@@ -382,6 +382,59 @@ local function RegisterRogueOptions(parentCategory)
     Settings.RegisterAddOnCategory(category)
 end
 
+local function RegisterWarlockOptions(parentCategory)
+    local category, layout = Settings.RegisterVerticalLayoutSubcategory(parentCategory, LOCALIZED_CLASS_NAMES_MALE.WARLOCK)
+    local _, destructionName = GetSpecializationInfoForSpecID(267)
+    layout:AddInitializer(CreateSettingsListSectionHeaderInitializer(destructionName))
+
+    local havoc = GetSettingsSpellName(MRR.HAVOC_SPELL_ID, L.HAVOC)
+    local mayhem = GetSettingsSpellName(MRR.MAYHEM_SPELL_ID, L.MAYHEM)
+    RegisterReminder(category, layout, {
+        key = "havocReady",
+        variable = "HAVOC_READY",
+        spellID = MRR.HAVOC_SPELL_ID,
+        spellName = havoc,
+        name = ("%s (%s)"):format(havoc, COOLDOWN_VIEWER_SETTINGS_ALERT_WHEN_AVAILABLE),
+        tooltip = L.HAVOC_READY_TOOLTIP:format(havoc, mayhem),
+        refreshTracking = MRR.RefreshCooldownReminderTracking,
+    })
+    local appliedControl, appliedSetting = RegisterReminder(category, layout, {
+        key = "havocApplied",
+        variable = "HAVOC_APPLIED",
+        spellID = MRR.HAVOC_SPELL_ID,
+        spellName = havoc,
+        name = ("%s (%s)"):format(havoc, COOLDOWN_VIEWER_SETTINGS_ALERT_WHEN_AURA_APPLIED),
+        tooltip = L.HAVOC_APPLIED_TOOLTIP:format(havoc, mayhem),
+        refreshTracking = MRR.RefreshHavocTracking,
+    })
+    local settings = MRR.settings
+    if type(settings.mayhemRefreshEnabled) ~= "boolean" then
+        settings.mayhemRefreshEnabled = false
+    end
+    local refreshSetting = Settings.RegisterAddOnSetting(category, addonName .. "_MAYHEM_REFRESH_ENABLED",
+        "mayhemRefreshEnabled", settings, Settings.VarType.Boolean, L.MAYHEM_REFRESH:format(mayhem), false)
+    local refreshControl = Settings.CreateCheckbox(category, refreshSetting, L.MAYHEM_REFRESH_TOOLTIP:format(mayhem, havoc))
+    refreshControl:Indent()
+    refreshControl:SetParentInitializer(appliedControl, function()
+        return appliedSetting:GetValue()
+    end)
+
+    RegisterReminder(category, layout, {
+        key = "havocExpired",
+        variable = "HAVOC_EXPIRED",
+        spellID = MRR.HAVOC_SPELL_ID,
+        spellName = havoc,
+        name = ("%s (%s)"):format(havoc, COOLDOWN_VIEWER_SETTINGS_ALERT_WHEN_AURA_REMOVED),
+        tooltip = L.HAVOC_EXPIRED_TOOLTIP:format(havoc, mayhem),
+        refreshTracking = MRR.RefreshHavocTracking,
+    })
+    RegisterTrackingHint(layout, {
+        { names = { havoc }, auraIDs = { MRR.HAVOC_SPELL_ID } },
+        { names = { mayhem }, auraIDs = { MRR.MAYHEM_AURA_SPELL_ID } },
+    })
+    Settings.RegisterAddOnCategory(category)
+end
+
 local function RegisterOptions()
     if type(MandingasRotationalRemindersDB) ~= "table" then
         MandingasRotationalRemindersDB = {}
@@ -408,6 +461,7 @@ local function RegisterOptions()
 
     Settings.RegisterAddOnCategory(category)
     RegisterRogueOptions(category)
+    RegisterWarlockOptions(category)
 
     SLASH_MANDINGASROTATIONALREMINDERS1 = "/mrr"
     SlashCmdList.MANDINGASROTATIONALREMINDERS = function()

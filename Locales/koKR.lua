@@ -49,4 +49,10 @@ MRR:RegisterLocale("koKR", {
     SPELL_READY_TOOLTIP = "%s 기술을 다시 사용할 수 있을 때 알림을 재생합니다.",
     PREPARATION_TOOLTIP = "%s, %s, %s 중 하나를 사용하면 재사용 대기시간을 확인합니다."
         .. " %s 사용이 가능하고 세 기술 모두 재사용 대기 중이면 알립니다.",
+
+    HAVOC_READY_TOOLTIP = "%s|1을;를; 다시 시전할 수 있으면 알립니다. %s|1은;는; 지속 효과 특성입니다.",
+    HAVOC_APPLIED_TOOLTIP = "%s|1이;가; 주문 또는 %s|1을;를; 통해 적용되면 알립니다.",
+    HAVOC_EXPIRED_TOOLTIP = "%s|1이;가; 주문 또는 %s|1을;를; 통해 적용된 후 종료되면 알립니다.",
+    MAYHEM_REFRESH = "%s 갱신 시 알림",
+    MAYHEM_REFRESH_TOOLTIP = "%s|1이;가; 활성화된 %s 효과를 갱신하면 적용 알림을 다시 재생합니다.",
 })
