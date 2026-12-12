@@ -278,8 +278,8 @@ local function RegisterRollTheBonesCombatEntry(category, reminderControl, remind
     RegisterCombatEntryDelay(category, "rollTheBones", "ROLL_THE_BONES", entryControl, entrySetting, reminderSetting)
 end
 
-local function RegisterRogueOptions(parentCategory)
-    local category, layout = Settings.RegisterVerticalLayoutSubcategory(parentCategory, LOCALIZED_CLASS_NAMES_MALE.ROGUE)
+local function RegisterRogueOptions(parentCategory, className)
+    local category, layout = Settings.RegisterVerticalLayoutSubcategory(parentCategory, className)
     local _, subtletyName = GetSpecializationInfoForSpecID(261)
     layout:AddInitializer(CreateSettingsListSectionHeaderInitializer(subtletyName))
     local shadowDanceName = GetSettingsSpellName(MRR.SHADOW_DANCE_SPELL_ID, L.SHADOW_DANCE)
@@ -382,8 +382,8 @@ local function RegisterRogueOptions(parentCategory)
     Settings.RegisterAddOnCategory(category)
 end
 
-local function RegisterWarlockOptions(parentCategory)
-    local category, layout = Settings.RegisterVerticalLayoutSubcategory(parentCategory, LOCALIZED_CLASS_NAMES_MALE.WARLOCK)
+local function RegisterWarlockOptions(parentCategory, className)
+    local category, layout = Settings.RegisterVerticalLayoutSubcategory(parentCategory, className)
     local _, destructionName = GetSpecializationInfoForSpecID(267)
     layout:AddInitializer(CreateSettingsListSectionHeaderInitializer(destructionName))
 
@@ -437,9 +437,8 @@ local function RegisterWarlockOptions(parentCategory)
     Settings.RegisterAddOnCategory(category)
 end
 
-local function RegisterDemonHunterOptions(parentCategory)
-    local category, layout = Settings.RegisterVerticalLayoutSubcategory(parentCategory,
-        LOCALIZED_CLASS_NAMES_MALE.DEMONHUNTER)
+local function RegisterDemonHunterOptions(parentCategory, className)
+    local category, layout = Settings.RegisterVerticalLayoutSubcategory(parentCategory, className)
     local _, vengeanceName = GetSpecializationInfoForSpecID(581)
     layout:AddInitializer(CreateSettingsListSectionHeaderInitializer(vengeanceName))
 
@@ -481,9 +480,18 @@ local function RegisterOptions()
     Settings.CreateCheckbox(category, duplicateSetting, L.DUPLICATE_SOUND_EFFECTS_TOOLTIP)
 
     Settings.RegisterAddOnCategory(category)
-    RegisterRogueOptions(category)
-    RegisterWarlockOptions(category)
-    RegisterDemonHunterOptions(category)
+
+    local classPages = {
+        { name = LOCALIZED_CLASS_NAMES_MALE.ROGUE, register = RegisterRogueOptions },
+        { name = LOCALIZED_CLASS_NAMES_MALE.WARLOCK, register = RegisterWarlockOptions },
+        { name = LOCALIZED_CLASS_NAMES_MALE.DEMONHUNTER, register = RegisterDemonHunterOptions },
+    }
+    table.sort(classPages, function(left, right)
+        return strcmputf8i(left.name, right.name) < 0
+    end)
+    for _, page in ipairs(classPages) do
+        page.register(category, page.name)
+    end
 
     SLASH_MANDINGASROTATIONALREMINDERS1 = "/mrr"
     SlashCmdList.MANDINGASROTATIONALREMINDERS = function()
