@@ -56,4 +56,7 @@ MRR:RegisterLocale("enUS", {
     HAVOC_EXPIRED_TOOLTIP = "Alerts when %s ends after being applied by the spell or by %s.",
     MAYHEM_REFRESH = "Alert on %s refresh",
     MAYHEM_REFRESH_TOOLTIP = "Repeats the application alert when %s refreshes an active %s.",
+
+    FIERY_BRAND = "Fiery Brand",
+    FIERY_BRAND_TOOLTIP = "Alerts when the damage reduction buff from %s on you ends.",
 })

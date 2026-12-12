@@ -25,5 +25,6 @@ Rogue\KeepItRolling.lua
 Rogue\SpellReady.lua
 Rogue\Preparation.lua
 Warlock\Havoc.lua
+DemonHunter\FieryBrand.lua
 Options.lua
 Options.xml

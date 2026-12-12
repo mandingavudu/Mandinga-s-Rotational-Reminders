@@ -54,4 +54,7 @@ MRR:RegisterLocale("ptBR", {
     HAVOC_EXPIRED_TOOLTIP = "Avisa quando %s termina após ser aplicada pelo feitiço ou por %s.",
     MAYHEM_REFRESH = "Avisar ao renovar %s",
     MAYHEM_REFRESH_TOOLTIP = "Repete o aviso de aplicação quando %s renova um efeito ativo de %s.",
+
+    FIERY_BRAND = "Marca Ardente",
+    FIERY_BRAND_TOOLTIP = "Avisa quando o efeito de redução de dano de %s em você termina.",
 })
