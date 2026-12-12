@@ -278,10 +278,7 @@ local function RegisterRollTheBonesCombatEntry(category, reminderControl, remind
     RegisterCombatEntryDelay(category, "rollTheBones", "ROLL_THE_BONES", entryControl, entrySetting, reminderSetting)
 end
 
-local function RegisterRogueOptions(parentCategory, className)
-    local category, layout = Settings.RegisterVerticalLayoutSubcategory(parentCategory, className)
-    local _, subtletyName = GetSpecializationInfoForSpecID(261)
-    layout:AddInitializer(CreateSettingsListSectionHeaderInitializer(subtletyName))
+local function RegisterSubtletyReminders(category, layout)
     local shadowDanceName = GetSettingsSpellName(MRR.SHADOW_DANCE_SPELL_ID, L.SHADOW_DANCE)
     local shadowBladesName = GetSettingsSpellName(MRR.SHADOW_BLADES_SPELL_ID, L.SHADOW_BLADES)
     RegisterReminder(category, layout, {
@@ -299,8 +296,9 @@ local function RegisterRogueOptions(parentCategory, className)
         },
         refreshTracking = MRR.RefreshShadowDanceTracking,
     })
-    local _, assassinationName = GetSpecializationInfoForSpecID(259)
-    layout:AddInitializer(CreateSettingsListSectionHeaderInitializer(assassinationName))
+end
+
+local function RegisterAssassinationReminders(category, layout)
     local improvedGarroteName = GetSettingsSpellName(MRR.IMPROVED_GARROTE_SPELL_ID, L.IMPROVED_GARROTE)
     local garroteName = GetSettingsSpellName(MRR.GARROTE_SPELL_ID, L.GARROTE)
     RegisterReminder(category, layout, {
@@ -313,9 +311,9 @@ local function RegisterRogueOptions(parentCategory, className)
         defaultLeadTime = 1.5,
         refreshTracking = MRR.RefreshImprovedGarroteTracking,
     })
+end
 
-    local _, outlawName = GetSpecializationInfoForSpecID(260)
-    layout:AddInitializer(CreateSettingsListSectionHeaderInitializer(outlawName))
+local function RegisterOutlawReminders(category, layout)
     local rollTheBonesName = GetSettingsSpellName(MRR.ROLL_THE_BONES_SPELL_ID, L.ROLL_THE_BONES)
     local loadedDiceName = GetSettingsSpellName(MRR.LOADED_DICE_SPELL_ID, L.LOADED_DICE)
     local rollTheBonesTracker = { names = { rollTheBonesName }, auraIDs = MRR.ROLL_THE_BONES_AURA_SPELL_IDS }
@@ -378,15 +376,9 @@ local function RegisterRogueOptions(parentCategory, className)
             refreshTracking = MRR.RefreshCooldownReminderTracking,
         })
     end
-
-    Settings.RegisterAddOnCategory(category)
 end
 
-local function RegisterWarlockOptions(parentCategory, className)
-    local category, layout = Settings.RegisterVerticalLayoutSubcategory(parentCategory, className)
-    local _, destructionName = GetSpecializationInfoForSpecID(267)
-    layout:AddInitializer(CreateSettingsListSectionHeaderInitializer(destructionName))
-
+local function RegisterDestructionReminders(category, layout)
     local havoc = GetSettingsSpellName(MRR.HAVOC_SPELL_ID, L.HAVOC)
     local mayhem = GetSettingsSpellName(MRR.MAYHEM_SPELL_ID, L.MAYHEM)
     RegisterReminder(category, layout, {
@@ -434,14 +426,9 @@ local function RegisterWarlockOptions(parentCategory, className)
         { names = { havoc }, auraIDs = { MRR.HAVOC_SPELL_ID } },
         { names = { mayhem }, auraIDs = { MRR.MAYHEM_AURA_SPELL_ID } },
     })
-    Settings.RegisterAddOnCategory(category)
 end
 
-local function RegisterDemonHunterOptions(parentCategory, className)
-    local category, layout = Settings.RegisterVerticalLayoutSubcategory(parentCategory, className)
-    local _, vengeanceName = GetSpecializationInfoForSpecID(581)
-    layout:AddInitializer(CreateSettingsListSectionHeaderInitializer(vengeanceName))
-
+local function RegisterVengeanceReminders(category, layout)
     local spellName = GetSettingsSpellName(MRR.FIERY_BRAND_SPELL_ID, L.FIERY_BRAND)
     RegisterReminder(category, layout, {
         key = "fieryBrand",
@@ -452,6 +439,23 @@ local function RegisterDemonHunterOptions(parentCategory, className)
         trackedBuffs = { { names = { spellName }, auraIDs = MRR.FIERY_BRAND_AURA_SPELL_IDS } },
         refreshTracking = MRR.RefreshCooldownReminderTracking,
     })
+end
+
+local function CompareOptionNames(left, right)
+    return strcmputf8i(left.name, right.name) < 0
+end
+
+local function RegisterClassOptions(parentCategory, page)
+    local category, layout = Settings.RegisterVerticalLayoutSubcategory(parentCategory, page.name)
+    for _, specialization in ipairs(page.specializations) do
+        local _, name = GetSpecializationInfoForSpecID(specialization.id)
+        specialization.name = name
+    end
+    table.sort(page.specializations, CompareOptionNames)
+    for _, specialization in ipairs(page.specializations) do
+        layout:AddInitializer(CreateSettingsListSectionHeaderInitializer(specialization.name))
+        specialization.register(category, layout)
+    end
     Settings.RegisterAddOnCategory(category)
 end
 
@@ -482,15 +486,26 @@ local function RegisterOptions()
     Settings.RegisterAddOnCategory(category)
 
     local classPages = {
-        { name = LOCALIZED_CLASS_NAMES_MALE.ROGUE, register = RegisterRogueOptions },
-        { name = LOCALIZED_CLASS_NAMES_MALE.WARLOCK, register = RegisterWarlockOptions },
-        { name = LOCALIZED_CLASS_NAMES_MALE.DEMONHUNTER, register = RegisterDemonHunterOptions },
+        {
+            name = LOCALIZED_CLASS_NAMES_MALE.ROGUE,
+            specializations = {
+                { id = 259, register = RegisterAssassinationReminders },
+                { id = 260, register = RegisterOutlawReminders },
+                { id = 261, register = RegisterSubtletyReminders },
+            },
+        },
+        {
+            name = LOCALIZED_CLASS_NAMES_MALE.WARLOCK,
+            specializations = { { id = 267, register = RegisterDestructionReminders } },
+        },
+        {
+            name = LOCALIZED_CLASS_NAMES_MALE.DEMONHUNTER,
+            specializations = { { id = 581, register = RegisterVengeanceReminders } },
+        },
     }
-    table.sort(classPages, function(left, right)
-        return strcmputf8i(left.name, right.name) < 0
-    end)
+    table.sort(classPages, CompareOptionNames)
     for _, page in ipairs(classPages) do
-        page.register(category, page.name)
+        RegisterClassOptions(category, page)
     end
 
     SLASH_MANDINGASROTATIONALREMINDERS1 = "/mrr"
