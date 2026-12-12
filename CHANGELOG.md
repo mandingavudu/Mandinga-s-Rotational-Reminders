@@ -1,5 +1,15 @@
 # Changelog
 
+## 1.8.0
+
+- update Retail interface versions (#57)
+- add configurable Keep It Rolling combat-entry alerts (#59)
+- add Havoc and Mayhem reminders (#60)
+- add Havoc UP and DOWN TTS options (#61)
+- add Fiery Brand buff expiration reminder (#62)
+- sort class subpages by localized name (#63)
+- sort specializations by localized name (#64)
+
 ## 1.7.0
 
 - add a global combat-only override (#47)
