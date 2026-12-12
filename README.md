@@ -6,7 +6,7 @@ A collection of class- and specialization-specific rotation reminders for World 
 
 Settings, tooltips, and custom text-to-speech phrases follow your Retail client language.
 
-Open **Options → AddOns → Mandinga's Rotational Reminders** or type `/mrr` to open the main settings page. Open the **Rogue** or **Warlock** subpage to toggle reminders and choose their sounds. Each reminder has an **In combat only** checkbox, which is off by default. By default, every reminder uses text-to-speech (TTS) to announce its localized spell name. The sound picker includes the Cooldown Manager catalog when available. Sound effects play through **Gameplay SFX**.
+Open **Options → AddOns → Mandinga's Rotational Reminders** or type `/mrr` to open the main settings page. Open your class subpage to toggle reminders and choose their sounds. Each reminder has an **In combat only** checkbox, which is off by default. By default, every reminder uses text-to-speech (TTS) to announce its localized spell name. The sound picker includes the Cooldown Manager catalog when available. Sound effects play through **Gameplay SFX**.
 
 On the main page, **Force combat only** restricts all reminders to combat. With it off, the default, each reminder follows its own setting.
 
@@ -37,6 +37,10 @@ In English, `Roll the Bones` and `Keep It Rolling` offer the short text-to-speec
 - With `Mayhem` selected, the application and expiration reminders track the temporary `Mayhem` buff on you. Enable **Alert on Mayhem refresh** under the application reminder to replay its alert when a proc refreshes an active effect. The refresh option is off by default.
 - The application and expiration reminders offer optional TTS phrases that append **UP** or **DOWN** to the localized name of `Havoc`.
 
+#### Vengeance Demon Hunter
+
+`Fiery Brand` alerts once when its damage reduction buff on you ends, even if the damage-over-time effect remains on an enemy.
+
 ### Cooldown Manager setup
 
 The class settings show which auras may need tracking based on Retail’s aura secrecy rules. Add those auras to a visible **Tracked Buffs** or **Tracked Bars** section before combat. The addon reads these trackers automatically when Retail hides aura data.
@@ -51,6 +55,7 @@ The class settings show which auras may need tracking based on Retail’s aura s
 | `Blade Flurry`, `Blade Rush`, `Killing Spree`, and `Adrenaline Rush` | None | Their cooldown reminders work with the Cooldown Manager disabled. |
 | `Havoc` (ready) | None | Reads the cooldown of castable `Havoc`. |
 | `Havoc` (applied and expired) | `Havoc` if Retail hides the debuff, or `Mayhem` if it hides the player buff | The `Havoc` tracker covers your current target. The `Mayhem` tracker covers procs and refreshes when their updates are visible. |
+| `Fiery Brand` | `Fiery Brand` if Retail hides the player buff | Reads the tracked aura's unit to detect when your defensive buff ends. |
 
 Roll stage detection can use the tracked bar’s exact localized result name or an original icon unique to that stage. If you customize the bar, use the localized result name as the entire label to keep the text fallback working.
 
@@ -64,7 +69,7 @@ Uma coleção de lembretes de rotação por classe e especialização para World
 
 As configurações, as dicas de interface e as frases personalizadas de texto em fala seguem o idioma do seu cliente Retail.
 
-Abra **Opções → AddOns → Mandinga's Rotational Reminders** ou digite `/mrr` para abrir a página principal de configurações. Nas subpáginas **Ladino** e **Bruxo**, você pode ativar ou desativar os lembretes e escolher seus sons. Cada lembrete tem a opção **Apenas em combate**, desativada por padrão. Por padrão, todos os lembretes anunciam o nome localizado da habilidade por texto em fala (TTS). O seletor inclui o catálogo do Gerenciador de Recarga quando disponível. Os efeitos sonoros usam a categoria **Gameplay SFX**.
+Abra **Opções → AddOns → Mandinga's Rotational Reminders** ou digite `/mrr` para abrir a página principal de configurações. Na subpágina da sua classe, você pode ativar ou desativar os lembretes e escolher seus sons. Cada lembrete tem a opção **Apenas em combate**, desativada por padrão. Por padrão, todos os lembretes anunciam o nome localizado da habilidade por texto em fala (TTS). O seletor inclui o catálogo do Gerenciador de Recarga quando disponível. Os efeitos sonoros usam a categoria **Gameplay SFX**.
 
 Na página principal, **Forçar apenas em combate** faz com que todos os lembretes toquem apenas em combate. Quando a opção está desativada, como vem por padrão, vale a configuração de cada lembrete.
 
@@ -95,6 +100,10 @@ Em português do Brasil, `Golpe de Sorte` e `Sorte Grande` oferecem as frases cu
 - Com `Massacre` selecionado, os lembretes de aplicação e término acompanham o bônus temporário de `Massacre` em você. Ative **Avisar ao renovar Massacre** abaixo do lembrete de aplicação para repetir o aviso quando o bônus ativo for renovado. Essa opção vem desativada.
 - Os lembretes de aplicação e término oferecem frases opcionais de texto em fala que acrescentam **UP** ou **DOWN** ao nome localizado de `Devastação`.
 
+#### Caçador de Demônios de Vingança
+
+`Marca Ardente` avisa uma vez quando o bônus de redução de dano em você termina, mesmo que o efeito de dano periódico continue em um inimigo.
+
 ### Configuração do Gerenciador de Recarga
 
 As subpáginas de classe indicam quais efeitos podem precisar de rastreamento de acordo com as regras do Retail sobre dados ocultos. Adicione esses efeitos a uma seção visível de **Bônus Rastreados** ou **Barras Rastreadas** antes de entrar em combate. O addon consulta essas entradas automaticamente quando o Retail oculta os dados dos efeitos.
@@ -109,6 +118,7 @@ As subpáginas de classe indicam quais efeitos podem precisar de rastreamento de
 | `Rajada de Lâminas`, `Ímpeto da Lâmina`, `Matança` e `Adrenalina` | Nenhum | Os lembretes de recarga funcionam com o Gerenciador de Recarga desativado. |
 | `Devastação` (disponibilidade) | Nenhum | Lê a recarga da versão lançada de `Devastação`. |
 | `Devastação` (aplicação e término) | `Devastação` se o Retail ocultar o efeito no inimigo, ou `Massacre` se ocultar o bônus no jogador | O rastreador de `Devastação` acompanha seu alvo atual. O de `Massacre` acompanha ativações e renovações quando essas atualizações estão visíveis. |
+| `Marca Ardente` | `Marca Ardente` se o Retail ocultar o bônus no jogador | Verifica em quem está o efeito rastreado para detectar o fim do seu bônus defensivo. |
 
 Para identificar o estágio da rolagem, o addon pode usar o nome localizado exato do resultado na barra rastreada ou um ícone original exclusivo daquele estágio. Se personalizar a barra, use apenas o nome localizado do resultado no texto para manter essa forma de identificação.
 

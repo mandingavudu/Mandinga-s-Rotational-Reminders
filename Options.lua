@@ -437,6 +437,25 @@ local function RegisterWarlockOptions(parentCategory)
     Settings.RegisterAddOnCategory(category)
 end
 
+local function RegisterDemonHunterOptions(parentCategory)
+    local category, layout = Settings.RegisterVerticalLayoutSubcategory(parentCategory,
+        LOCALIZED_CLASS_NAMES_MALE.DEMONHUNTER)
+    local _, vengeanceName = GetSpecializationInfoForSpecID(581)
+    layout:AddInitializer(CreateSettingsListSectionHeaderInitializer(vengeanceName))
+
+    local spellName = GetSettingsSpellName(MRR.FIERY_BRAND_SPELL_ID, L.FIERY_BRAND)
+    RegisterReminder(category, layout, {
+        key = "fieryBrand",
+        variable = "FIERY_BRAND",
+        spellID = MRR.FIERY_BRAND_SPELL_ID,
+        spellName = spellName,
+        tooltip = L.FIERY_BRAND_TOOLTIP:format(spellName),
+        trackedBuffs = { { names = { spellName }, auraIDs = MRR.FIERY_BRAND_AURA_SPELL_IDS } },
+        refreshTracking = MRR.RefreshCooldownReminderTracking,
+    })
+    Settings.RegisterAddOnCategory(category)
+end
+
 local function RegisterOptions()
     if type(MandingasRotationalRemindersDB) ~= "table" then
         MandingasRotationalRemindersDB = {}
@@ -464,6 +483,7 @@ local function RegisterOptions()
     Settings.RegisterAddOnCategory(category)
     RegisterRogueOptions(category)
     RegisterWarlockOptions(category)
+    RegisterDemonHunterOptions(category)
 
     SLASH_MANDINGASROTATIONALREMINDERS1 = "/mrr"
     SlashCmdList.MANDINGASROTATIONALREMINDERS = function()

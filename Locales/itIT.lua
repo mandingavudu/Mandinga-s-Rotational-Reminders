@@ -55,4 +55,6 @@ MRR:RegisterLocale("itIT", {
     HAVOC_EXPIRED_TOOLTIP = "Avvisa quando %s termina dopo essere stato applicato dall'incantesimo o da %s.",
     MAYHEM_REFRESH = "Avvisa al rinnovo di %s",
     MAYHEM_REFRESH_TOOLTIP = "Ripete l'avviso di applicazione quando %s rinnova un effetto attivo di %s.",
+
+    FIERY_BRAND_TOOLTIP = "Avvisa quando termina la riduzione dei danni che ricevi da %s.",
 })

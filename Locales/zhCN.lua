@@ -55,4 +55,6 @@ MRR:RegisterLocale("zhCN", {
     HAVOC_EXPIRED_TOOLTIP = "%s效果结束时播放提醒，包括通过%s施加的效果。",
     MAYHEM_REFRESH = "%s刷新时提醒",
     MAYHEM_REFRESH_TOOLTIP = "%s刷新仍在生效的%s时，再次播放施加提醒。",
+
+    FIERY_BRAND_TOOLTIP = "你身上的%s减伤效果结束时播放提醒。",
 })

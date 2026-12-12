@@ -55,4 +55,6 @@ MRR:RegisterLocale("deDE", {
     HAVOC_EXPIRED_TOOLTIP = "Warnt, wenn %s nach der Anwendung durch den Zauber oder durch %s endet.",
     MAYHEM_REFRESH = "Bei Erneuerung durch %s warnen",
     MAYHEM_REFRESH_TOOLTIP = "Wiederholt die Anwendungswarnung, wenn %s ein aktives %s erneuert.",
+
+    FIERY_BRAND_TOOLTIP = "Warnt, wenn der defensive Effekt von %s auf Euch endet.",
 })

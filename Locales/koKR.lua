@@ -55,4 +55,6 @@ MRR:RegisterLocale("koKR", {
     HAVOC_EXPIRED_TOOLTIP = "%s|1이;가; 주문 또는 %s|1을;를; 통해 적용된 후 종료되면 알립니다.",
     MAYHEM_REFRESH = "%s 갱신 시 알림",
     MAYHEM_REFRESH_TOOLTIP = "%s|1이;가; 활성화된 %s 효과를 갱신하면 적용 알림을 다시 재생합니다.",
+
+    FIERY_BRAND_TOOLTIP = "%s의 피해 감소 강화 효과가 자신에게서 사라지면 알립니다.",
 })

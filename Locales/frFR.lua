@@ -55,4 +55,6 @@ MRR:RegisterLocale("frFR", {
     HAVOC_EXPIRED_TOOLTIP = "Vous avertit quand %s prend fin après avoir été appliqué par le sort ou par %s.",
     MAYHEM_REFRESH = "Alerte au rafraîchissement de %s",
     MAYHEM_REFRESH_TOOLTIP = "Répète l’alerte d’application quand %s rafraîchit un effet actif de %s.",
+
+    FIERY_BRAND_TOOLTIP = "Vous avertit quand l’effet de réduction des dégâts que vous confère %s prend fin.",
 })
