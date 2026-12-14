@@ -6,7 +6,7 @@ A collection of class- and specialization-specific rotation reminders for World 
 
 Settings, tooltips, and custom text-to-speech phrases follow your Retail client language.
 
-Open **Options → AddOns → Mandinga's Rotational Reminders** or type `/mrr` to open the main settings page. Open your class subpage to toggle reminders and choose their sounds. Each reminder has an **In combat only** checkbox, which is off by default. By default, every reminder uses text-to-speech (TTS) to announce its localized spell name. The sound picker includes the Cooldown Manager catalog when available. Sound effects play through **Gameplay SFX**.
+Open **Options → AddOns → Mandinga's Rotational Reminders** or type `/mrr` to open the main settings page. Open your class subpage to configure class reminders. Each reminder has an **In combat only** checkbox, which is off by default. Audio reminders default to localized text-to-speech (TTS). The sound picker includes the Cooldown Manager catalog when available. Sound effects play through **Gameplay SFX**.
 
 On the main page, **Force combat only** restricts all reminders to combat. With it off, the default, each reminder follows its own setting.
 
@@ -30,6 +30,10 @@ Plays an alert once before the `Improved Garrote` buff expires. Set the lead tim
 - `Blade Flurry`, `Blade Rush`, `Killing Spree`, and `Adrenaline Rush` each have a reminder that plays when the ability comes off cooldown, including when `Preparation` resets it.
 
 In English, `Roll the Bones` and `Keep It Rolling` offer the short text-to-speech phrases “Roll” and “Jackpot” in their sound pickers. A stage-based alert can play later in the same roll if Retail exposes the stage after the trigger.
+
+#### Warlock
+
+On the **Warlock** subpage, **Pet health** is a visual-only warning for Warlocks with `Infernal Beneficiary`. It displays “!!!HEAL YOUR PET!!!” above the `Drain Life` icon while your summoned pet is below the threshold, including when Retail treats pet health as secret. The default threshold is **30%**, adjustable from 1% to 99%.
 
 #### Destruction Warlock
 
@@ -69,7 +73,7 @@ Uma coleção de lembretes de rotação por classe e especialização para World
 
 As configurações, as dicas de interface e as frases personalizadas de texto em fala seguem o idioma do seu cliente Retail.
 
-Abra **Opções → AddOns → Mandinga's Rotational Reminders** ou digite `/mrr` para abrir a página principal de configurações. Na subpágina da sua classe, você pode ativar ou desativar os lembretes e escolher seus sons. Cada lembrete tem a opção **Apenas em combate**, desativada por padrão. Por padrão, todos os lembretes anunciam o nome localizado da habilidade por texto em fala (TTS). O seletor inclui o catálogo do Gerenciador de Recarga quando disponível. Os efeitos sonoros usam a categoria **Gameplay SFX**.
+Abra **Opções → AddOns → Mandinga's Rotational Reminders** ou digite `/mrr` para abrir a página principal de configurações. Na subpágina da sua classe, você pode configurar os lembretes da classe. Cada lembrete tem a opção **Apenas em combate**, desativada por padrão. Os lembretes sonoros usam texto em fala (TTS) no idioma do cliente por padrão. O seletor inclui o catálogo do Gerenciador de Recarga quando disponível. Os efeitos sonoros usam a categoria **Gameplay SFX**.
 
 Na página principal, **Forçar apenas em combate** faz com que todos os lembretes toquem apenas em combate. Quando a opção está desativada, como vem por padrão, vale a configuração de cada lembrete.
 
@@ -93,6 +97,10 @@ Toca um aviso uma vez antes de terminar o efeito de `Garrote Aprimorado`. Ajuste
 - `Rajada de Lâminas`, `Ímpeto da Lâmina`, `Matança` e `Adrenalina` têm lembretes individuais que tocam quando a habilidade fica disponível, inclusive quando `Preparação` zera a recarga.
 
 Em português do Brasil, `Golpe de Sorte` e `Sorte Grande` oferecem as frases curtas “Role” e “Jackpot” no seletor de sons. Se o Retail revelar o estágio com atraso, o aviso ainda pode tocar durante a mesma rolagem.
+
+#### Bruxo
+
+Na subpágina **Bruxo**, **Vida do ajudante** é um aviso exclusivamente visual para bruxos com o talento `Usufruto Infernal`. Exibe “!!!HEAL YOUR PET!!!” acima do ícone de `Drenar Vida` enquanto a vida do ajudante invocado estiver abaixo do limite, inclusive quando o Retail ocultar esse valor. O limite padrão é **30%** e pode ser ajustado de 1% a 99%.
 
 #### Bruxo de Destruição
 

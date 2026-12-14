@@ -128,7 +128,6 @@ local function RegisterReminder(category, layout, reminder)
     local settings = MRR.settings
     local enabledKey = reminder.key .. "Enabled"
     local combatOnlyKey = reminder.key .. "CombatOnly"
-    local soundKey = reminder.key .. "Sound"
     local variable = addonName .. "_" .. reminder.variable
     if type(settings[enabledKey]) ~= "boolean" then
         settings[enabledKey] = true
@@ -136,14 +135,14 @@ local function RegisterReminder(category, layout, reminder)
     if type(settings[combatOnlyKey]) ~= "boolean" then
         settings[combatOnlyKey] = false
     end
-    if type(settings[soundKey]) ~= "number" then
-        settings[soundKey] = TEXT_TO_SPEECH
-    end
     local spellName = reminder.spellName
     local enabledSetting = Settings.RegisterAddOnSetting(category, variable .. "_ENABLED",
         enabledKey, settings, Settings.VarType.Boolean, reminder.name or spellName, true)
     local combatOnlySetting = Settings.RegisterAddOnSetting(category, variable .. "_COMBAT_ONLY",
         combatOnlyKey, settings, Settings.VarType.Boolean, L.IN_COMBAT_ONLY, false)
+    if reminder.onCombatOnlyChanged then
+        combatOnlySetting:SetValueChangedCallback(reminder.onCombatOnlyChanged)
+    end
     local enabledControl = Settings.CreateControlInitializer("MandingasRotationalRemindersCheckboxRowTemplate",
         enabledSetting, nil, reminder.tooltip)
     enabledControl:GetData().combatOnlySetting = combatOnlySetting
@@ -153,7 +152,14 @@ local function RegisterReminder(category, layout, reminder)
     if reminder.trackedBuffs then
         RegisterTrackingHint(layout, reminder.trackedBuffs)
     end
+    if reminder.visualOnly then
+        return enabledControl, enabledSetting
+    end
 
+    local soundKey = reminder.key .. "Sound"
+    if type(settings[soundKey]) ~= "number" then
+        settings[soundKey] = TEXT_TO_SPEECH
+    end
     local customSound = reminder.customSound
     local alternateTTSSound = reminder.alternateTTSSound
     local fullTTSLabel = alternateTTSSound and ("%s (%s)"):format(TTS_LABEL, spellName) or TTS_LABEL
@@ -441,12 +447,50 @@ local function RegisterVengeanceReminders(category, layout)
     })
 end
 
+local function RegisterPetHealthOptions(category, layout)
+    local MIN_THRESHOLD, MAX_THRESHOLD = 1, 99
+    local settings = MRR.settings
+    local threshold = settings.petHealthThreshold
+    if type(threshold) ~= "number" or not (threshold >= MIN_THRESHOLD and threshold <= MAX_THRESHOLD) then
+        settings.petHealthThreshold = MRR.DEFAULT_PET_HEALTH_THRESHOLD
+    end
+
+    local talentName = GetSettingsSpellName(MRR.INFERNAL_BENEFICIARY_SPELL_ID, L.INFERNAL_BENEFICIARY)
+    local tooltip = L.PET_HEALTH_TOOLTIP:format(talentName)
+    layout:AddInitializer(CreateSettingsListSectionHeaderInitializer(PET or L.PET_HEALTH))
+    local reminderControl, reminderSetting = RegisterReminder(category, layout, {
+        key = "petHealth",
+        variable = "PET_HEALTH",
+        name = L.PET_HEALTH,
+        tooltip = tooltip,
+        visualOnly = true,
+        onCombatOnlyChanged = MRR.CheckPetHealth,
+        refreshTracking = MRR.RefreshPetHealthTracking,
+    })
+    local thresholdSetting = Settings.RegisterAddOnSetting(category, addonName .. "_PET_HEALTH_THRESHOLD",
+        "petHealthThreshold", settings, Settings.VarType.Number, L.PET_HEALTH_THRESHOLD, MRR.DEFAULT_PET_HEALTH_THRESHOLD)
+    thresholdSetting:SetValueChangedCallback(MRR.CheckPetHealth)
+    local options = Settings.CreateSliderOptions(MIN_THRESHOLD, MAX_THRESHOLD, 1)
+    options:SetLabelFormatter(MinimalSliderWithSteppersMixin.Label.Right, function(value)
+        return FormatPercentage(value / 100, true)
+    end)
+    local thresholdControl = Settings.CreateSlider(category, thresholdSetting, options, tooltip)
+    thresholdControl:Indent()
+    thresholdControl:SetParentInitializer(reminderControl, function()
+        return reminderSetting:GetValue()
+    end)
+    MRR.RefreshPetHealthTracking()
+end
+
 local function CompareOptionNames(left, right)
     return strcmputf8i(left.name, right.name) < 0
 end
 
 local function RegisterClassOptions(parentCategory, page)
     local category, layout = Settings.RegisterVerticalLayoutSubcategory(parentCategory, page.name)
+    if page.registerClassReminders then
+        page.registerClassReminders(category, layout)
+    end
     for _, specialization in ipairs(page.specializations) do
         local _, name = GetSpecializationInfoForSpecID(specialization.id)
         specialization.name = name
@@ -473,6 +517,7 @@ local function RegisterOptions()
     end
     local combatOnlySetting = Settings.RegisterAddOnSetting(category, FORCE_COMBAT_ONLY_VARIABLE,
         "forceCombatOnly", settings, Settings.VarType.Boolean, L.FORCE_COMBAT_ONLY, false)
+    combatOnlySetting:SetValueChangedCallback(MRR.CheckPetHealth)
     Settings.CreateCheckbox(category, combatOnlySetting, L.FORCE_COMBAT_ONLY_TOOLTIP)
 
     layout:AddInitializer(CreateSettingsListSectionHeaderInitializer(AUDIO_LABEL))
@@ -496,6 +541,7 @@ local function RegisterOptions()
         },
         {
             name = LOCALIZED_CLASS_NAMES_MALE.WARLOCK,
+            registerClassReminders = RegisterPetHealthOptions,
             specializations = { { id = 267, register = RegisterDestructionReminders } },
         },
         {

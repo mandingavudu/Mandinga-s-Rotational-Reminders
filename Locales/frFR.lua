@@ -57,4 +57,8 @@ MRR:RegisterLocale("frFR", {
     MAYHEM_REFRESH_TOOLTIP = "Répète l’alerte d’application quand %s rafraîchit un effet actif de %s.",
 
     FIERY_BRAND_TOOLTIP = "Vous avertit quand l’effet de réduction des dégâts que vous confère %s prend fin.",
+
+    PET_HEALTH = "Vie du familier",
+    PET_HEALTH_TOOLTIP = "Nécessite %s. Affiche une alerte uniquement visuelle lorsque les points de vie de votre familier sont inférieurs au seuil.",
+    PET_HEALTH_THRESHOLD = "Seuil de vie",
 })

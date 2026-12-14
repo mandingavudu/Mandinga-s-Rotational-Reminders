@@ -17,6 +17,7 @@
 
 Locales\embeds.xml
 Audio.lua
+PetHealth.lua
 CooldownReminders.lua
 Rogue\ShadowDance.lua
 Rogue\ImprovedGarrote.lua

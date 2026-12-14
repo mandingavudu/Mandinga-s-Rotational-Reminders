@@ -57,4 +57,9 @@ MRR:RegisterLocale("ptBR", {
 
     FIERY_BRAND = "Marca Ardente",
     FIERY_BRAND_TOOLTIP = "Avisa quando o efeito de redução de dano de %s em você termina.",
+
+    PET_HEALTH = "Vida do ajudante",
+    PET_HEALTH_TOOLTIP = "Requer %s. Exibe um aviso exclusivamente visual quando a vida do seu ajudante fica abaixo do limite.",
+    INFERNAL_BENEFICIARY = "Usufruto Infernal",
+    PET_HEALTH_THRESHOLD = "Limite de vida",
 })
