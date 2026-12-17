@@ -61,4 +61,5 @@ MRR:RegisterLocale("deDE", {
     PET_HEALTH = "Begleiterleben",
     PET_HEALTH_TOOLTIP = "Erfordert %s. Zeigt eine rein visuelle Warnung an, wenn das Leben Eures Begleiters unter dem Schwellenwert liegt.",
     PET_HEALTH_THRESHOLD = "Lebensschwelle",
+    PET_HEALTH_SCALE = "Skalierung",
 })

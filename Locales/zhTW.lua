@@ -61,4 +61,5 @@ MRR:RegisterLocale("zhTW", {
     PET_HEALTH = "寵物生命值",
     PET_HEALTH_TOOLTIP = "需要%s天賦。寵物生命值低於門檻時僅顯示視覺提醒。",
     PET_HEALTH_THRESHOLD = "生命值門檻",
+    PET_HEALTH_SCALE = "縮放",
 })

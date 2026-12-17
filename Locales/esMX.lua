@@ -61,4 +61,5 @@ MRR:RegisterLocale("esMX", {
     PET_HEALTH = "Salud de la mascota",
     PET_HEALTH_TOOLTIP = "Requiere %s. Muestra una alerta exclusivamente visual cuando la salud de tu mascota está por debajo del umbral.",
     PET_HEALTH_THRESHOLD = "Umbral de salud",
+    PET_HEALTH_SCALE = "Escala",
 })

@@ -64,4 +64,5 @@ MRR:RegisterLocale("enUS", {
     PET_HEALTH_TOOLTIP = "Requires %s. Shows a visual-only warning when your pet's health is below the threshold.",
     INFERNAL_BENEFICIARY = "Infernal Beneficiary",
     PET_HEALTH_THRESHOLD = "Health threshold",
+    PET_HEALTH_SCALE = "Scale",
 })

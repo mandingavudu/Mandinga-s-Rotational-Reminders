@@ -33,7 +33,7 @@ In English, `Roll the Bones` and `Keep It Rolling` offer the short text-to-speec
 
 #### Warlock
 
-On the **Warlock** subpage, **Pet health** is a visual-only warning for Warlocks with `Infernal Beneficiary`. It displays “!!!HEAL YOUR PET!!!” above the `Drain Life` icon while your summoned pet is below the threshold, including when Retail treats pet health as secret. The default threshold is **30%**, adjustable from 1% to 99%.
+On the **Warlock** subpage, **Pet health** is a visual-only warning for Warlocks with `Infernal Beneficiary`. It displays “!!!HEAL YOUR PET!!!” above the `Drain Life` icon while your summoned pet is below the threshold, including when Retail treats pet health as secret. The default threshold is **30%**, adjustable from 1% to 99%. **Scale** resizes the text and icon together from 50% to 300% and defaults to **100%**.
 
 #### Destruction Warlock
 
@@ -100,7 +100,7 @@ Em português do Brasil, `Golpe de Sorte` e `Sorte Grande` oferecem as frases cu
 
 #### Bruxo
 
-Na subpágina **Bruxo**, **Vida do ajudante** é um aviso exclusivamente visual para bruxos com o talento `Usufruto Infernal`. Exibe “!!!HEAL YOUR PET!!!” acima do ícone de `Drenar Vida` enquanto a vida do ajudante invocado estiver abaixo do limite, inclusive quando o Retail ocultar esse valor. O limite padrão é **30%** e pode ser ajustado de 1% a 99%.
+Na subpágina **Bruxo**, **Vida do ajudante** é um aviso exclusivamente visual para bruxos com o talento `Usufruto Infernal`. Exibe “!!!HEAL YOUR PET!!!” acima do ícone de `Drenar Vida` enquanto a vida do ajudante invocado estiver abaixo do limite, inclusive quando o Retail ocultar esse valor. O limite padrão é **30%** e pode ser ajustado de 1% a 99%. A opção **Escala** redimensiona o texto e o ícone juntos de 50% a 300%, com valor padrão de **100%**.
 
 #### Bruxo de Destruição
 
