@@ -57,4 +57,8 @@ MRR:RegisterLocale("zhTW", {
     MAYHEM_REFRESH_TOOLTIP = "%s刷新仍在生效的%s時，再次播放施加提醒。",
 
     FIERY_BRAND_TOOLTIP = "你身上的%s減傷效果結束時播放提醒。",
+
+    PET_HEALTH = "寵物生命值",
+    PET_HEALTH_TOOLTIP = "需要%s天賦。寵物生命值低於門檻時僅顯示視覺提醒。",
+    PET_HEALTH_THRESHOLD = "生命值門檻",
 })

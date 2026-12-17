@@ -59,4 +59,9 @@ MRR:RegisterLocale("enUS", {
 
     FIERY_BRAND = "Fiery Brand",
     FIERY_BRAND_TOOLTIP = "Alerts when the damage reduction buff from %s on you ends.",
+
+    PET_HEALTH = "Pet health",
+    PET_HEALTH_TOOLTIP = "Requires %s. Shows a visual-only warning when your pet's health is below the threshold.",
+    INFERNAL_BENEFICIARY = "Infernal Beneficiary",
+    PET_HEALTH_THRESHOLD = "Health threshold",
 })

@@ -57,4 +57,8 @@ MRR:RegisterLocale("itIT", {
     MAYHEM_REFRESH_TOOLTIP = "Ripete l'avviso di applicazione quando %s rinnova un effetto attivo di %s.",
 
     FIERY_BRAND_TOOLTIP = "Avvisa quando termina la riduzione dei danni che ricevi da %s.",
+
+    PET_HEALTH = "Salute del famiglio",
+    PET_HEALTH_TOOLTIP = "Richiede %s. Mostra un avviso esclusivamente visivo quando la salute del famiglio è sotto la soglia.",
+    PET_HEALTH_THRESHOLD = "Soglia di salute",
 })

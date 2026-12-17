@@ -57,4 +57,8 @@ MRR:RegisterLocale("esES", {
     MAYHEM_REFRESH_TOOLTIP = "Repite el aviso de aplicación cuando %s renueva un efecto activo de %s.",
 
     FIERY_BRAND_TOOLTIP = "Avisa cuando termina la reducción de daño que te otorga %s.",
+
+    PET_HEALTH = "Salud de la mascota",
+    PET_HEALTH_TOOLTIP = "Requiere %s. Muestra una alerta exclusivamente visual cuando la salud de tu mascota está por debajo del umbral.",
+    PET_HEALTH_THRESHOLD = "Umbral de salud",
 })

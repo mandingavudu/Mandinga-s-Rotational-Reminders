@@ -100,10 +100,14 @@ function MRR.PlayReminderSound(sound, spellID, singleCopy)
     MRR.SpeakReminderText(MRR.GetReminderTTSText(sound, spellID))
 end
 
-function MRR.PlayReminderAlert(key, spellID)
+function MRR.CanPlayReminder(key)
     local settings = MRR.settings
-    if (settings.forceCombatOnly or settings[key .. "CombatOnly"]) and not InCombatLockdown() then
+    return not (settings.forceCombatOnly or settings[key .. "CombatOnly"]) or InCombatLockdown()
+end
+
+function MRR.PlayReminderAlert(key, spellID)
+    if not MRR.CanPlayReminder(key) then
         return
     end
-    MRR.PlayReminderSound(settings[key .. "Sound"], spellID)
+    MRR.PlayReminderSound(MRR.settings[key .. "Sound"], spellID)
 end

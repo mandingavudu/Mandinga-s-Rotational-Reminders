@@ -57,4 +57,8 @@ MRR:RegisterLocale("koKR", {
     MAYHEM_REFRESH_TOOLTIP = "%s|1이;가; 활성화된 %s 효과를 갱신하면 적용 알림을 다시 재생합니다.",
 
     FIERY_BRAND_TOOLTIP = "%s의 피해 감소 강화 효과가 자신에게서 사라지면 알립니다.",
+
+    PET_HEALTH = "소환수 생명력",
+    PET_HEALTH_TOOLTIP = "%s 특성이 필요합니다. 소환수의 생명력이 설정한 기준 미만일 때 시각 알림만 표시합니다.",
+    PET_HEALTH_THRESHOLD = "생명력 기준",
 })

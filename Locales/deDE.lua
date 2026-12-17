@@ -57,4 +57,8 @@ MRR:RegisterLocale("deDE", {
     MAYHEM_REFRESH_TOOLTIP = "Wiederholt die Anwendungswarnung, wenn %s ein aktives %s erneuert.",
 
     FIERY_BRAND_TOOLTIP = "Warnt, wenn der defensive Effekt von %s auf Euch endet.",
+
+    PET_HEALTH = "Begleiterleben",
+    PET_HEALTH_TOOLTIP = "Erfordert %s. Zeigt eine rein visuelle Warnung an, wenn das Leben Eures Begleiters unter dem Schwellenwert liegt.",
+    PET_HEALTH_THRESHOLD = "Lebensschwelle",
 })
