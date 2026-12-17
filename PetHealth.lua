@@ -5,6 +5,7 @@ local DRAIN_LIFE = 234153
 
 MRR.INFERNAL_BENEFICIARY_SPELL_ID = INFERNAL_BENEFICIARY
 MRR.DEFAULT_PET_HEALTH_THRESHOLD = 30
+MRR.DEFAULT_PET_HEALTH_SCALE = 100
 
 local events = CreateFrame("Frame")
 local visualAlert, opacityCurve, visualThreshold
@@ -20,12 +21,21 @@ local function HideVisualAlert()
     end
 end
 
+function MRR.ApplyPetHealthScale()
+    if visualAlert then
+        local scale = MRR.settings.petHealthScale / 100
+        visualAlert:SetScale(scale)
+        -- Keep the alert centered at the same screen position when its scale changes.
+        visualAlert:SetPoint("CENTER", UIParent, "CENTER", 0, 130 / scale)
+    end
+end
+
 local function UpdateVisualAlert(threshold)
     if not visualAlert then
         visualAlert = CreateFrame("Frame", nil, UIParent)
-        visualAlert:SetPoint("CENTER", UIParent, "CENTER", 0, 130)
         visualAlert:SetSize(320, 84)
         visualAlert:SetFrameStrata("HIGH")
+        MRR.ApplyPetHealthScale()
 
         local text = visualAlert:CreateFontString(nil, "OVERLAY", "GameFontNormalLarge")
         text:SetPoint("TOP")

@@ -449,10 +449,15 @@ end
 
 local function RegisterPetHealthOptions(category, layout)
     local MIN_THRESHOLD, MAX_THRESHOLD = 1, 99
+    local MIN_SCALE, MAX_SCALE = 50, 300
     local settings = MRR.settings
     local threshold = settings.petHealthThreshold
     if type(threshold) ~= "number" or not (threshold >= MIN_THRESHOLD and threshold <= MAX_THRESHOLD) then
         settings.petHealthThreshold = MRR.DEFAULT_PET_HEALTH_THRESHOLD
+    end
+    local scale = settings.petHealthScale
+    if type(scale) ~= "number" or not (scale >= MIN_SCALE and scale <= MAX_SCALE) then
+        settings.petHealthScale = MRR.DEFAULT_PET_HEALTH_SCALE
     end
 
     local talentName = GetSettingsSpellName(MRR.INFERNAL_BENEFICIARY_SPELL_ID, L.INFERNAL_BENEFICIARY)
@@ -467,18 +472,28 @@ local function RegisterPetHealthOptions(category, layout)
         onCombatOnlyChanged = MRR.CheckPetHealth,
         refreshTracking = MRR.RefreshPetHealthTracking,
     })
-    local thresholdSetting = Settings.RegisterAddOnSetting(category, addonName .. "_PET_HEALTH_THRESHOLD",
-        "petHealthThreshold", settings, Settings.VarType.Number, L.PET_HEALTH_THRESHOLD, MRR.DEFAULT_PET_HEALTH_THRESHOLD)
-    thresholdSetting:SetValueChangedCallback(MRR.CheckPetHealth)
-    local options = Settings.CreateSliderOptions(MIN_THRESHOLD, MAX_THRESHOLD, 1)
-    options:SetLabelFormatter(MinimalSliderWithSteppersMixin.Label.Right, function(value)
-        return FormatPercentage(value / 100, true)
-    end)
-    local thresholdControl = Settings.CreateSlider(category, thresholdSetting, options, tooltip)
-    thresholdControl:Indent()
-    thresholdControl:SetParentInitializer(reminderControl, function()
+
+    local function IsReminderEnabled()
         return reminderSetting:GetValue()
-    end)
+    end
+
+    local function RegisterPercentageSlider(key, variableSuffix, label, minimum, maximum, default, onChanged)
+        local setting = Settings.RegisterAddOnSetting(category, addonName .. variableSuffix, key, settings,
+            Settings.VarType.Number, label, default)
+        setting:SetValueChangedCallback(onChanged)
+        local options = Settings.CreateSliderOptions(minimum, maximum, 1)
+        options:SetLabelFormatter(MinimalSliderWithSteppersMixin.Label.Right, function(value)
+            return FormatPercentage(value / 100, true)
+        end)
+        local control = Settings.CreateSlider(category, setting, options, tooltip)
+        control:Indent()
+        control:SetParentInitializer(reminderControl, IsReminderEnabled)
+    end
+
+    RegisterPercentageSlider("petHealthThreshold", "_PET_HEALTH_THRESHOLD", L.PET_HEALTH_THRESHOLD,
+        MIN_THRESHOLD, MAX_THRESHOLD, MRR.DEFAULT_PET_HEALTH_THRESHOLD, MRR.CheckPetHealth)
+    RegisterPercentageSlider("petHealthScale", "_PET_HEALTH_SCALE", L.PET_HEALTH_SCALE,
+        MIN_SCALE, MAX_SCALE, MRR.DEFAULT_PET_HEALTH_SCALE, MRR.ApplyPetHealthScale)
     MRR.RefreshPetHealthTracking()
 end
 

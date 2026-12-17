@@ -61,4 +61,5 @@ MRR:RegisterLocale("koKR", {
     PET_HEALTH = "소환수 생명력",
     PET_HEALTH_TOOLTIP = "%s 특성이 필요합니다. 소환수의 생명력이 설정한 기준 미만일 때 시각 알림만 표시합니다.",
     PET_HEALTH_THRESHOLD = "생명력 기준",
+    PET_HEALTH_SCALE = "크기 비율",
 })

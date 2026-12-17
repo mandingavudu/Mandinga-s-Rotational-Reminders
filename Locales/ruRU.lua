@@ -61,4 +61,5 @@ MRR:RegisterLocale("ruRU", {
     PET_HEALTH = "Здоровье питомца",
     PET_HEALTH_TOOLTIP = "Требуется талант «%s». Показывает только визуальное предупреждение, когда здоровье питомца ниже порога.",
     PET_HEALTH_THRESHOLD = "Порог здоровья",
+    PET_HEALTH_SCALE = "Масштаб",
 })

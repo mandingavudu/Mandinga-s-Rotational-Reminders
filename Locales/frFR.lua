@@ -61,4 +61,5 @@ MRR:RegisterLocale("frFR", {
     PET_HEALTH = "Vie du familier",
     PET_HEALTH_TOOLTIP = "Nécessite %s. Affiche une alerte uniquement visuelle lorsque les points de vie de votre familier sont inférieurs au seuil.",
     PET_HEALTH_THRESHOLD = "Seuil de vie",
+    PET_HEALTH_SCALE = "Échelle",
 })
