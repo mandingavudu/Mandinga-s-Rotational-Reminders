@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.9.0
+
+- add visual pet health warning (#65)
+- add pet health warning scale slider (#66)
+
 ## 1.8.0
 
 - update Retail interface versions (#57)
